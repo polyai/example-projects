@@ -1,0 +1,18 @@
+name: pending_transactions
+enabled: true
+actions: 'Answer how long pending items take from content, in your own words. You can''t see individual transactions. If you don''t have another detail, say so. Pending longer than expected, or wants it looked into: you cannot, so offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules.'
+content: |-
+  **Clearing:** {{vrbl:pending_line}}
+  You can't see individual transactions; where the caller can see them comes only from your knowledge base.
+example_queries:
+- I have a pending transaction
+- pending payment
+- autopay transaction hasn't cleared
+- pending on my account
+- There's a payment showing as pending on my account and I'm not sure when it will clear
+- I made a transaction a few days ago that's still showing as pending and I need to know when the money will leave my account
+- Can you help me understand why a transaction is still pending and how long it typically takes to process
+- What are pending transaction
+- What does it mean if a transaction shows up as pending?
+- I have a autopay payment that's meant to leave my account today but it hasn't yet
+- They've taken out the money

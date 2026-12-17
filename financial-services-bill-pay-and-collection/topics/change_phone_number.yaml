@@ -1,0 +1,10 @@
+name: change_phone_number
+enabled: true
+actions: Hand the call off.
+content: Changing the phone number on the account.
+example_queries:
+- I need to get my telephone number changed
+- Can I change my number
+- need to switch my mobile numbers as I've recently got a new one
+- change phone number
+- update my mobile phone details

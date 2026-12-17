@@ -1,0 +1,22 @@
+step_type: advanced_step
+name: Make Payment
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: false
+  party_size: false
+  precise_date: true
+  relative_date: true
+  single_number: true
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  Default: today, the single on-file card/account. Only caller-selected other on-file method/date changes this; tool checks scheduling limits. Never ask when.
+  1. Amount/method/date supplied or changed → {{ft:update_payment}} with all new details. Amount as a number, even over balance; all=full amount. Method by its listed ID. Date as YYYY-MM-DD; if their weekday and date don't match, ask which they meant first. Ask only returned question, in its words, one at a time; acceptance of a detail offer updates that detail through {{ft:update_payment}}.
+  2. Speak returned readback and "Shall I make that payment?", then wait. Yes/okay/sure → {{ft:make_payment}} caller_confirmed='true'; correction → {{ft:update_payment}}. No/not now, even with hang on: "No problem, I haven't taken anything. Would you like to change the amount or the date, or leave it for now?" Never pass 'true' before the caller has answered that question.
+  3. Hmm/question → {{ft:make_payment}} caller_confirmed='false', follow result. Only a request to check/wait → {{fn:user_needs_time}}.
+  4. Online instead: how to pay online comes only from your knowledge base; then ask "Is there anything else I can help with?" Cannot pay full amount: {{vrbl:payment_plan_offer}} Part → {{ft:update_payment}} with the new amount; the team → hand the call off.
+  5. New card or card digits → {{ft:update_payment}} payment_method='new'. Told to pay by someone else/threat → take nothing, hand the call off.

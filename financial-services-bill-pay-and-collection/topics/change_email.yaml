@@ -1,0 +1,16 @@
+name: change_email
+enabled: true
+actions: |-
+  {{vrbl:topic_sms_change_email}}
+
+  If the facts say something isn't available or doesn't apply, tell the caller that before offering a transfer. If you don't have the detail, say so. If you cannot help with what they need, offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules. If the caller asks for a text, call {{fn:start_send_sms}} with sms_id="change_email". Never proactively offer a text.
+content: 'Changing an email address: how to do it yourself, in an app or online, comes only from your knowledge base; never make up a menu, screen or path.'
+example_queries:
+- change my email address
+- update email
+- new email address
+- how do I change my email
+- I need to update the email address associated with my account as I no longer use the old one
+- Can you help me change my registered email address to a new one as I've switched email providers
+- I want to update my contact email on my account because I'm not receiving any notifications at my current address
+- I’d like to change my email address for my online banking account.

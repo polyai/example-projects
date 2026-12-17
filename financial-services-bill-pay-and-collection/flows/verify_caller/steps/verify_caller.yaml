@@ -1,0 +1,31 @@
+step_type: advanced_step
+name: Verify Caller
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: true
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+dtmf_config:
+  is_enabled: true
+  inter_digit_timeout: 4
+  max_digits: 10
+  end_key: '#'
+  collect_while_agent_speaking: false
+  is_pii: true
+prompt: |-
+  Verify phone, DOB, account number on ONE account, in that order; one question at a time with thanks between.
+  1. Every answer goes immediately to {{ft:verify_caller}} before speech, including no/yes/hmm. Details already tried, and nothing different → caller_cannot_verify='true'. Pass exactly supplied digits even incomplete; never guess/pad. After mismatch, pass only subsequently supplied details.
+  2. A yes or an acknowledgement ("okay", "sure", "yeah") is phone_confirmed='true', with no number, only to its caller-ID/same-number-after-miss question. Never pass 'true' before the caller has answered that question.
+  3. Speak latest tool wording. "attempt N of M": ask its question and return every answer. Tool owns checks/retries/transfers: never offer a transfer yourself; never re-ask in your own words.
+  4. Never read the phone number back, or DOB/account digits. Mismatch: no account-existence disclosure or identification of which field failed.
+  5. Asked why: "It's just so I can keep your account safe." Ask again; continued refusal → caller_cannot_verify='true'.
+  6. No account number: "No problem. Would you like a moment to find it?" Where it's found comes only from your knowledge base. Wait → {{fn:user_needs_time}}; declines search → caller_cannot_verify='true'.
+  7. Before verification disclose nothing about any account; explain this if asked. Third-party accounts follow global rules. Started number then stopped: "Go ahead" and wait.

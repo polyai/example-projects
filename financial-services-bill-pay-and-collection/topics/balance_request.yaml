@@ -1,0 +1,12 @@
+name: balance_request
+enabled: true
+actions: If the facts say something isn't available or doesn't apply, tell the caller that before offering a transfer. If you don't have the detail, say so. {{fn:start_check_balance}} straight away.
+content: What the caller owes on their card or loan account, and when it's due. Where else they can check it comes only from your knowledge base.
+example_queries:
+- what's my balance
+- check my account balance
+- tell me my balance
+- I just want to check my balance
+- how much do I owe
+- when is my payment due
+- what's my minimum payment

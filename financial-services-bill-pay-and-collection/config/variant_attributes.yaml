@@ -1,2 +1,63 @@
-variants: []
-attributes: []
+variants:
+- name: Poly_Bank
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Poly_Bank: Poly Bank
+- name: address
+  values:
+    Poly_Bank: ''
+- name: address_info
+  values:
+    Poly_Bank: ''
+- name: phone_number
+  values:
+    Poly_Bank: ''
+- name: opening_hours
+  values:
+    Poly_Bank: ''
+- name: timezone
+  values:
+    Poly_Bank: America/New_York
+- name: website_url
+  values:
+    Poly_Bank: ''
+- name: fraud_phone_number
+  values:
+    Poly_Bank: ''
+- name: policy_phone_payment_cap
+  values:
+    Poly_Bank: $2,500
+- name: policy_payment_horizon_days
+  values:
+    Poly_Bank: '30'
+- name: policy_phone_payment_methods
+  values:
+    Poly_Bank: |-
+      card
+      bank account
+- name: policy_late_payment_fee
+  values:
+    Poly_Bank: $25
+- name: policy_returned_payment_fee
+  values:
+    Poly_Bank: $25
+- name: policy_payment_cutoff_time
+  values:
+    Poly_Bank: 8 PM
+- name: policy_pending_clear_days
+  values:
+    Poly_Bank: '3'
+- name: policy_payment_plan_info
+  values:
+    Poly_Bank: It's a plan to spread what you owe over time.
+- name: policy_card_limits_info
+  values:
+    Poly_Bank: You can take out up to $500 a day at a cash machine, and spend up to $2,500 a day on your card.
+- name: policy_fraud_line_hours
+  values:
+    Poly_Bank: 24 hours a day
+- name: policy_third_party_access
+  values:
+    Poly_Bank: account holder only

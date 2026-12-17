@@ -1,0 +1,22 @@
+step_type: advanced_step
+name: Account Balance
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: false
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Balance
+  1. Say the balance and closing question the tool gives; add nothing to them.
+  2. Wants to pay, or says yes or "okay" to "Would you like to make a payment?" → {{fn:start_make_payment}}. Nothing is asked again.
+  3. Can't pay all of it → {{vrbl:payment_plan_offer}} Part → {{fn:start_make_payment}}. The team → hand the call off. Anything else → the payment_plan topic.
+  4. Asks about transactions → "I can't see individual transactions, I'm afraid." Where else they can see them comes only from your knowledge base.
+  5. Never mention fees unless they ask.

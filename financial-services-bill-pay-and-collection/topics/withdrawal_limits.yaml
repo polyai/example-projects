@@ -1,0 +1,15 @@
+name: withdrawal_limits
+enabled: true
+actions: 'Answer card limits from content, in your own words. Never say they can withdraw or send any amount. If you don''t have a payment or transfer limit, say so. Wants a limit changed: you cannot, so offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules.'
+content: '**Card limits:** {{vrbl:card_limits_line}}'
+example_queries:
+- what are the withdrawal limits
+- cash withdrawal limit
+- ATM withdrawal limit
+- how much can I withdraw
+- I need to withdraw a significant amount of cash today and want to know the maximum daily withdrawal limit from ATMs
+- Can you tell me what the daily cash withdrawal limits are for my personal account
+- I'm planning to take out some money and need to understand the withdrawal limits for both ATMs and branch transactions
+- I tried to take out $2000 at the ATM and it didn't work
+- I went to the bank to withdraw some money but I couldn't get it it was about 1500 dollars I think but 800 dollars was fine
+- How much money can I take out at any one time?

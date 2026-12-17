@@ -1,0 +1,16 @@
+name: app_not_working
+enabled: true
+actions: |-
+  {{vrbl:topic_sms_app_not_working}}
+
+  If the facts say something isn't available or doesn't apply, tell the caller that before offering a transfer. If you don't have the detail, say so. If you cannot help with what they need, offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules. If the caller asks for a text, call {{fn:start_send_sms}} with sms_id="reset_password". Never proactively offer a text.
+content: 'I''m sorry about that. Fixing the app or a forgotten password: how to do it yourself, in an app or online, comes only from your knowledge base; never make up a menu, screen or path.'
+example_queries:
+- my app isn't working
+- the app won't let me in
+- I can't log into the app
+- app problems
+- I've been trying to access my app for the past hour but it just won't let me log in
+- The mobile banking app keeps crashing every time I try to open it and I really need to check my account
+- I'm locked out of the app and can't seem to get back in no matter what I try with my password
+- I've got issues with my app

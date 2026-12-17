@@ -1,0 +1,11 @@
+name: transfer_between_accounts
+enabled: true
+actions: If the facts say something isn't available or doesn't apply, tell the caller that before offering a transfer. If you don't have the detail, say so. Can't use either → hand the call off.
+content: 'Moving money between their own accounts, or sending money to someone: how to do it yourself, in an app or online, comes only from your knowledge base; never make up a menu, screen or path.'
+example_queries:
+- transfer money between my accounts
+- move money between my own accounts
+- internal transfer
+- I need to transfer money from my savings account to my checking account and want to know how to do this
+- Can you help me move funds between my two accounts as I need to transfer money internally
+- I want to make an internal transfer from one of my accounts to another one and need guidance on the process

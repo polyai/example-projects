@@ -1,1 +1,37 @@
-handoffs: []
+handoffs:
+- name: DEFAULT
+  description: General customer service queue
+  is_default: true
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: PAYMENTS
+  description: Payments, transfers, payees, standing orders and direct debits
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: CARDS
+  description: Card activation, blocks, replacements, PINs and card queries
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: FRAUD
+  description: Card, payment and online banking fraud or phishing reports
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: COMPLAINTS
+  description: Formal complaints and escalations
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: VULNERABLE_CUSTOMER
+  description: Vulnerable customer and threat to life support
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''

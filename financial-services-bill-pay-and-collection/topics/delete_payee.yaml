@@ -1,0 +1,15 @@
+name: delete_payee
+enabled: true
+actions: |-
+  {{vrbl:topic_sms_delete_payee}}
+
+  If the facts say something isn't available or doesn't apply, tell the caller that before offering a transfer. If you don't have the detail, say so. If you cannot help with what they need, offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules. If the caller asks for a text, call {{fn:start_send_sms}} with sms_id="delete_payee". Never proactively offer a text.
+content: 'Removing a payee: how to do it yourself, in an app or online, comes only from your knowledge base; never make up a menu, screen or path.'
+example_queries:
+- delete a payee
+- remove payee
+- how do I delete a payee
+- remove someone from payees
+- I need to remove a payee from my saved list as I no longer make payments to them anymore
+- Can you walk me through how to delete someone from my payees list on my account
+- I want to clean up my payee list and remove several people I don't send money to anymore

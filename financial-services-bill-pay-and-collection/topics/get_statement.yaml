@@ -1,0 +1,17 @@
+name: get_statement
+enabled: true
+actions: |-
+  {{vrbl:topic_sms_get_statement}}
+
+  If the facts say something isn't available or doesn't apply, tell the caller that before offering a transfer. If you don't have the detail, say so. If you cannot help with what they need, offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules. If the caller asks for a text, call {{fn:start_send_sms}} with sms_id="get_statement". Never proactively offer a text.
+content: 'Getting a statement: how to do it yourself, in an app or online, comes only from your knowledge base; never make up a menu, screen or path.'
+example_queries:
+- I need a statement
+- how do I get a statement
+- download statement
+- send me a statement
+- I need to get a copy of my bank statement for the last three months for a mortgage application
+- Can you help me download my bank statement as my accountant needs it for my tax return
+- I'm trying to access my account statement but I'm not sure where to find it online or how to get a paper copy
+- I need to download a copy of my statement
+- bank statement get a copy

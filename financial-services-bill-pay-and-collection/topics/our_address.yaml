@@ -1,0 +1,9 @@
+name: our_address
+enabled: true
+actions: This is where we are, not where to mail a payment; if you don't have a payment mailing address, say so. If you cannot help with what they need, offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: 'Where we are: {{vrbl:address_line}}'
+example_queries:
+- where are you located
+- what is your address
+- where is your office
+- what is your street address

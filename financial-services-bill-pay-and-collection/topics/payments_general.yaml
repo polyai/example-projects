@@ -1,0 +1,12 @@
+name: payments_general
+enabled: true
+actions: 'If the facts say something isn''t available or doesn''t apply, tell the caller that before offering a transfer. If you don''t have the detail, say so. Paying their bill → {{fn:start_make_payment}}. Sending money to someone else and can''t use the app or online banking → hand the call off. Not clear which: "Are you looking to pay your bill, or send money to someone?"'
+content: 'Paying the bill, or sending money. Sending money to someone: how to do it yourself, in an app or online, comes only from your knowledge base; never make up a menu, screen or path.'
+example_queries:
+- I want to make a payment
+- pay my bill
+- How do I send money?
+- Transfer money to someone
+- Make a transfer of $100 to a friend
+- I want to pay what I owe
+- make a payment on my account

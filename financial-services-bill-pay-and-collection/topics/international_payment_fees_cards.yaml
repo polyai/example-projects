@@ -1,0 +1,12 @@
+name: international_payment_fees_cards
+enabled: true
+actions: 'If you don''t have the fee: "I''m sorry, I don''t have our card fees in front of me, but our team can go through them with you." Yes, or needs more detail → hand the call off.'
+content: Fees for using a card abroad or in a foreign currency. Never guess an amount.
+example_queries:
+- what are the fees for using my card abroad
+- international card fees
+- charges for using card overseas
+- foreign transaction fees
+- I'm going to France next month and want to know what fees I'll be charged for using my debit card there
+- Can you tell me how much it costs to use my debit card abroad for purchases and ATM withdrawals
+- I need to understand the charges for making card payments in foreign currencies when I'm traveling internationally

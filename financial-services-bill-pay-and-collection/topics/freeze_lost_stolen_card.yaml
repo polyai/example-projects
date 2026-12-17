@@ -1,0 +1,22 @@
+name: freeze_lost_stolen_card
+enabled: true
+actions: |-
+  {{vrbl:topic_sms_freeze_lost_stolen_card}}
+
+  First ask whether there are payments they do not recognize; reported fraud is handed off. Otherwise answer from content, in your own words. If you cannot help with what they need, offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: 'Freezing a lost or stolen card: how to do it yourself, in an app or online, comes only from your knowledge base; never make up a menu, screen or path.'
+example_queries:
+- my card is lost
+- card stolen
+- freeze my card
+- I've lost my card
+- I think I've lost my debit card and need to freeze it immediately to prevent anyone from using it
+- My card has been stolen from my wallet and I urgently need to get it blocked before any fraudulent transactions are made
+- I can't find my card anywhere and want to temporarily freeze it just in case while I keep looking for it
+- I need to block a card
+- block my card
+- I want to block my card
+- can you block a card for me
+- I think I've lost my debit card and need to get it blocked immediately before anyone tries to use it
+- My card has been stolen and I urgently need to block it to prevent any unauthorized transactions on my account
+- Can you help me freeze or block my card right away as I can't find it anywhere

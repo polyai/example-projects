@@ -1,0 +1,11 @@
+name: open_savings_account
+enabled: true
+actions: If the facts say something isn't available or doesn't apply, tell the caller that before offering a transfer. If you don't have the detail, say so. Wants help from the team → hand the call off.
+content: 'Savings accounts, their rates and how to apply: only from your knowledge base.'
+example_queries:
+- I want to open a savings account
+- open savings
+- new savings account
+- I'd like to open a savings account with you and want to know what products are available
+- Can you help me set up a new savings account so I can start putting money aside each month
+- I'm interested in opening a savings account and need information about interest rates and access

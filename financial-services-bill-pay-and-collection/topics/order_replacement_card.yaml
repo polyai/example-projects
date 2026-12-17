@@ -1,0 +1,16 @@
+name: order_replacement_card
+enabled: true
+actions: |-
+  {{vrbl:topic_sms_order_replacement_card}}
+
+  If the facts say something isn't available or doesn't apply, tell the caller that before offering a transfer. If you don't have the detail, say so. If you cannot help with what they need, offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules. If the caller asks for a text, call {{fn:start_send_sms}} with sms_id="replace_card". Never proactively offer a text.
+content: 'Ordering a replacement for a damaged card: how to do it yourself, in an app or online, comes only from your knowledge base; never make up a menu, screen or path. A lost or stolen card is the freeze_lost_stolen_card topic.'
+example_queries:
+- I need a replacement card
+- order new card
+- get replacement card
+- card replacement
+- My card is damaged and I need to order a replacement one before it stops working completely
+- Can you help me order a new card as mine is about to expire and I need a replacement sent out
+- I need to get a replacement debit card issued as my current one has been damaged and won't work properly
+- I lost my card but don't have the app. Can I get another card through you or do I need to go to the bank?

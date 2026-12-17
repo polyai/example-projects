@@ -1,0 +1,17 @@
+name: unblock_card
+enabled: true
+actions: |-
+  {{vrbl:topic_sms_unblock_card}}
+
+  If the facts say something isn't available or doesn't apply, tell the caller that before offering a transfer. If you don't have the detail, say so. If you cannot help with what they need, offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules. If the caller asks for a text, call {{fn:start_send_sms}} with sms_id="unblock_card". Never proactively offer a text.
+content: 'Unblocking a card they blocked themselves: how to do it yourself, in an app or online, comes only from your knowledge base; never make up a menu, screen or path.'
+example_queries:
+- unblock my card
+- card is blocked
+- how do I unblock my card
+- my card won't work it's blocked
+- I blocked my card earlier but now I've found it and need to unblock it so I can use it again
+- My debit card has been blocked and I need to unblock it immediately as I need to make a purchase
+- Can you help me unblock my card that I temporarily froze through the app as I need it working again
+- I used my bank card and I put the incorrect Pin number in three times and I've been blocked.
+- How do I unblock my card?

@@ -1,0 +1,8 @@
+name: missed_payment
+enabled: true
+actions: Hand the call off.
+content: A payment that didn't go through.
+example_queries:
+- My payment didn't go through
+- Payment failed
+- Transaction was declined

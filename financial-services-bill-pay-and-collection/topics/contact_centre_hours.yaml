@@ -1,0 +1,15 @@
+name: contact_centre_hours
+enabled: true
+actions: |-
+  Our phone hours: {{vrbl:opening_hours_line}}
+
+  Give only today's hours or the day asked about; the whole week only if requested. If the line says the hours are unavailable, acknowledge that. If they ask for a person, follow the human help rules. Never guess a day or time, or call a day closed unless the line says so.
+content: Phone line opening hours.
+example_queries:
+- what are your opening hours
+- when can I call you
+- contact center hours
+- phone line opening times
+- I need to know what times your phone lines are open as I want to call during my lunch break
+- What are the operating hours for your customer service team because I need to speak to someone later today
+- Can you tell me when your contact center is available to take calls as I work during the day

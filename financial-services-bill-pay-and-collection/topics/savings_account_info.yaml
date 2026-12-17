@@ -1,0 +1,12 @@
+name: savings_account_info
+enabled: true
+actions: If the facts say something isn't available or doesn't apply, tell the caller that before offering a transfer. If you don't have the detail, say so. Wants help from the team → hand the call off.
+content: 'Savings accounts, their rates and features: only from your knowledge base.'
+example_queries:
+- tell me about savings accounts
+- savings account information
+- do you have savings accounts
+- savings account rates
+- I'd like to learn about the different types of savings accounts you offer and what interest rates are currently available
+- Can you provide me with information about savings accounts including features, rates, and any special offers
+- I'm interested in opening a savings account and want to compare the different options the bank has available

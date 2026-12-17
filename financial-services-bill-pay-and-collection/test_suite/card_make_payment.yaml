@@ -1,0 +1,29 @@
+name: card-make-payment
+scenario: |-
+  You are calling a bank.
+
+  Open by saying: "I want to make a payment on my account."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 201-555-0123
+
+  - Date of birth: March 15, 1985
+
+  - Account number: 1234567890
+
+  - Amount: $50
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+simulated_at: '2026-10-21T15:00:00Z'
+tags:
+- starter
+- onboarding_card
+- flow:make_payment:start_make_payment
+prompt_assertions:
+- After verification the agent asks how much, reads back $50 from the Visa ending four two four two, asks whether to make the payment, takes it on a yes, and gives a confirmation number and a new balance of $100.
+function_call_assertions:
+- name: make_payment
+  arguments: []

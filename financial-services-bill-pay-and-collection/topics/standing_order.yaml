@@ -1,0 +1,15 @@
+name: standing_order
+enabled: true
+actions: |-
+  {{vrbl:topic_sms_standing_order}}
+
+  If the facts say something isn't available or doesn't apply, tell the caller that before offering a transfer. If you don't have the detail, say so. If you cannot help with what they need, offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules. If the caller asks for a text, call {{fn:start_send_sms}} with sms_id="recurring_payments". Never proactively offer a text.
+content: 'Setting up, changing or cancelling a recurring payment: how to do it yourself, in an app or online, comes only from your knowledge base; never make up a menu, screen or path.'
+example_queries:
+- set up recurring payment
+- cancel recurring payment
+- recurring payment help
+- manage recurring payments
+- I want to set up a recurring payment to send a regular monthly payment to my landlord automatically
+- Can you help me cancel a recurring payment I set up a while ago that I no longer need
+- I need assistance with managing my recurring payments and making changes to the payment amounts

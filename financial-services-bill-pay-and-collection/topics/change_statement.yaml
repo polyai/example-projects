@@ -1,0 +1,18 @@
+name: change_statement
+enabled: true
+actions: |-
+  {{vrbl:topic_sms_change_statement}}
+
+  If the facts say something isn't available or doesn't apply, tell the caller that before offering a transfer. If you don't have the detail, say so. If you cannot help with what they need, offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules. If the caller asks for a text, call {{fn:start_send_sms}} with sms_id="change_statement". Never proactively offer a text.
+content: 'Switching between paper and paperless statements: how to do it yourself, in an app or online, comes only from your knowledge base; never make up a menu, screen or path.'
+example_queries:
+- change statement preferences
+- stop paper statements
+- switch to electronic statements
+- change how I receive statements
+- I want to stop receiving paper statements by mail and switch to getting them electronically instead
+- Can you help me change my statement preferences so I get digital statements rather than physical ones
+- I'd like to modify how I receive my bank statements as I prefer to go paperless for environmental reasons
+- where can I find paper statements? I prefer this
+- How can I get my statement sent by mail?
+- I can't seem to get my statements and I wanted to change how I receive them.

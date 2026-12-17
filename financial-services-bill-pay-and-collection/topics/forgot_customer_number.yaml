@@ -1,0 +1,15 @@
+name: forgot_customer_number
+enabled: true
+actions: |-
+  {{vrbl:topic_sms_forgot_customer_number}}
+
+  If the facts say something isn't available or doesn't apply, tell the caller that before offering a transfer. If you don't have the detail, say so. If you cannot help with what they need, offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules. If the caller asks for a text, call {{fn:start_send_sms}} with sms_id="forgot_customer_number_website". Never proactively offer a text.
+content: Where a customer number can be found comes only from your knowledge base; never make up a document, menu or screen.
+example_queries:
+- I've forgotten my customer number
+- what's my customer number
+- can't remember customer number
+- where is my customer number
+- I need to log into online banking but I can't remember what my customer number is and don't know where to find it
+- Can you help me locate or retrieve my customer number as I've forgotten it and need it to access my account
+- I'm trying to register for online banking and they're asking for my customer number which I don't have written down anywhere

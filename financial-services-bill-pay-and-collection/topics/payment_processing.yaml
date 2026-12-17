@@ -1,0 +1,11 @@
+name: payment_processing
+enabled: true
+actions: 'Answer when a payment posts from content, in your own words. If you don''t have a detail, such as for mailed payments, say so. Never guess a time. Mid-task, carry on with the task in the same reply. A payment they made still not showing: you cannot look into it, so offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules.'
+content: '**Posting:** {{vrbl:processing_line}}'
+example_queries:
+- when will my payment post
+- how long does a payment take to go through
+- I paid but it is not showing
+- what is the cut off time for payments
+- will my payment arrive on time
+- how long does a mailed check take

@@ -1,0 +1,10 @@
+name: change_customer_name
+enabled: true
+actions: Hand the call off.
+content: Changing the name on the account.
+example_queries:
+- I want to change the name on my account
+- change my name
+- I got married and need to update the name on my account
+- change my first name
+- My last name is wrong on the account

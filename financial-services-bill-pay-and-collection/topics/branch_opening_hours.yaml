@@ -1,0 +1,12 @@
+name: branch_opening_hours
+enabled: true
+actions: If you don't have the branch details, say so; never guess a time or location. Clarify which branch the caller means when necessary. If you cannot help with what they need, offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: Branches and their opening hours.
+example_queries:
+- what are your branch opening hours
+- when is the branch open
+- opening times for branches
+- branch hours
+- I need to visit my local the bank branch tomorrow and want to know what time it opens in the morning
+- Could you tell me the opening hours for the branch nearest to me as I need to pop in this week
+- What are the typical opening and closing times for the bank branches and are you open on Saturdays

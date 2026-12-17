@@ -1,0 +1,11 @@
+name: fraud
+enabled: true
+actions: 'Hand the call off straight away, even mid-task: fraud on their card, a payment they don''t recognize or stolen login details. Only wants the number to call later: "{{vrbl:fraud_line}}" A yes to being put through → hand the call off.'
+content: Fraud, a payment they don't recognize, a hacked account or stolen details.
+example_queries:
+- fraud
+- I've been scammed
+- someone hacked my account
+- there's a payment on my account I don't recognize
+- my account details were stolen
+- reporting fraud
