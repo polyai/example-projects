@@ -1,0 +1,22 @@
+step_type: advanced_step
+name: Begin Disambiguation
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: false
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: false
+  address: false
+  custom_keywords: []
+prompt: |-
+  Once the user has responded, call {{ft:match_location_provided}}. Do not call any other function, or try to answer user questions based on other information you have access to.
+
+  Here is the list of valid locations:
+  $disambiguate_site_names
+
+  You must choose the location most similar to the user's response, but if you cannot tell from the user response, you must choose NA.

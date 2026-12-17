@@ -1,0 +1,15 @@
+name: complaint
+enabled: true
+actions: |-
+  Acknowledge the complaint. If you know how this restaurant handles complaints, explain it; if not, say so. Never promise a refund, a replacement or a callback, and never say you've noted or passed anything on unless a tool did.
+  If you cannot help with what they need, offer to put them through to the restaurant team or to take a message for the manager. If they want the team, hand the call off; if they'd rather leave a message, or the team can't be reached, call {{fn:start_message}} with topic 'complaint'. If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- I want to make a complaint
+- Can I submit a formal complaint?
+- I'm really unhappy about my visit
+- I had terrible service
+- Really bad service
+- Very poor service
+- I had unsatisfactory service at your restaurant
+- My order was wrong yesterday

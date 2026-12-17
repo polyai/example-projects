@@ -1,0 +1,8 @@
+name: email
+enabled: true
+actions: '{{vrbl:email_topic_actions}}'
+content: ''
+example_queries:
+- What's your email address?
+- Do you have an email address?
+- Can I send you an email?

@@ -1,0 +1,22 @@
+name: language_request_valid
+enabled: true
+actions: For a requested supported BCP-47 locale, call {{fn:confirm_conversation_language}} with that code and user_confirmed=false. Ask the exact confirmation question returned by the function and wait. If the caller then agrees, call it again with the same code and user_confirmed=true. If they decline, continue in the current language. Never substitute a different regional English locale from a topic example.
+content: ''
+example_queries:
+- Quiero hablar español
+- Quero falar português
+- Je voudrais parler français
+- Ich möchte Deutsch sprechen
+- Vorrei parlare italiano
+- Spanish
+- Portuguese
+- French
+- German
+- Italian
+- ¿hablas español?
+- Vous parlez français?
+- Você fala português?
+- Sprechen Sie Deutsch?
+- Parla italiano?
+- Can we speak Spanish?
+- I would prefer English

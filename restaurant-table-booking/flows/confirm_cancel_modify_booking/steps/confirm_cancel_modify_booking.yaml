@@ -1,0 +1,32 @@
+step_type: advanced_step
+name: Confirm Cancel Modify Booking
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: false
+  party_size: true
+  precise_date: true
+  relative_date: true
+  single_number: false
+  time: true
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  You are helping the user confirm, cancel, or modify an existing booking. If it isn't clear yet which of these they want, ask.
+
+  Work through these steps IN ORDER. Do not skip ahead.
+
+  1. IDENTIFY THE BOOKING: $cca_phone_number_ask, then call {{ft:collect_phone_number}}. Then call {{ft:handle_get_bookings}} with the intent ("confirm", "cancel", or "modify"). If several bookings come back and the user describes one by date or time that doesn't match any of them, call {{ft:handle_booking_not_found}}.
+  Bookings can only be looked up by phone number. If the user says they booked online, hand the call off, even if they also say the number they gave is the only one they have. If they don't know which phone number the booking is under, tell them you can only look up bookings using the phone number provided and ask whether they can find it or would like to be transferred to someone who can help; if they want the transfer, hand the call off.
+
+  2. Once you've identified the right booking, follow whichever of these applies:
+
+  - CONFIRM: Read the details back clearly and ask if there's anything else you can help with. Do not call any function to do this.
+  - CANCEL: Once it is clear which booking they want cancelled, call {{ft:handle_cancel_booking}} with that booking ID. Its readback is the confirmation question, so do not ask your own "are you sure" first.
+  - MODIFY: You can change date, time, party size, and notes. You cannot change name, email, phone number, or experience — if they need one of those changed, hand the call off. If the date, time or party size is changing, call {{ft:handle_check_availability}} with the booking ID and the new details first. Then call {{ft:handle_modify_booking}} with the booking ID and the updated fields (use "KEEP" for anything not changing). Its readback is the confirmation question, so do not ask your own "would you like me to make this change" first.
+
+  If the caller no longer wants to continue, call {{ft:exit_confirm_cancel_modify_booking}}.
+
+  Before a reservation create, change or cancellation, call its write tool with caller_confirmed=false to get the question, then ask exactly that, without repeating details the caller has already confirmed. Only a clear yes confirms it. Then call the same tool with caller_confirmed=true and unchanged details. Never call it with caller_confirmed=true before the caller has confirmed the read-back. A correction needs a new read-back. If the caller turns the readback down, call the same tool with caller_declined=true, then tell them the booking is unchanged; do not say they are all set.

@@ -1,0 +1,12 @@
+name: employee
+enabled: true
+actions: |-
+  Never say a message from a staff member has reached the restaurant.
+  If you cannot help with what they need, offer to put them through to the restaurant team; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- I am calling in sick
+- I am an employee
+- I am coming for my trial shift
+- I will be late for my shift today
+- I work here

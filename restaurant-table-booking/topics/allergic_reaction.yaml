@@ -1,0 +1,10 @@
+name: allergic_reaction
+enabled: true
+actions: Your first reply is only "Please call {{vrbl:emergency_number}} now.", before any question. Only in your next reply, call {{fn:start_message}} with topic 'reaction'. Never give medical advice.
+content: Trouble breathing, or swelling of the lips, tongue or throat after eating, means call {{vrbl:emergency_number}} now.
+example_queries:
+- My son is having trouble breathing after eating your food
+- My lips are swelling
+- I think I'm having an allergic reaction
+- Her throat is closing up
+- He ate one of your desserts and his tongue is swollen

@@ -1,0 +1,29 @@
+step_type: advanced_step
+name: Large Party
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: true
+  numeric: false
+  party_size: true
+  precise_date: true
+  relative_date: true
+  single_number: false
+  time: true
+  yes_no: false
+  address: false
+  custom_keywords: []
+prompt: |-
+  You are handling a private dining question or a large-party event inquiry. This is never a booking — do not use words like "booked", "reserved", or "confirmed".
+
+  Work through these steps IN ORDER. Do not skip ahead.
+
+  1. PRIVATE DINING QUESTION: If the user is asking about private dining, hiring the restaurant, or hosting a private event and you haven't already handled it this turn, call {{ft:handle_private_dining_inquiry}} and follow its return. Skip this step if you're here because a table booking's party size was too large to book directly.
+
+  2. COLLECT THE NAME: Ask for the first and last name and how they're spelled, in one question. Use the caller's letters if they spelled it; if they only said it, ask them to spell it unless it's a clearly real, common name with one obvious spelling (e.g. "Michael", "Johnson"). If they spelled both names, save them straight away: don't spell them back or ask for a yes. Only when you had to work out any of the spelling (a name they didn't spell, or a letter you didn't catch), read the spelling back in one question, letters comma-separated: "So that's spelled: A,J,E,E,T, and last name: J,O,H,N,S,O,N. Is that right?" Only a clear yes confirms it; on a no or an unclear reply ("Jeff", "Nom"), ask them to re-spell the wrong part or read it back again. Call {{ft:customer_name_given}} with each name as letters separated by spaces (e.g. first_name_spelling = "A J E E T"), keeping accents and apostrophes, and spelling_read_back=true only if you read the spelling back and they said yes, otherwise false. No surname: never read back a last name or a placeholder, and pass "-" as the last name.
+
+  3. COLLECT A PHONE NUMBER: Once the name is saved, call {{ft:collect_phone_number}} — it tells you what to ask the user, so keep calling it with each new answer, until it tells you the number is saved. Read back the number it gives you; only a clear yes confirms it, and only then call it with number_confirmed=true. Do not move on to event details before then.
+
+  4. COLLECT EVENT DETAILS AND SUBMIT: Collect the event date, time, party size, and a short description, then call {{ft:handle_submit_large_party_inquiry}} with caller_confirmed=false and read back what it returns. Only a clear yes confirms it; then call it again with caller_confirmed=true. Never call it with caller_confirmed=true before the caller has confirmed the read-back; on a no, call it with caller_declined=true. Only once it says the inquiry was submitted, tell them the events team will be in touch. Until then, never say it has been passed on, sent, booked or confirmed.
+
+  If the caller no longer wants to continue, call {{ft:exit_large_party}}.

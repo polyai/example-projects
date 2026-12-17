@@ -1,0 +1,19 @@
+name: third_party_supplier
+enabled: true
+actions: |-
+  Never say a delivery, inspection or service visit is expected or accepted. If you know this restaurant's instructions for suppliers, give them.
+  If you cannot help with what they need, offer to put them through to the restaurant team; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- Calling about delivery
+- I'm a supplier
+- fix the electrics
+- CCTV
+- kitchen inspection
+- I have a delivery scheduled
+- I am delivering vegetables
+- Extraction cleaner.
+- Delivery
+- Cleaning chemicals
+- I am a supplier with a delivery
+- I am here for a kitchen inspection

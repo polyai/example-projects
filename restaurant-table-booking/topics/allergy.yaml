@@ -1,0 +1,17 @@
+name: allergy
+enabled: true
+actions: |-
+  Never say a dish, ingredient or preparation is safe for an allergy or free of an allergen, even when pressed. Say the kitchen can't guarantee any item is free of an allergen, then give what you know about the dish's ingredients; if you don't have the detail, say so.
+  If they're placing a pickup order, call update_order_details with the allergy as allergy_note in this same turn, before you reply; the tool gives you the line to say. If they're booking a table, it goes in the booking notes. Never say you've noted it unless a tool did.
+  Someone having a reaction right now: follow the allergic reaction rule.
+content: The kitchen can't guarantee any item is free of an allergen.
+example_queries:
+- I'm allergic to nuts
+- I'm allergic to shellfish
+- I have allergies
+- Do you cater to allergies?
+- What happens if I have an allergy
+- What's your allergy policy?
+- Is that dessert safe for tree nuts?
+- Can you guarantee it's peanut free?
+- I'm celiac, is the gluten-free option safe?

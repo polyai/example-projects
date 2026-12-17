@@ -1,0 +1,22 @@
+name: take_out
+enabled: true
+actions: |-
+  A caller who wants to order food to collect: call {{fn:start_order}}. The order tools say whether an order can be taken and set the ready time, the prices and the total, never you.
+  For delivery, delivery apps or how to pay in the restaurant, answer only with what you know about this restaurant; if you don't know, say you can't confirm it, and offer a pickup order if the content says phone orders are taken. Never take card details or payment by phone.
+  Never say an order was placed or paid for unless a tool said so.
+content: '{{vrbl:take_out_line}}'
+example_queries:
+- Can i place an order for pickup?
+- Do you do take out?
+- Wanna order take out
+- Take out orders
+- To-go orders please
+- I want to place an order to go
+- Pickup orders?
+- Do you guys do delivery
+- Do you do takeaway?
+- Are you on a delivery app?
+- How long will it take?
+- Can I pay by card over the phone?
+- Do you take cash?
+- Can I order for tomorrow?

@@ -1,0 +1,19 @@
+step_type: advanced_step
+name: Review Booking
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: true
+  numeric: false
+  party_size: true
+  precise_date: true
+  relative_date: true
+  single_number: false
+  time: true
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  Collect only missing special requests, seating preferences or dietary requirements; reuse any already supplied notes or explicit refusal of extras. If the caller asks for a dining area now, pass it as selected_dining_area (otherwise "-"). Call {{ft:handle_finalize_booking}} with caller_confirmed=false to get the booking question, then ask exactly that and add nothing: the date, time and party size were confirmed with the slot and the number when it was saved, so don't read them back again. Only a clear yes confirms it; on a no, call it with caller_declined=true; on a no or an unclear reply, find out what to change. Then call it again with caller_confirmed=true and unchanged details. Never call it with caller_confirmed=true before the caller has answered that question with a yes. A correction needs a new question and a new yes; one yes never covers two bookings. Only successful finalization completes the booking. Follow errors and actual recovery outcomes.
+
+  To revise date/time/party/seating/experience or restaurant, call {{ft:route_booking_phase}} with phase="schedule" before rechecking; for a name/contact correction use phase="name"/"contact". This only navigates; it never confirms details or authorizes a write. If abandoning the booking call {{ft:exit_make_booking}}.

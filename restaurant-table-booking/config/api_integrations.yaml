@@ -1,0 +1,58 @@
+api_integrations:
+- name: opentable
+  description: Call OpenTable’s booking API from your functions to check availability and book, change or cancel reservations.
+  environments:
+    sandbox:
+      base_url: https://platform.opentable.com
+      auth_type: oauth2_client_credentials
+    pre-release:
+      base_url: https://platform.opentable.com
+      auth_type: oauth2_client_credentials
+    live:
+      base_url: https://platform.opentable.com
+      auth_type: oauth2_client_credentials
+  operations:
+  - name: availability_get
+    description: Get open times for a party size in a window around a start date and time.
+    method: GET
+    resource: /inhouse/v1/availability/{rid}
+  - name: availability_metadata_get
+    description: Get the restaurant’s dining areas, including each one’s real name — availability only returns dining area ids, never a name.
+    method: GET
+    resource: /v2/availability-metadata/{rid}
+  - name: consumer_availability_get
+    description: Get the times diners can book online, from OpenTable’s consumer API, for a party size around a start date and time.
+    method: GET
+    resource: /availability/{rid}
+  - name: experiences_get
+    description: List the restaurant’s active experiences, which availability and bookings can include.
+    method: GET
+    resource: /inhouse/v1/booking/experiences/{rid}
+  - name: guests_search
+    description: Look up the restaurant’s guest records by phone number.
+    method: POST
+    resource: /api/v1/guestsearch/restaurants/{rid}/guests/structuredSearch
+  - name: private_dining_lead_create
+    description: 'Send the restaurant a private dining enquiry: contact details, event date, time and type, and party size.'
+    method: POST
+    resource: /privatedining/restaurant/{rid}/leads
+  - name: reservation_cancel
+    description: Cancel a reservation.
+    method: DELETE
+    resource: /inhouse/v1/booking/{rid}/reservations/{reservationId}
+  - name: reservation_create
+    description: Book a held slot for a guest, with their name, phone and the reservation_token from slot_lock.
+    method: POST
+    resource: /inhouse/v1/booking/{rid}/reservations
+  - name: reservation_update
+    description: Change a reservation’s party size, date and time, or special request.
+    method: PUT
+    resource: /inhouse/v1/booking/{rid}/reservations/{reservationId}
+  - name: reservations_search
+    description: Find a guest’s reservations by phone number.
+    method: POST
+    resource: /inhouse/v1/booking/{rid}/reservations/search
+  - name: slot_lock
+    description: Hold a time slot for a party before booking it. Returns the reservation_token reservation_create needs.
+    method: POST
+    resource: /inhouse/v1/booking/{rid}/locks

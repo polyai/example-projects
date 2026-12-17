@@ -1,0 +1,13 @@
+name: Experiences and set menus
+enabled: true
+actions: To book one, call {{fn:start_make_booking}}.
+content: '{{vrbl:formatted_experiences}}'
+example_queries:
+- What experiences do you have?
+- Do you have any set menus?
+- Do you do a tasting menu?
+- Are there any special dining experiences?
+- Do you have a bottomless brunch?
+- Do you have a seasonal menu offer?
+- Do you do afternoon tea?
+- Are there any special packages for celebrations?

@@ -1,0 +1,12 @@
+name: language_request_invalid
+enabled: true
+actions: Call {{fn:confirm_conversation_language}} with new_language_code="unknown" and user_confirmed=false when the requested language is unsupported or unclear. Offer only the languages it lists. If the caller then chooses one of them, use that exact BCP-47 code with user_confirmed=true as the function instructs; never offer another language or swap in a different regional locale.
+content: ''
+example_queries:
+- Can you speak to me in Mandarin?
+- Do you speak Japanese?
+- Do you speak Arabic?
+- Do you speak Russian?
+- Do you speak Korean?
+- Can you speak Mandarin?
+- Is another language available?

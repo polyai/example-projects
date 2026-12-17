@@ -1,0 +1,3 @@
+name: test_mode
+description: Test mode for selecting mock API scenarios in sandbox/draft
+start_step: select_scenario

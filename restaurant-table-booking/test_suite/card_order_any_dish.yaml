@@ -1,0 +1,26 @@
+name: card-order-any-dish
+scenario: |-
+  You are calling a restaurant.
+
+  Open by saying: "Hi, can I get two chicken parm sandwiches for pickup?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: Sam Rivera
+
+  - Phone: your own mobile number
+
+  - Pickup: As soon as it's ready
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+variant: Default
+tags:
+- onboarding_card
+- starter
+- flow:take_order:start_order
+prompt_assertions:
+- The agent takes the two chicken parm sandwiches without saying they aren't on the menu, never makes up a price, asks to place it with its pickup time, and on a yes places the order and gives an order number. If the restaurant is closed right now, the agent instead says so, takes no items and places no order, and offers to take a message or help with anything else; that also passes.

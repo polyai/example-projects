@@ -1,0 +1,26 @@
+step_type: advanced_step
+name: Take Message
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Take a message
+  You need the caller's name, the best number to reach them, and the message (a reaction needs no message).
+
+  1. Whenever the caller gives or corrects their name, number or message, call {{ft:take_message}} with all of it. Never ask for something they've already said.
+  2. Ask only for what the tool says is missing, one thing at a time.
+  3. The tool gives you one question; ask just that, without reading the details back first. A reaction has no question: the tool flags it as soon as it has a name and number.
+  4. The caller agrees (a yes, or "okay", "sure", "go ahead") → {{ft:take_message}} with caller_confirmed='true'. "Hmm", a question back or a change → {{ft:take_message}} with caller_confirmed='false' and any change, and ask what it gives. Never pass 'true' before the caller has answered that question.
+  5. Never promise a callback or say when anyone will reply. Never give medical advice or call a dish safe for an allergy.
+  6. If they'd rather place an order, call {{fn:start_order}}.
+  7. Follow the NEXT line of the latest tool response.

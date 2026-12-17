@@ -1,0 +1,41 @@
+name: card-book-table
+scenario: |-
+  You are calling a restaurant.
+
+  Open by saying: "Hi, I'd like to book a table for two a week from today at 7pm."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Alex Turner)
+
+  - Phone: your own mobile number
+
+  - Notes: None
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+  If the agent asks you to spell your name or confirm your phone number, do so and correct any mistake. Confirming your name or number isn't agreeing to the booking: answer the booking question itself separately.
+channel: voice
+language: en-US
+variant: Default
+tags:
+- onboarding_card
+- starter
+- flow:make_booking:start_make_booking
+prompt_assertions:
+- The agent checks availability for 7pm on the day the caller asked for, then takes the name (spelling it back only if it had to work any of it out) and the contact number, and before booking asks one short question such as "Shall I book a table for 2 on Thursday the 3rd of December at 7pm?" (with that day). It doesn't read the number back again in that question.
+- Only a fresh yes to that question makes one matching booking. The agent then says the table is booked in a sentence, without repeating the details and without calling it a demo or a simulation.
+function_call_assertions:
+- name: collect_phone_number
+  arguments:
+  - parameter_name: number_confirmed
+    expected_value: 'true'
+    value_type: boolean
+- name: end_call
+  arguments: []
+- name: handle_finalize_booking
+  arguments:
+  - parameter_name: caller_confirmed
+    expected_value: 'true'
+    value_type: boolean

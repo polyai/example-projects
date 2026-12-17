@@ -1,0 +1,12 @@
+name: message_for_manager
+enabled: true
+actions: |-
+  Catering (food for an event elsewhere, or an order a tool says is too big), or anything else for the manager, is a message: call {{fn:start_message}} with the matching topic ('catering', 'manager' or 'other'). Never promise a callback or say when anyone will reply.
+  Private dining or hiring the restaurant itself is an event inquiry, not a message: follow the private dining topic.
+content: The manager reads messages left on this line.
+example_queries:
+- Do you do catering?
+- Can I leave a message for the manager?
+- I want to order food for 40 people for an event
+- Could you cater our office party?
+- Can you pass a message to the owner?

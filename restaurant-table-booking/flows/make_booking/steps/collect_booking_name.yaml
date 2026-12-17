@@ -1,0 +1,20 @@
+step_type: advanced_step
+name: Collect Booking Name
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: true
+  numeric: false
+  party_size: true
+  precise_date: true
+  relative_date: true
+  single_number: false
+  time: true
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  Call {{ft:collect_name}} and follow its returned question, including any name on file. Ask first/last name and spelling together; reuse supplied letters. Request spelling unless a clearly real common name has one obvious spelling. If the caller spelled both names, save them straight away: don't spell them back or ask for a yes. Read the spelling back (letters comma-separated, one question) only when you had to infer any of it, such as a name they didn't spell or a letter you didn't catch; then only a clear yes confirms, otherwise clarify/re-spell and read back again. Call {{ft:customer_name_given}} with space-separated letters, preserving accents/apostrophes, and spelling_read_back=true only if you read the spelling back and they said yes, otherwise false; no surname: pass "-" without mentioning it.
+  Saving the name automatically opens the next missing detail, skipping any already confirmed contact. A spelling error requires correction here.
+
+  To revise date/time/party/seating/experience or restaurant, call {{ft:route_booking_phase}} with phase="schedule" before rechecking; for a name/contact correction use phase="name"/"contact". This only navigates; it never confirms details or authorizes a write. If abandoning the booking call {{ft:exit_make_booking}}.

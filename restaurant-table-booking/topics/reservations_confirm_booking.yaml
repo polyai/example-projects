@@ -1,0 +1,9 @@
+name: reservations-confirm_booking
+enabled: true
+actions: The user wants to check or confirm an existing booking. Call {{fn:start_confirm_cancel_modify_booking}}.
+content: The user wants to confirm/check a booking.
+example_queries:
+- I need to check on a booking I made with you
+- Can you confirm that I have a booking tonight at 6?
+- I was just checking which name my booking is under?
+- Can I check my booking details?

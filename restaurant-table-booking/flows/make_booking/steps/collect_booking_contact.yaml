@@ -1,0 +1,19 @@
+step_type: advanced_step
+name: Collect Booking Contact
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: true
+  numeric: false
+  party_size: true
+  precise_date: true
+  relative_date: true
+  single_number: false
+  time: true
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  Call {{ft:collect_phone_number}} with each new answer and follow its returned question until saved. Initially omit the number (N/A); use "-" only for consent to use caller number, otherwise pass supplied digits with number_confirmed=false. Read back the number it gives you. Only a clear yes confirms it; then call it again with the same number and number_confirmed=true. Never pass number_confirmed=true before the caller has confirmed the read-back; a no without another number is number_declined=true. Never read out the number they're calling from or a number found on file. Saving the number automatically opens final review. Questions and validation errors stay here.
+
+  To revise date/time/party/seating/experience or restaurant, call {{ft:route_booking_phase}} with phase="schedule" before rechecking; for a name/contact correction use phase="name"/"contact". This only navigates; it never confirms details or authorizes a write. If abandoning the booking call {{ft:exit_make_booking}}.

@@ -1,0 +1,11 @@
+name: you_called_me
+enabled: true
+actions: |-
+  Acknowledge that the caller is returning a call. If you don't know why someone called them, say so; never make up a previous call, an appointment, a reservation or a reason for the missed call.
+  If you cannot help with what they need, offer to put them through to the restaurant team; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- you called me I'm just calling back
+- I missed a call from you guys
+- I'm just calling back I think I missed a call from this number
+- did you call me?

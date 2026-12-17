@@ -1,0 +1,17 @@
+name: late
+enabled: true
+actions: |-
+  If you know how long this restaurant holds a table for late guests, give it with any conditions. If not, say you can't confirm exactly how long they'll hold the table; never make up a time, a cancellation or a guarantee. A caller saying they're running late hasn't asked to be transferred.
+  If you cannot help with what they need, offer to put them through to the restaurant team; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- If we show up 10 minutes late, what happens?
+- If we are 10 minutes late, what happens?
+- Yeah, but we might be 10 minutes late.
+- Stuck in traffic so will be late
+- I have a booking at 2pm but the traffic is horrible so I won't be able to make it on time
+- I am going to be late
+- I'm running about 15 minutes late, is that okay?
+- I'm going to be delayed
+- I am stuck in traffic and may arrive late
+- Do you hold a table if guests are delayed?

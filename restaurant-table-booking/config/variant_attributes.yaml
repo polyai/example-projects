@@ -1,2 +1,112 @@
-variants: []
-attributes: []
+variants:
+- name: Default
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Default: Poly Bistro
+- name: timezone
+  values:
+    Default: America/New_York
+- name: opening_hours
+  values:
+    Default: ''
+- name: phone_number
+  values:
+    Default: ''
+- name: address
+  values:
+    Default: ''
+- name: agent_name
+  values:
+    Default: ''
+- name: allow_transfer_ooh
+  values:
+    Default: 'false'
+- name: amend_booking_enabled
+  values:
+    Default: 'true'
+- name: cancel_booking_enabled
+  values:
+    Default: 'true'
+- name: csat_enabled
+  values:
+    Default: 'false'
+- name: disclaimer
+  values:
+    Default: ''
+- name: experiences_enabled
+  values:
+    Default: 'false'
+- name: greet_message
+  values:
+    Default: ''
+- name: greet_message_webchat
+  values:
+    Default: ''
+- name: large_party_handling
+  values:
+    Default: ''
+- name: private_events_enabled
+  values:
+    Default: 'true'
+- name: make_booking_enabled
+  values:
+    Default: 'true'
+- name: multilingual_ivr_enabled
+  values:
+    Default: 'false'
+- name: rid
+  values:
+    Default: ''
+- name: sister_site_bookings_enabled
+  values:
+    Default: 'false'
+- name: sister_sites
+  values:
+    Default: '[]'
+- name: staff_hours
+  values:
+    Default: ''
+- name: style_guide
+  values:
+    Default: ''
+- name: supported_languages
+  values:
+    Default: ''
+- name: transfer_number_STANDARD
+  values:
+    Default: ''
+- name: v2_availability_enabled
+  values:
+    Default: 'false'
+- name: guest_recognition_greeting_enabled
+  values:
+    Default: 'False'
+- name: guest_search_enabled
+  values:
+    Default: 'True'
+- name: internal_sms_number
+  values:
+    Default: ''
+- name: policy_order_lead_minutes
+  values:
+    Default: '20'
+- name: policy_large_order_lead_minutes
+  values:
+    Default: '45'
+- name: policy_large_order_items
+  values:
+    Default: '10'
+- name: policy_catering_items
+  values:
+    Default: '30'
+- name: policy_emergency_number
+  values:
+    Default: ''
+- name: kitchen_hours
+  values:
+    Default: ''
+- name: bar_hours
+  values:
+    Default: ''

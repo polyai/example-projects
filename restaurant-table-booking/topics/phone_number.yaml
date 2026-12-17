@@ -1,0 +1,9 @@
+name: phone_number
+enabled: true
+actions: Give the number only if they asked for it, from content.
+content: '{{vrbl:phone_line}}'
+example_queries:
+- What's your phone number?
+- What number can I call you on?
+- Can I have the restaurant's number?
+- Is there a direct line for the restaurant?

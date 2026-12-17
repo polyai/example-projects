@@ -1,0 +1,20 @@
+step_type: advanced_step
+name: Choose Booking Slot
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: true
+  numeric: false
+  party_size: true
+  precise_date: true
+  relative_date: true
+  single_number: false
+  time: true
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  Use the returned availability and caller's choice; do not re-ask known date/time/party details. Call {{ft:handle_select_booking_slot}} for the chosen slot; this holds, never completes, a booking. Collect price-option counts with {{ft:handle_select_experience_prices}} only when requested by selection. Disclose any returned deposit/card hold/prepayment; retry with payment_accepted=true only after explicit agreement. Never collect card details by phone. On payment refusal call {{ft:payment_requirement_refused}}; preserve refusal while exploring alternatives and never imply unknown policy or an all-paid sister site is free. If all options are rejected call {{ft:alternative_rejected}} once, naming what they turned down. Mention dining areas only when the caller asks which areas there are or asks to sit in one; then name the areas listed for the time they asked about, or for an alternative time. When they ask to sit in an area, pass it as selected_dining_area on {{ft:handle_select_booking_slot}} (or on {{ft:handle_finalize_booking}} if they ask for it later); never swap in another area for them, and if it has no table say so and let them choose.
+  Never ask for a name or contact number in this step: when the caller picks a slot, call {{ft:handle_select_booking_slot}} first. A successful hold automatically opens the next missing detail or final review. Follow that active step even if an older tool message mentions collecting a name; do not collect already confirmed same-site details again. Errors, payment questions and missing price counts stay here.
+
+  To revise date/time/party/seating/experience or restaurant, call {{ft:route_booking_phase}} with phase="schedule" before rechecking; for a name/contact correction use phase="name"/"contact". This only navigates; it never confirms details or authorizes a write. If abandoning the booking call {{ft:exit_make_booking}}.

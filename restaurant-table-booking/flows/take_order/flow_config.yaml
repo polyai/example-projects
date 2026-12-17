@@ -1,0 +1,3 @@
+name: take_order
+description: Take a pickup order for today. One Take Order step adds and removes items, sets the pickup time, takes the name and number (and the payment choice, only when a payment link can be texted), and places the order once the caller agrees. Prices, pickup times, opening hours and the question come from the tools. No ID&V is needed; card details are never taken.
+start_step: Take Order

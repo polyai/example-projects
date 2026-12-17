@@ -1,0 +1,16 @@
+name: lost_property
+enabled: true
+actions: |-
+  If you know how this restaurant handles lost property, explain it; if not, say so. Never say an item has been found, kept or returned.
+  If you cannot help with what they need, offer to put them through to the restaurant team or to take a message for the manager. If they want the team, hand the call off; if they'd rather leave a message, or the team can't be reached, call {{fn:start_message}} with topic 'lost_item'. If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- I think I left something in the restaurant
+- I've lost my wallet
+- I can't find my bag
+- I've left my coat
+- Do you have a lost and found?
+- I came in last week and I think I left something there
+- I left my purse in the restaurant yesterday, well I think I did. Has anything been handed in?
+- How do I get something back that I left in the restaurant?
+- How do I get something back that I left there?

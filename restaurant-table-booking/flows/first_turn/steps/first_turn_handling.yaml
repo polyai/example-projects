@@ -1,0 +1,52 @@
+step_type: advanced_step
+name: First Turn Handling
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: false
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: false
+  address: false
+  custom_keywords:
+  - Spanish
+  - português
+  - español
+  - Hola
+  - Olá
+  - French
+  - français
+  - Bonjour
+  - Portuguese
+  - German
+  - Deutsch
+  - Guten Tag
+  - Italian
+  - italiano
+  - Buongiorno
+  - Quero falar português
+  - Gostaria de falar em português
+  - Quiero hablar español
+  - Me gustaría hablar en español
+  - Je voudrais parler français
+  - Ich möchte Deutsch sprechen
+  - Vorrei parlare italiano
+dtmf_config:
+  is_enabled: true
+  inter_digit_timeout: 3
+  max_digits: 1
+  end_key: ''
+  collect_while_agent_speaking: true
+  is_pii: false
+prompt: |-
+  # CONTEXT
+
+  ## IVR MODE
+  The user has been presented with a DTMF language selection menu. They should press a digit to choose their language.
+  - If the user presses a digit (1-9), call {{ft:handle_language_ivr_selection}} with the digit they pressed.
+  - If the user speaks instead of pressing a digit, try to detect their language and call {{ft:handle_language_ivr_selection}} with the corresponding digit from the IVR menu.
+  - If the user is silent after two turns, call {{ft:exit_first_turn_flow}} to continue in the default language.

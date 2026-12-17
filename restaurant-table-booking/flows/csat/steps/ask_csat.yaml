@@ -1,0 +1,19 @@
+step_type: advanced_step
+name: ask_csat
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: false
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  Ask the user if they got what they needed from the call today.
+
+  If they also ask or want something, or someone else wants a word, deal with that first. Once they have nothing more, call {{ft:log_csat_response}} with the answer they gave. Only if they haven't answered yet, ask the question again.

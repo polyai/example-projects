@@ -1,1 +1,49 @@
-sms_templates: []
+sms_templates:
+- name: address
+  text: '[SMS_NOT_CONFIGURED]'
+  env_phone_numbers:
+    sandbox: ''
+    pre_release: ''
+    live: ''
+- name: email
+  text: '[SMS_NOT_CONFIGURED]'
+  env_phone_numbers:
+    sandbox: ''
+    pre_release: ''
+    live: ''
+- name: large_party_email_collection
+  text: '[SMS_NOT_CONFIGURED]'
+  env_phone_numbers:
+    sandbox: ''
+    pre_release: ''
+    live: ''
+- name: payment_link
+  text: '[SMS_NOT_CONFIGURED]'
+  env_phone_numbers:
+    sandbox: ''
+    pre_release: ''
+    live: ''
+- name: large_party
+  text: '[SMS_NOT_CONFIGURED]'
+  env_phone_numbers:
+    sandbox: ''
+    pre_release: ''
+    live: ''
+- name: menu
+  text: '[SMS_NOT_CONFIGURED]'
+  env_phone_numbers:
+    sandbox: ''
+    pre_release: ''
+    live: ''
+- name: private_dining
+  text: '[SMS_NOT_CONFIGURED]'
+  env_phone_numbers:
+    sandbox: ''
+    pre_release: ''
+    live: ''
+- name: take_out
+  text: '[SMS_NOT_CONFIGURED]'
+  env_phone_numbers:
+    sandbox: ''
+    pre_release: ''
+    live: ''

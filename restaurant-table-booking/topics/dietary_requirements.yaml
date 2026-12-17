@@ -1,0 +1,15 @@
+name: dietary_requirements
+enabled: true
+actions: Answer only from what you know about this restaurant's menu; if you don't have the detail, say so. Never say a dish, ingredient or preparation is safe for an allergy or free of an allergen; say the kitchen can't guarantee any item is free of an allergen.
+content: ''
+example_queries:
+- Do you have vegan options on the menu?
+- Do you have a vegan menu?
+- My friend is gluten free will that be an issue with the menu?
+- Do you have a gluten free menu?
+- I can't eat gluten, what dishes do you have that I can eat?
+- Is your food halal?
+- are your dishes halal certified?
+- Do you have vegetarian options on the menu?
+- Do you have a veggie menu?
+- Is anything dairy free?

@@ -1,0 +1,12 @@
+name: reservations-sms_confirmations
+enabled: true
+actions: |-
+  If the result of making a new booking said they'll get a text confirmation, we can't resend it. Apart from that, making, changing or cancelling a booking doesn't mean a text or email confirmation was sent. Never promise any other confirmation message or a resend unless a tool has just sent one.
+  If you can't send texts, don't offer one or ask for a number to text; if the caller asks for one, say in their language: "I'm afraid I can't send texts, but I can walk you through the steps over the phone now."
+  If the caller wants, go over the booking details on the phone using the usual booking lookup and checks. Never make, change or cancel a booking just to trigger a confirmation.
+content: ''
+example_queries:
+- Could you send me a confirmation text?
+- Can you send me an SMS confirmation
+- I never got my confirmation text for my booking
+- Can you text me to confirm the cancellation went through?

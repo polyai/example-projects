@@ -1,0 +1,3 @@
+name: make_booking
+description: Collect date/time/party details, check availability, hold a slot, and finalize a new table booking.
+start_step: Make Booking

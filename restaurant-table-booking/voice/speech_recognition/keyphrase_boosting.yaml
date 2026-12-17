@@ -1,1 +1,19 @@
-keyphrases: []
+keyphrases:
+- keyphrase: Amend booking
+  level: maximum
+- keyphrase: reservation
+  level: maximum
+- keyphrase: make booking
+  level: maximum
+- keyphrase: cancel reservation
+  level: default
+- keyphrase: Booking
+  level: maximum
+- keyphrase: staff
+  level: boosted
+- keyphrase: representative
+  level: boosted
+- keyphrase: front desk
+  level: boosted
+- keyphrase: customer service
+  level: boosted

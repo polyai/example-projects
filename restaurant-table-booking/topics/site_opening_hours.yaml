@@ -1,0 +1,18 @@
+name: site_opening_hours
+enabled: true
+actions: |-
+  Call {{fn:get_opening_hours}} with the date they asked about (YYYY-MM-DD) and answer from its result, in your own words. Give only what they asked: the day, the week, or whether we're open now.
+  If it isn't clear which restaurant they mean, find that out first. Never use a sister site's hours.
+  Table availability for a booking comes from the booking tools, never from opening hours. An unknown fact doesn't call for a transfer.
+content: ''
+example_queries:
+- when are you open?
+- When can I come in?
+- When can I make a booking for?
+- What time are you open today?
+- What are your opening hours?
+- Are you open on Monday night?
+- Are you closed tomorrow?
+- Will you be open tomorrow?
+- Are you open for breakfast on Sundays?
+- I have a booking at 8:45am but it says the site only opens at 9:00am, can I come in early?

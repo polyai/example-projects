@@ -1,0 +1,13 @@
+name: address
+enabled: true
+actions: '{{vrbl:address_topic_actions}}'
+content: |-
+  {{vrbl:address_line}}
+  For parking, directions and access, use only what you know about this restaurant; if you don't have the detail, say so. A missing detail isn't a reason to transfer.
+example_queries:
+- What's your address?
+- I can't find the restaurant
+- Can I have your address?
+- What is the location?
+- Which location is this?
+- Where are you located?

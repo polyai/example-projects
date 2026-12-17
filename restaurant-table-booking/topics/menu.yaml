@@ -1,0 +1,16 @@
+name: menu
+enabled: true
+actions: '{{vrbl:menu_topic_actions}}'
+content: ''
+example_queries:
+- What menus do you have?
+- Can I see a menu?
+- What dishes do you have on your menu?
+- What food do you have?
+- How much does your crème brulée cost?
+- How much your house white wine cost please?
+- How much is that?
+- What sides do you have?
+- Do you have desserts?
+- Is tax included?
+- Do you have any specials?
