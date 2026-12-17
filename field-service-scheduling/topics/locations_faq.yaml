@@ -1,0 +1,15 @@
+name: locations-faq
+enabled: true
+actions: 'Whether we cover an area: call {{fn:get_policy}} with about=''area'' and follow what it returns. Another property, an area it doesn''t name, or you can''t tell: If you cannot help with what they need, offer to put them through to the team; if they accept, hand the call off. If they ask for a person, follow the human help rules.'
+content: ''
+example_queries:
+- I have multiple homes - I need service in different locations
+- Do you have different locations in different states?
+- I have an existing account with you guys and I'm looking to add a new a second location
+- Can I get service at two of my properties?
+- would it be possible to get set up with you at my new house
+- I have an existing account but I want to add my new apartment to the coverage
+- adding a new address
+- new location
+- i was calling to see if you guys serviced my address
+- i needed to know the service range

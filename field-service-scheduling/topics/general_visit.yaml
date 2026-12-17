@@ -1,0 +1,6 @@
+name: general-visit
+enabled: true
+actions: A general visit doesn't mean we do every job or cover every address. Only start booking when the caller asks for a visit; don't offer one after answering a price or policy question.
+content: Our technicians will take a look and work out what's needed.
+example_queries:
+- I'm not sure what service I need, can I still schedule an appointment?

@@ -1,0 +1,12 @@
+name: inspection
+enabled: true
+actions: 'For whether estimates are free or what they cost, call {{fn:get_policy}} with about=''estimates'' and follow what it returns. Only start booking when they ask for a visit. An exact quote: If you cannot help with what they need, offer to put them through to the team; if they accept, hand the call off. If they ask for a person, follow the human help rules.'
+content: ''
+example_queries:
+- Do you offer free estimates or assessments?
+- free assessment
+- no-cost estimates?
+- Can I get a free assessment
+- free consultation or estimate
+- How much does an assessment or estimate cost?
+- Do you do free assessments before work starts?

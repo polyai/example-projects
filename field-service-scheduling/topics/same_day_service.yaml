@@ -1,0 +1,18 @@
+name: same_day-service
+enabled: true
+actions: 'A current problem or visit request: call {{fn:handle_service_request}}. Reporting a problem isn''t asking to book or be transferred. When they pick one of the urgent options, call it again with intent=urgent_menu_reply and their urgent_choice. Asking for today isn''t urgent by itself. Never turn down a same-day request yourself: call {{fn:handle_service_request}}, which says what we can do. Asking about the emergency service or what it costs: call {{fn:get_policy}} with about=''emergency'' and say what it returns; then, if you''d made the offer, ask again which they''d prefer.'
+content: ''
+example_queries:
+- Do you provide same-day or emergency services?
+- same day service
+- emergency service
+- I need someone out here ASAP
+- Is it possible to get someone out here today?
+- Would I be able to get a technician out immediately?
+- can I get someone out here within the next day or so?
+- I need service right now
+- emergency
+- This is an emergency
+- Water's pouring through my ceiling
+- Our heat's out
+- The AC died

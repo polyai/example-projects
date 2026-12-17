@@ -1,0 +1,15 @@
+name: spanish-handoff
+enabled: true
+actions: 'The caller wants to speak Spanish, so they have said what they need: hand the call off straight away.'
+content: ''
+example_queries:
+- Hola Spanish
+- Espanol
+- Hola
+- I don't speak English
+- Do you speak Spanish?
+- Spanish language
+- puedes hablar español?
+- no ingles
+- Do you offer any support in Spanish?
+- Hola, como estas?

@@ -1,0 +1,15 @@
+name: billing-question
+enabled: true
+actions: You can't look into bills or charges. If you cannot help with what they need, offer to put them through to our billing team; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- I think I was overcharged
+- My balance is incorrect
+- I can't seem to set up/turn off autopay
+- I can't seem to get my online payments to go through.
+- My credit card keeps declining
+- I received an invoice in the mail
+- billing department
+- I'm having a billing issue
+- I need to get a copy of my invoice
+- i pay/paid two hundred dollars for the annual service and i'm calling to confirm to get this in writing

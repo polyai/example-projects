@@ -1,2 +1,61 @@
-variants: []
-attributes: []
+variants:
+- name: Poly_Services
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Poly_Services: Poly Services
+- name: phone_number
+  values:
+    Poly_Services: ''
+- name: address
+  values:
+    Poly_Services: ''
+- name: address_info
+  values:
+    Poly_Services: ''
+- name: opening_hours
+  values:
+    Poly_Services: ''
+- name: timezone
+  values:
+    Poly_Services: America/Chicago
+- name: customer_portal_url
+  values:
+    Poly_Services: ''
+- name: agent_name
+  values:
+    Poly_Services: Mia
+- name: policy_services_not_offered
+  values:
+    Poly_Services: ''
+- name: policy_service_area
+  values:
+    Poly_Services: ''
+- name: policy_callout_fee
+  values:
+    Poly_Services: $89
+- name: policy_estimate_fee
+  values:
+    Poly_Services: $0
+- name: policy_after_hours_fee
+  values:
+    Poly_Services: $150
+- name: policy_emergency_service
+  values:
+    Poly_Services: Our emergency team can get someone out the same day, at any hour.
+- name: policy_min_booking_notice
+  values:
+    Poly_Services: 2 hours
+- name: policy_booking_horizon_days
+  values:
+    Poly_Services: '14'
+- name: policy_adult_present_required
+  values:
+    Poly_Services: Someone 18 or over
+- name: policy_cancellation_notice
+  values:
+    Poly_Services: 24 hours
+- name: policy_cancellation_fee
+  values:
+    Poly_Services: $50

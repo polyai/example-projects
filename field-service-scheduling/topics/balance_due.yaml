@@ -1,0 +1,17 @@
+name: balance-due
+enabled: true
+actions: |-
+  Answer with this, and do not read tool instructions aloud: {{vrbl:portal_offer}}
+  If you offered a text and they say yes, call {{fn:start_send_sms}} with sms_id="balance-due".
+content: ''
+example_queries:
+- How much do I owe?
+- How much do I need to pay?
+- Do I have a past balance?
+- What’s the amount due?
+- What’s the bill total?
+- Can you tell me how much I owe?
+- What’s the cost I need to settle?
+- How much do I need to cover?
+- What’s the balance?
+- How much is my tab?

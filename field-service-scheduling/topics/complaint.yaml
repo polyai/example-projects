@@ -1,0 +1,10 @@
+name: complaint
+enabled: true
+actions: Acknowledge the complaint. You can't log or resolve complaints; never say it was logged or passed on. If you cannot help with what they need, offer to put them through to the team; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- I want to make a complaint
+- I'm not happy with the work your technician did
+- The repair didn't fix anything and I'm really unhappy
+- Your technician left a mess
+- I'd like to complain about my last visit

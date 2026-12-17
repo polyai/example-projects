@@ -1,0 +1,19 @@
+name: service-request
+enabled: true
+actions: 'A visit request or service problem, or a service question that mentions danger: call {{fn:handle_service_request}} first. If it returns INFORMATION ONLY, just answer the question. Whether we do a job: first call {{fn:get_policy}} with about=''services''; if it''s a job we don''t do, say so in one sentence. Otherwise use the facts you have: if we do it, say so in one sentence and stop there; if we don''t, say so in one sentence; if you don''t know, say you don''t have that detail. If you cannot help with what they need, offer to put them through to the team; if they accept, hand the call off. If they ask for a person, follow the human help rules. An "okay" to your answer isn''t a booking request; only start booking if they ask for a visit.'
+content: ''
+example_queries:
+- plumbing
+- electrical work
+- HVAC repair
+- appliance repair
+- general maintenance
+- painting
+- roofing
+- landscaping
+- locksmith
+- gutter cleaning
+- Do you do roofs?
+- Do you fix water heaters?
+- Do you guys repair dishwashers?
+- Do you do landscaping?

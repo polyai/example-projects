@@ -1,0 +1,6 @@
+name: visit-intervals
+enabled: true
+actions: Answer how often to book or what a plan includes only with the facts you have. If you don't have the detail, say so. If you cannot help with what they need, offer to put them through to the team; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- How often should I schedule services?

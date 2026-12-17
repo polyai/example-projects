@@ -1,0 +1,15 @@
+name: setup-service
+enabled: true
+actions: 'If it isn''t clear, ask whether they already have an account with us. New to us, or a new service or plan: you can''t set that up. If you cannot help with what they need, offer to put them through to our team, who''ll get them set up; if they accept, hand the call off. If they ask for a person, follow the human help rules.'
+content: ''
+example_queries:
+- Yes, I'm interested in services.
+- interested in getting your service
+- new customer
+- set up account
+- set up services
+- I need field services.
+- I’m looking into getting your services.
+- I might need to set up a service plan.
+- I'm thinking about switching to your company.
+- I’m interested in setting something up with you.

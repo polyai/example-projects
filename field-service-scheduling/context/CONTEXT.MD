@@ -1,0 +1,46 @@
+# Field Service template
+
+Books, checks, moves and cancels technician visits for one home-services company, handles unsafe and urgent problems, answers service questions, gives the account number and texts portal links.
+
+- **Shape (flat):** one flow per task, each with one advanced step and a short numbered prompt. Task flows start with an entry function step that checks ID&V and picks the visit. Rules live in tool code (`functions/visits.py`, `functions/api_client.py`, `functions/idnv.py`); tools say what to read back and what to ask next, and end with a CALL STATE block.
+- **Connectors:** `functions/connector_flows.py` tags each task (JSON the platform reads) with the connectors its code already calls (`ready_with`, none yet), catalogue connectors worth suggesting (`suggest`), what a custom API integration would have to do (`custom_integration`), and its switch, `settings.<task>_flow_enabled` in real-time config (on unless false). Off, the task's gate transfers before ID&V; the flow stays in the project. Wiring a system in means replacing the matching helpers in `functions/api_client.py` and testing the flow; only then does the switch go back on. Attaching a connector alone doesn't wire anything.
+- **Safety:** `report_hazard` holds the signed-off lines. Gas, CO and fire end the call after the line; electrical hazards go to `EMERGENCY`; a medical emergency is told to hang up and call the emergency number (911 in the US and Canada, 999 in the UK, 112 elsewhere, by the variant's timezone; every safety line uses it). Urgent repairs are offered the emergency team or the first regular visit `policy_min_booking_notice` allows. `EMERGENCY` skips the out-of-hours line and goes to customer care until `EMERGENCY` has a number in `config/handoffs.yaml`.
+- **Booking:** the problem in the caller's words, inside or outside only when not obvious, then when ("earliest" for repairs, the caller's day for routine work). `find_visit_time` returns every open window from three working days before to three after the day asked for (never before tomorrow), or the first three working days with openings. The model offers the asked-for window alone when free, otherwise two at most. `make_new_appointment` takes the chosen window, checks it was looked up and is still open, and builds the readback.
+- **Consent:** a write called with `caller_confirmed='false'` returns its readback; an acknowledgement to that question is a yes; only a clear yes confirms it, and the step prompt never passes `caller_confirmed='true'` before the caller has confirmed the readback. No tool reads the transcript or counts caller turns to prove a reply; a write forgets its readback, so one yes can't make two writes. Done lines come back as data for the agent to say; only transfer lines and goodbyes are tool utterances.
+- **ID&V (lax):** caller ID matching one account, or the phone number on the account plus the account holder's name. The number is never read back. Two numbers with no account ask whether they're new to us; new customers go to `SALES`.
+- **Human help:** the agent hands off through the platform's handoff reasons, so every handoff goes to the default destination; `rules.txt` `## Human help` says when, without naming a tool. `functions/handoff.py` (routing by team, opening-hours and no-number checks) is not referenced by the prompts: task tools still transfer through it in code (`required_handoff`). A queue that is deleted or has no number goes to customer care.
+- **Hours:** from the variant. The FAQ answers today or the day asked about; blank hours are never closed. `parse_opening_hours` reads any dash as a hyphen.
+- **Facts:** the variant holds contact details, hours and `customer_portal_url` (blank by default, handled blank in code) and the `policy_*` business rules below, which code reads through `functions/policy.py` and `get_policy`; the onboarding scrape never writes `policy_*`. Topics carry configured content too. The company website, connected as a knowledge source, answers everything else. Nothing known: the agent says it doesn't have that information, never a guess; if it can't help, it offers to put the caller through to a colleague.
+
+## Defaults to confirm
+
+These are template defaults, not facts about the business: confirm each with the business and change it in Studio. Blank means the business has no such rule (notice and horizon fall back to the default).
+
+The UK and EUW copies ship the four fees in pounds and euros at the same amounts, £89 and €89 for a call-out and so on (their `variant_attributes` in `sync-config.yaml`), and a fee is said in the currency it is typed in ($ when it names none); the table lists the Studio and US values.
+
+| Attribute                       | Default                                                           | Controls                                                                                                                             |
+| ------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `policy_services_not_offered`   | blank                                                             | jobs declined, never booked; ships blank so any job books: suggest the trades you don't do (e.g. Roofing, Landscaping, Pest control) |
+| `policy_service_area`           | blank                                                             | ZIPs checked at booking; area answer                                                                                                 |
+| `policy_callout_fee`            | $89                                                               | call-out fee quoted                                                                                                                  |
+| `policy_estimate_fee`           | $0                                                                | estimate cost (free)                                                                                                                 |
+| `policy_after_hours_fee`        | $150                                                              | emergency call-out fee quoted                                                                                                        |
+| `policy_emergency_service`      | Our emergency team can get someone out the same day, at any hour. | urgent offer of the emergency team                                                                                                   |
+| `policy_min_booking_notice`     | 2 hours                                                           | first bookable window: same-day windows starting at least 2 hours from now; suggest 1 day for no same-day visits                     |
+| `policy_booking_horizon_days`   | 14                                                                | how far ahead visits are booked                                                                                                      |
+| `policy_adult_present_required` | Someone 18 or over                                                | who must be home for indoor visits                                                                                                   |
+| `policy_cancellation_notice`    | 24 hours                                                          | cancel/move notice before the fee                                                                                                    |
+| `policy_cancellation_fee`       | $50                                                               | late cancel/move fee                                                                                                                 |
+
+- **Fixtures:** John Smith 201-555-0123 (visit tomorrow 9 to noon, the leak under the sink), Jane Doe 212-555-0178 (no visits), Maria Garcia 512-555-0144 (visits tomorrow morning and Friday afternoon), Alex Chen 312-555-0166 (visit about six hours from now), 201-555-0199 (no account). Mock diary: Thursday mornings and Fridays full.
+- **Any number on mock:** on mock data any phone number verifies with whatever name the caller gives (a copy of John Smith's account and visit, under their name); the listed numbers, and 201-555-0122 (an explicit no-account fixture), are strict test records for the fail paths.
+
+## Onboarding test calls
+
+See `context/ONBOARDING_SCENARIOS.MD` for the caller cards and expected outcomes.
+
+## Text messaging
+
+SMS is off by default, including mock conversations. No proactive text offer, texting-number collection or success claim is allowed while it is off. An explicit request receives: "I'm afraid I can't send texts, but I can walk you through the steps over the phone now." Phone guidance uses only known tool/topic facts or current retrieved knowledge; no placeholder SMS body or URL is evidence.
+
+Texting is on once the project has an SMS number set up (the template's sender in `config/sms_templates.yaml`; the platform sends from its live number). Without one, texting stays off and nothing is sent. A text counts as sent only when the provider returns a message ID; otherwise the agent goes back to guiding the caller over the phone. There's no self-service setup screen for this yet.

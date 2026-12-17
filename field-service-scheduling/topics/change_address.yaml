@@ -1,0 +1,15 @@
+name: change-address
+enabled: true
+actions: 'They''ve moved or want to change the address on their account: you can''t change it. If you cannot help with what they need, offer to put them through to the team; if they accept, hand the call off. If they ask for a person, follow the human help rules.'
+content: ''
+example_queries:
+- Can I change the address on my account if I have moved?
+- I moved houses
+- changing my address
+- we just moved to a new house/apartment/condo
+- I moved and need to change the address associated with my account.
+- I'm at a new address now
+- I need to change my address in the portal
+- Hi there, we moved recently from 1880 Columbia Road to 90 7th Avenue, so I'll need to update that in your portal
+- I just wanted to inform you of our new address which is on Nicoll Street
+- We no longer live at that house so we'll be needing to change our service address

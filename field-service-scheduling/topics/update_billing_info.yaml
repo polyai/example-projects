@@ -1,0 +1,14 @@
+name: update_billing-info
+enabled: true
+actions: |-
+  Answer with this, and do not read tool instructions aloud: {{vrbl:portal_offer}}
+  If you offered a text and they say yes, call {{fn:start_send_sms}} with sms_id="update-billing-info".
+content: ''
+example_queries:
+- How do I update my billing information?
+- update billing info
+- change billing details
+- we had to change our credit card and I think our credit card was stopped. I'd like to put another credit card down.
+- update payment information
+- update card on file
+- update card

@@ -1,0 +1,9 @@
+name: financing-options
+enabled: true
+actions: 'Answer financing questions only with the facts you have. If you don''t have them, or they want to apply: If you cannot help with what they need, offer to put them through to the team; if they accept, hand the call off. If they ask for a person, follow the human help rules.'
+content: ''
+example_queries:
+- Do you offer financing options for services?
+- financing
+- finance
+- payment options

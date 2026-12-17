@@ -1,0 +1,13 @@
+name: cancel-subscription
+enabled: true
+actions: You can't change or cancel plans. If you cannot help with what they need, offer to put them through to the team who look after plans; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- I would like to speak to someone because I wanted to end my contract.
+- cancel my account
+- cancel subscription
+- too expensive
+- canceling you
+- cancel service(s)
+- my name is a j clark and i initially signed up for your service but i think i wanna put this off for a bit
+- i wanna put off the plan

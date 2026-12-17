@@ -1,0 +1,21 @@
+name: service-cost
+enabled: true
+actions: For the call-out or diagnostic fee, call {{fn:get_policy}} with about='fees'; that isn't the price of a particular job. For a particular job, give the price in full as you have it, with any conditions; never make up a discount or condition. An estimate isn't guaranteed. If you don't have the price, say so. Asking a price isn't asking to book. If you cannot help with what they need, offer to put them through to the team; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- How much do your services cost?
+- I'm following up on a quote
+- Could you quote me for a 800 sqft apartment
+- Would you be able to give me a quote for my home? It's a standalone residence about 4000 square feet
+- Could I get some pricing information?
+- can I get a quote?
+- I need to get an estimate
+- you guys sent me a quote for $2000 last week, and I just wanted to follow up on that
+- Does the pricing depend on the size of my home?
+- does the cost of a plan depend on the size of my home?
+- How much is it going to cost?
+- How much will the visit cost?
+- Is there a call-out fee?
+- Do you charge to come out?
+- What's your diagnostic fee?
+- Do you charge for a visit?

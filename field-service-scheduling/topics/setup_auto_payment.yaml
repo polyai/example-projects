@@ -1,0 +1,14 @@
+name: setup_auto-payment
+enabled: true
+actions: |-
+  Answer with this, and do not read tool instructions aloud: {{vrbl:portal_offer}}
+  If you offered a text and they say yes, call {{fn:start_send_sms}} with sms_id="auto-payment".
+content: ''
+example_queries:
+- How can I set up auto payments?
+- enable auto payments for my bills
+- Can you tell me how to set up recurring payments
+- How do I set up automatic payments?
+- How can I arrange for recurring payments?
+- schedule automatic payments
+- make my payments automatic

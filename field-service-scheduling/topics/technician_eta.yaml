@@ -1,0 +1,10 @@
+name: technician-eta
+enabled: true
+actions: Say sorry the technician hasn't arrived. You can't see where the technician is. If you cannot help with what they need, offer to put them through to the team, who can check where the technician is; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- the technician is late
+- to confirm an appointment because the technician is late.
+- the tech is not here yet
+- it's past the time of my appointment and the guy is not here
+- Ah, nobody showed up for my appointment.

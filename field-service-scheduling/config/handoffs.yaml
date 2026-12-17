@@ -1,1 +1,25 @@
-handoffs: []
+handoffs:
+- name: CUSTOMER_CARE
+  description: Customer care, the default destination for general transfers, plans and cancellations
+  is_default: true
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: BILLING
+  description: Billing, invoices and payments
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: EMERGENCY
+  description: Emergency team for urgent repairs and electrical hazards, at any hour
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: SALES
+  description: New customers, quotes and new service setup
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''

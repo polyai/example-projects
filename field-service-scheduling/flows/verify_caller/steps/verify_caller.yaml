@@ -1,0 +1,30 @@
+step_type: advanced_step
+name: Verify Caller
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+dtmf_config:
+  is_enabled: true
+  inter_digit_timeout: 4
+  max_digits: 10
+  end_key: '#'
+  collect_while_agent_speaking: false
+  is_pii: true
+prompt: |-
+  Find account by phone, then full name; never read the phone number back or echo supplied digits.
+  1. Ask: "Sure, I can help with that. First I just need to find your account. What's the phone number on it?" Already supplied name/number: call {{ft:verify_caller}} now.
+  2. Call {{ft:verify_caller}} after every answer, including no/okay/hmm, before replying. Pass numbers as digits, even incomplete; never guess/pad. Started a number but no digits: "Go ahead." and wait.
+  3. Follow latest tool wording. "attempt N of M": repeat its question then pass every answer; tool owns checks/retries. Never re-ask in your own words; never offer a transfer yourself.
+  4. A yes or an acknowledgement ("okay", "sure", "yeah") is phone_confirmed='true', with no number, only to its caller-ID/same-number-after-miss question.
+  5. Once the caller answers "Are you new to us?", call {{ft:verify_caller}} with new_customer='true' if new, else 'false'; collect nothing else there. Never call it before they've answered.
+  6. Missing/refused details or no other number: caller_cannot_verify='true'. Never reveal/hint whose account it is. Answer topic questions briefly, then resume missing details.

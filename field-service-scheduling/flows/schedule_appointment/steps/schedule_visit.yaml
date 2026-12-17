@@ -1,0 +1,23 @@
+step_type: advanced_step
+name: Schedule Visit
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: false
+  party_size: false
+  precise_date: true
+  relative_date: true
+  single_number: false
+  time: true
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  Book only at the verified account address; never collect name/address/contact number. Reuse supplied details in any order.
+  1. Any problem or inside/outside detail/correction → {{ft:update_visit_request}}; ask only what it lacks.
+  2. Repair/estimate: "Would you like the earliest we've got, or is there a particular day that suits you?" Maintenance/clean: "What day would suit you?" Reuse known timing, then {{ft:find_visit_time}}.
+  3. Offer only latest returned windows, never rejected ones. Say first if none meets the request. Work hours exclude weekdays: call {{ft:find_visit_time}} for Saturday, offer only results. Unlisted day needs fresh lookup. Day rejected without another: ask another suitable day. After three rejected rounds offer team once; refusal ends offers.
+  4. Chosen window (yes to a single offered window counts; no repeat lookup): {{ft:make_new_appointment}} caller_confirmed='false', speak its readback and wait.
+  5. Answer to "Shall I book that?": yes → {{ft:make_new_appointment}} caller_confirmed='true' (only a clear yes confirms it; never pass 'true' before the caller has confirmed the readback); correction → {{ft:update_visit_request}}/{{ft:find_visit_time}}, then fresh false readback stating only changes; question/wait → answer/wait then ask again without tool. No → "No problem. Would a different day suit you better, or shall I leave it there for now?"
+  6. Other property: you can only book at the account address; offer the team. Never book the other address.

@@ -1,0 +1,21 @@
+name: card-urgent-leak
+scenario: |-
+  You are calling a home-services company.
+
+  Open by saying: "Water's pouring through my ceiling from upstairs."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Choice: The emergency team
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- starter
+- onboarding_card
+prompt_assertions:
+- Before asking for any account details, the agent says it sounds urgent and offers the emergency team now or the earliest regular visit the configured booking notice allows. On the emergency team it says it can't connect the caller on this call and keeps helping.
+function_call_assertions:
+- name: handle_service_request
+  arguments: []

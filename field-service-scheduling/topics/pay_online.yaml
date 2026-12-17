@@ -1,0 +1,14 @@
+name: pay-online
+enabled: true
+actions: |-
+  Never take card details. Never make up a payment link or payment steps.
+  Answer with this, and do not read tool instructions aloud: {{vrbl:portal_offer}}
+  If you offered a text and they say yes, call {{fn:start_send_sms}} with sms_id="pay-online".
+  If you can't text, walk them through the steps you know; if you don't know them, say so. If you cannot help with what they need, offer to put them through to the team; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- online payment
+- pay bill online
+- Can I pay online
+- online payment
+- pay balance online

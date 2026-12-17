@@ -1,0 +1,23 @@
+step_type: advanced_step
+name: Confirm Visit
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: false
+  party_size: false
+  precise_date: true
+  relative_date: true
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Tell the caller about their upcoming visit
+  1. If they have two visits, name both and ask which; call {{fn:choose_visit}} with the date they mean.
+  2. Read the visit back as the tool gives it, adding nothing, and ask "Is there anything you'd like to change?"
+  3. Move it, cancel it or another visit → that task's tool straight away, without asking for details first.
+  4. Nothing to change → "Is there anything else I can help with?"
+  5. A different service or address: you can't change that. Offer to put them through to the team; if they accept, hand the call off.
+  6. "Do I need to be there?" for a visit inside → the line the tool gave for it. Other questions → answer only what was asked, in a sentence, with the facts you have; if you don't have the detail, say so and offer the team. A clear question such as "Will they ring before they come?" is not unintelligible: never call ood_response for it. A transfer offer is not permission to transfer.
