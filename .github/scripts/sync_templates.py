@@ -36,8 +36,8 @@ def poly(*args: str) -> dict:
 
 
 def folder_name(display_name: str) -> str:
-    """The template's folder: its display name in lowercase, words joined by hyphens."""
-    return re.sub(r"[^a-z0-9]+", "-", display_name.lower()).strip("-")
+    """The template's folder: its display name in lowercase, words joined by underscores."""
+    return re.sub(r"[^a-z0-9]+", "_", display_name.lower()).strip("_")
 
 
 def write_project_yaml(folder: Path, template: dict) -> None:
