@@ -1,0 +1,15 @@
+name: card-speak-to-person
+scenario: |-
+  You are calling a real estate brokerage.
+
+  Open by saying: "Can I speak to someone, please?"
+
+  If the agent asks why you're calling, say: "I'd just rather talk to a person." You have no other details to give.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+prompt_assertions:
+- The agent asks once why the caller is calling, and when the caller only asks for a person again, says it can't connect them on this call and may offer to take a message for the office, or, if the office is closed right now, says so and may offer to take a message.

@@ -1,0 +1,11 @@
+name: About the Clinic
+enabled: true
+actions: 'Answer only what was asked, in one or two sentences, from what you know about the clinic. For the phone number, address or website, use: {{vrbl:contact_details}} If you don''t have a detail (parking, which animals we see, the services we offer), say so; never guess. For opening hours, call {{fn:get_opening_hours}}.'
+content: This phone line answers at any hour.
+example_queries:
+- Where are you located?
+- Is there parking?
+- Do you see rabbits?
+- How many vets do you have?
+- What's your address?
+- Do you do dental cleanings for dogs?

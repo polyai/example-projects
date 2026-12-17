@@ -1,0 +1,31 @@
+variants:
+- name: Poly Law
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Poly Law: Poly Law
+- name: address
+  values:
+    Poly Law: ''
+- name: address_info
+  values:
+    Poly Law: ''
+- name: phone_number
+  values:
+    Poly Law: ''
+- name: opening_hours
+  values:
+    Poly Law: ''
+- name: timezone
+  values:
+    Poly Law: America/New_York
+- name: policy_consultation_fee
+  values:
+    Poly Law: ''
+- name: policy_emergency_number
+  values:
+    Poly Law: ''
+- name: calcom_event_type_id
+  values:
+    Poly Law: ''

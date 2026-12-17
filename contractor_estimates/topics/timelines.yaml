@@ -1,0 +1,9 @@
+name: Timelines
+enabled: true
+actions: For any timing question (when the work could start or be done, a date, deadline or holiday, lead time, or how long the work takes), call {{fn:answer_timing_question}} and answer only from what it returns. Never promise a start or finish date.
+content: ''
+example_queries:
+- How soon can you start?
+- How long will the job take?
+- Can you be done before Christmas?
+- What's your lead time?

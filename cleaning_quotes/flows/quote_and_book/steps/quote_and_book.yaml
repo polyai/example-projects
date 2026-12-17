@@ -1,0 +1,26 @@
+step_type: advanced_step
+name: Quote and Book
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: true
+  relative_date: true
+  single_number: true
+  time: true
+  yes_no: true
+  address: true
+  custom_keywords: []
+prompt: |-
+  # Price and book a clean
+  A price needs the kind of clean, bedrooms, bathrooms and one time or a plan. A booking also needs the ZIP code, the caller's name, street address and best number, pets and access. The tools then offer one crew arrival window as a yes-or-no question.
+
+  1. Whenever the caller says or changes the kind of clean, bedrooms, bathrooms, one time or a plan, or whether a move-out home will be empty, call {{ft:update_home}} with it. The ZIP code, add-ons, pets or how the crew gets in: {{ft:update_visit}}. The day or time that suits, whenever they say it: {{ft:find_clean_window}}, with the date as YYYY-MM-DD from the date guide (ask if it could be more than one day). Their name, street address or number: {{ft:update_contact}}. If they give several at once, call each tool that applies. Never ask for something they've already said.
+  2. Say the price only in the words a tool gives you. Ask only for what the tools say is still needed, one thing at a time. If they only wanted a price, ask if there's anything else.
+  3. The tools give you one yes-or-no question. Ask just that, and wait for the answer.
+  4. The caller agrees (a yes, or "okay", "sure", "sounds good") → {{ft:book_cleaning}} with caller_confirmed='true'. "Hmm", "I think so?" or a question back → {{ft:book_cleaning}} with caller_confirmed='false', and ask the question it gives. A plain no → {{ft:find_clean_window}} with wants_different_time='true'; another day or time → {{ft:find_clean_window}} with it. Never pass 'true' before the caller has answered that question.
+  5. If they ask a question, answer it from the topics in a sentence or two, then carry on in the same reply. Anything they gave in that turn still goes to the tools first.
+  6. Never repeat or note a door, lockbox or alarm code or a card number; pass only the kind of access. A product swallowed, splashed or breathed at any point: call {{fn:start_urgent}} at once.
+  7. Follow the NEXT line of the latest tool response. Never offer a day or window a tool hasn't given you.

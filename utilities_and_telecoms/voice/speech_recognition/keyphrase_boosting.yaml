@@ -1,0 +1,43 @@
+keyphrases:
+- keyphrase: account number
+  level: default
+- keyphrase: ZIP code
+  level: boosted
+- keyphrase: postcode
+  level: default
+- keyphrase: balance
+  level: default
+- keyphrase: payment
+  level: default
+- keyphrase: outage
+  level: boosted
+- keyphrase: power cut
+  level: boosted
+- keyphrase: gas
+  level: maximum
+- keyphrase: smell gas
+  level: maximum
+- keyphrase: sparking
+  level: boosted
+- keyphrase: broadband
+  level: boosted
+- keyphrase: meter reading
+  level: default
+- keyphrase: moving house
+  level: boosted
+- keyphrase: autopay
+  level: default
+- keyphrase: direct debit
+  level: default
+- keyphrase: oxygen
+  level: boosted
+- keyphrase: dialysis
+  level: boosted
+- keyphrase: 'yes'
+  level: default
+- keyphrase: 'no'
+  level: default
+- keyphrase: yeah
+  level: default
+- keyphrase: website
+  level: default

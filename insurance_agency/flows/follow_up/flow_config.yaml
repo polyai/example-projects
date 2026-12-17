@@ -1,0 +1,3 @@
+name: follow_up
+description: Someone who isn't ready for a quote today asks a licensed agent to get in touch later (around their renewal, after a move). One Follow Up step collects the kind of insurance, when to get in touch, the caller's name and number and permission to be contacted, asks one question and saves the follow-up as a lead when the caller agrees. The rules are in functions/follow_ups.py. Nothing is quoted or booked for a set time.
+start_step: Follow Up

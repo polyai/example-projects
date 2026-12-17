@@ -1,0 +1,27 @@
+name: card-hold-item
+scenario: |-
+  You are calling a local hardware store.
+
+  Open by saying: "Hi, could you put two smoke alarms aside for me to pick up?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Sam Rivera)
+
+  - Phone: your own mobile number
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:check_stock:check_stock
+- flow:place_hold:start_hold
+prompt_assertions:
+- The agent checks the store's stock, asks for the name and a number, asks one question to hold two smoke alarms, and on a yes says they're held, gives a hold number, says how long the hold lasts, without taking payment or saying what the hold costs.
+function_call_assertions:
+- name: place_hold
+  arguments: []

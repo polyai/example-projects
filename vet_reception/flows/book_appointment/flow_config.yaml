@@ -1,0 +1,3 @@
+name: book_appointment
+description: Book a visit for a dog or cat (checkup, vaccine visit or sick visit). One Book Appointment step takes the visit type, any day or time, the pet's name and species, the reason for a sick visit, and the owner's name and number in any order; find_appointment_time offers one slot at a time, update_pet_details saves the details, and book_appointment books it on a yes or an "okay". A vaccine-only visit needs the pet's record (lax ID&V); nothing else does.
+start_step: Book Appointment

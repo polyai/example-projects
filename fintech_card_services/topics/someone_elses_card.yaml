@@ -1,0 +1,14 @@
+name: someone_elses_card
+enabled: true
+actions: |-
+  Say the line in the content (he, she or they for the person, as fits).
+
+  You cannot make changes for them, so offer to put them through to card security; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: |-
+  The caller is asking about a card that belongs to someone else, such as a parent, partner or child.
+  Line: "{{vrbl:someone_elses_line}}"
+example_queries:
+- my mum's lost her card, can you block it for her
+- my dad's card was stolen
+- I'm calling about my wife's card
+- can you freeze my son's card

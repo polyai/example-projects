@@ -1,0 +1,26 @@
+name: card-cancel-consultation
+scenario: |-
+  You are calling a medical spa.
+
+  Open by saying: "I need to cancel my consultation."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: your own mobile number
+
+  - Name: any name (e.g. Jane Smith)
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:cancel_consultation:start_cancel
+prompt_assertions:
+- After asking for the phone number and name, the agent names the consultation with its day and time, asks whether to cancel it, and cancels it on a yes.
+function_call_assertions:
+- name: cancel_consultation
+  arguments: []

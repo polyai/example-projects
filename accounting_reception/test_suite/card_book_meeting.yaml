@@ -1,0 +1,31 @@
+name: card-book-meeting
+scenario: |-
+  You are calling a tax and accounting firm.
+
+  Open by saying: "Hi, I'd like to book a meeting about my tax return."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Phone: your own mobile number
+
+  - New or existing: New client
+
+  - When: The soonest time, by video; take the first time offered
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:book_appointment:start_appointment
+prompt_assertions:
+- The agent books a tax return meeting by video at a time it offered, asks one question before booking, and books it on a yes without giving any tax advice.
+function_call_assertions:
+- name: book_appointment
+  arguments: []
+- name: start_appointment
+  arguments: []

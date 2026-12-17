@@ -1,0 +1,7 @@
+sms_templates:
+- name: join_link
+  text: 'Thanks for calling {{vrbl:site_name}}! Join on the {{vrbl:join_plan}} plan here: {{vrbl:join_url}}'
+  env_phone_numbers:
+    sandbox: ''
+    pre_release: ''
+    live: ''

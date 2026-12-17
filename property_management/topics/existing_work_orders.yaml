@@ -1,0 +1,10 @@
+name: Existing Work Orders
+enabled: true
+actions: Call {{fn:start_ticket_status}} straight away, with the ticket number if they gave one; don't ask for it first.
+content: Existing work orders are looked up after the caller confirms the phone number on their tenant record and their name. Ticket numbers are L R and five digits. Share details only once the tools have verified the caller.
+example_queries:
+- I'm calling about a ticket I already have
+- What's the status of my repair?
+- When is someone coming for my work order?
+- I put in a request last week
+- Checking on ticket L R two zero four one seven

@@ -1,0 +1,11 @@
+name: Job Site Safety
+enabled: true
+actions: 'For any water leak, gas smell, water near electrics, sagging ceiling, injury or unsecured work area, call {{fn:start_job_site_issue}} at once, before you say anything else; it gives the safety step. Never give repair steps beyond it. Whether we do emergency repairs: only from the knowledge base. Anyone hurt or trapped: call {{vrbl:emergency_number}}.'
+content: ''
+example_queries:
+- Water is coming through my ceiling
+- I smell gas
+- The ceiling is sagging
+- Someone got hurt on the site
+- There's water near the outlets
+- Do you do emergency repairs?

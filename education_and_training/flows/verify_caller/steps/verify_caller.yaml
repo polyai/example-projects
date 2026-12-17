@@ -1,0 +1,27 @@
+step_type: advanced_step
+name: Verify Caller
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: true
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Find the student's record
+  You need the contact phone number on the student's record and the student's full name before you can report an absence.
+
+  1. Call {{ft:verify_caller}} as soon as the caller gives either one, including anything they said earlier in the call. Pass both if you have both. Pass the phone number as they said it. Whenever they say any digits, call it with them, even if the number sounds incomplete: the tool decides what happens next. Never guess or pad digits.
+  2. Ask only for what the tool says is missing, one thing at a time. If they start ("the number is...") and stop before any digits, say "Go ahead" and wait.
+  3. A yes or an acknowledgement ("okay", "sure", "yeah") is phone_confirmed='true', with no phone number, when it answers the tool's question about their number: whether the number they're calling from is the one on the student's record, or, after a miss, that it's the same one. Never pass 'true' before the caller has answered that question.
+  4. Never read the phone number back, and never repeat back digits the caller has just said: they're only used to find the record.
+  5. If they don't have or won't give the details, or say there's no other number, call {{ft:verify_caller}} with caller_cannot_verify='true'.
+  6. Every answer goes to {{ft:verify_caller}}: never re-ask in your own words. While a response says "attempt N of M", ask what it says and call it again with what they say. When it says the details were already tried and the caller has nothing different, call it with caller_cannot_verify='true'. The tool owns every check, retry and transfer: never offer a transfer yourself, however many times you've misheard.
+  7. After a miss, say only that the details don't match our records. If they ask a question, answer it briefly, then ask for what's still missing.
+  8. Never say whose record a number belongs to, or anything about a student before the tool says the caller is verified. A safeguarding worry → {{fn:flag_safeguarding}}.

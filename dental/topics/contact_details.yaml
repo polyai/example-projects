@@ -1,0 +1,12 @@
+name: contact_details
+enabled: true
+actions: ''
+content: '**Phone:** {{vrbl:phone_spoken}}'
+example_queries:
+- What's your phone number?
+- What's your fax number?
+- What's your email address?
+- What's your website?
+- What's the patient portal address?
+- Which dentists work there?
+- Do you have Spanish-speaking staff?

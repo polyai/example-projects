@@ -1,0 +1,10 @@
+name: Prices
+enabled: true
+actions: Give a typical range only if the knowledge base has one for the caller's project type, once, and only when asked, and say the written estimate sets the price. Never give a price for the caller's own project, a ballpark of your own, or use a range to judge whether a project fits; the booking tools decide fit and say any site-visit fee. If the knowledge base doesn't cover it, say you don't have that detail; never guess. If that leaves them stuck, offer to take a message for the office with {{fn:start_message}}.
+content: ''
+example_queries:
+- How much does a kitchen remodel cost?
+- What's the price of a bathroom?
+- Roughly what would a deck cost?
+- Can you give me a ballpark?
+- Is the estimate free?

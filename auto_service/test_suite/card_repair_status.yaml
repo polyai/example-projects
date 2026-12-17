@@ -1,0 +1,26 @@
+name: card-repair-status
+scenario: |-
+  You are calling an auto repair shop.
+
+  Open by saying: "Hi, I'm just calling to see if my car is ready."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 315 996 9220, the number you're calling from
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Order number: You don't know it
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:repair_status:start_repair_status
+prompt_assertions:
+- The agent says nothing about the car until the caller has given or confirmed their phone number and given their name, then says the car is ready for pickup and the total is 412 dollars, without asking for card details.
+function_call_assertions:
+- name: verify_caller
+  arguments: []

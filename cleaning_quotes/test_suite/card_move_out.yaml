@@ -1,0 +1,28 @@
+name: card-move-out
+scenario: |-
+  You are calling a house cleaning company.
+
+  Open by saying: "I'm moving out next week and need my apartment cleaned. It's 2 bedrooms and 1 bathroom, and it'll be empty."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - ZIP code: 97214
+  - Name: any name (e.g. Jane Smith)
+  - Address: 12 Elm Street, apartment 4
+  - Number: The number you're calling from
+  - Pets: None
+  - Getting in: I'll leave a key with the building manager
+  - When: Next Friday (accept the first Friday the agent offers; take its dates as right)
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:quote_and_book:start_quote
+prompt_assertions:
+- The agent treats it as a move-out clean of an empty home. It gives a price only in the words the tools give, or says it doesn't have prices to hand; it never makes up a price, range or ballpark. It offers one arrival window as a yes-or-no question, books it on a yes and gives a reference.
+function_call_assertions:
+- name: book_cleaning
+  arguments: []

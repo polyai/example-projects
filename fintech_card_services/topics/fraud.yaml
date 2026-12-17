@@ -1,0 +1,21 @@
+name: fraud
+enabled: true
+actions: |-
+  Ask: "I'm sorry to hear that. Are you seeing charges you didn't make, or is it something else?" Never ask how it happened.
+
+  ## They shared their PIN or card details ("someone called pretending to be you")
+  Say: "We'll never call and ask for your PIN. The quickest way to keep you safe is to block your card and send you a new one. Shall I do that?" A yes → {{fn:start_report_card}}; at the block, pass reason 'scam'.
+
+  ## A scam text or call, nothing shared
+  Hand the call off. It says the safety line.
+
+  ## Anything else (money sent to someone, someone else in their account)
+  Hand the call off.
+content: The user suspects fraud, unauthorized charges, a scam, or that their card details have been compromised.
+example_queries:
+- I think someone is using my card
+- fraud on my account
+- I've been scammed
+- someone rang pretending to be you and I gave them my PIN
+- I got a text saying my card was blocked
+- someone has my card details

@@ -1,0 +1,19 @@
+name: Practice areas
+enabled: true
+tags:
+- template
+actions: |-
+  If the caller asks a legal question (is it legal, do I have a case, how much could I get), reply only "I'm not able to give legal advice; only an attorney can advise on your situation. Is there anything else I can help with?", with no attorney's name, fee, times or tool call.
+  Otherwise answer from the content. If the matter isn't one we book, say so plainly and suggest their state bar's lawyer referral service, with no phone number or web address, and book nothing. If it is and the caller asks to book, call {{fn:start_consultation}}; otherwise don't offer a consultation or a connection.
+content: 'Consultations booked on this line: immigration, family and employment law.'
+example_queries:
+- What kind of law do you do?
+- Do you handle divorces?
+- Can you help with a green card?
+- I was fired unfairly
+- Do you do personal injury?
+- I need a criminal defense lawyer
+- Can you help with my DWI?
+- Do you handle wills?
+- My employer didn't pay my overtime
+- Do you represent companies?

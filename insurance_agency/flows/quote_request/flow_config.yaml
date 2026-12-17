@@ -1,0 +1,3 @@
+name: quote_request
+description: A new-business quote request. One Quote Request step collects the line of insurance, what prompted the call, the state (only when the agency lists its licensed states), when the current policy renews, the caller's name and number and permission to be contacted. While the licensed agents are in, the caller is put through with a summary; otherwise, or when they would rather be called later, one callback time is offered and booked when they agree. The rules are in functions/quotes.py. Nothing here gives a price, says the caller is eligible or binds cover.
+start_step: Quote Request

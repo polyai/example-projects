@@ -1,0 +1,15 @@
+name: Rooms, Ages and Fees
+enabled: true
+actions: Give a fee in the unit it's given in (a week, a month), never converted. Give a fee or discount only from the knowledge base or a tool response. Never take payment details. For a particular child's room, call {{fn:start_place_inquiry}}.
+content: |-
+  Children are placed in a room by their age; the place tools decide a particular child's
+  room and weekly fee.
+  Fees, discounts, registration fees and childcare assistance come from the knowledge base.
+  Payment is never taken by phone.
+example_queries:
+- How much does it cost?
+- What are your rates for toddlers?
+- Is there a sibling discount?
+- Do you take state childcare assistance?
+- Is there a registration fee?
+- Can I get a discount if I pay ahead?

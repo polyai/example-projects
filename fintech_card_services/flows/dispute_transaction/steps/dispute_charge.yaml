@@ -1,0 +1,26 @@
+step_type: advanced_step
+name: Dispute Charge
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: true
+  relative_date: true
+  single_number: true
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords:
+  - dispute
+  - charge
+  - transaction
+  - unauthorized
+prompt: |-
+  # Dispute a charge
+  1. Match what the caller remembers (shop, amount or day) to the recent charges you were given, and call {{ft:file_dispute}} with its ID and their reason (empty if not said) as soon as you know the charge. Two charges match → name both by amount and day, and ask which. Never read a charge back or ask "is that the one" yourself: the tool's readback does that.
+  2. The reason comes from what they said ("I didn't make it" is unauthorized, "charged twice" is duplicate); never ask for something they've already said.
+  3. A yes to the readback → call {{ft:file_dispute}} with caller_confirmed='true'. They change the charge or the reason → call it with the change. Never pass 'true' before the caller has answered that question.
+  4. Real hesitation ("hmm, could that be my husband?") → "That's possible. If you'd like to check with him first, just call back and we can raise it then. Or I can raise it now. Which would you prefer?" Or wait, then ask again.
+  5. They don't want to raise it → "No problem, I'll leave it there." Then ask if there's anything else.

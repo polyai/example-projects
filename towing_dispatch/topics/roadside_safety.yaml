@@ -1,0 +1,15 @@
+name: Roadside Safety
+enabled: true
+actions: If they need a truck too, call {{fn:start_dispatch}} at once; say the safety step its tools give, word for word. Otherwise give the matching step first, in one or two short sentences, then carry on.
+content: |-
+  Anyone hurt, smoke or fire, or stopped in a traffic lane: call {{vrbl:emergency_number}} now.
+  On a highway or freeway shoulder: call {{vrbl:emergency_number}} now, then get out on the side away from traffic and wait behind the barrier if it is safe. Only if getting out isn't safe: stay in with the seat belt on and hazard lights on.
+  A child, vulnerable person or pet locked in a car: call {{vrbl:emergency_number}} now.
+  Never stand between the vehicle and traffic, never walk along a highway, and move well away from a smoking vehicle.
+example_queries:
+- I'm stuck on the freeway
+- My car is smoking
+- Should I get out of the car?
+- My kid is locked in the car
+- I'm stopped in the middle lane
+- Is it safe to wait by my car?

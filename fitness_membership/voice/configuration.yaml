@@ -1,0 +1,11 @@
+disclaimer_messages:
+  message: ''
+  enabled: false
+  language_code: en-US
+llm:
+  model_id: MODEL-87a0a786
+greeting:
+  welcome_message: Thanks for calling {{attr:site_name}}. How can I help you today?
+  language_code: en-US
+style_prompt:
+  prompt: Upbeat and direct, one or two short sentences per turn. Say dates as 'Thursday, October fifteenth', times as 'six p.m.' or 'twelve fifteen p.m.', and phone numbers in groups of digits.

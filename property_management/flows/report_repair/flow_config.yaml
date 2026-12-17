@@ -1,0 +1,3 @@
+name: report_repair
+description: Report a repair that isn't an emergency. One Report Repair step collects the problem, the building and apartment (checked against the roster), the tenant's name and number, and for an apartment the entry and pets answers; create_work_order opens it once the caller agrees and says the priority and response time; an emergency priority (no heat in the cold) goes through to the on-call team. send_text_confirmation texts the details once the caller agrees, only once SMS is set up (off by default).
+start_step: Report Repair

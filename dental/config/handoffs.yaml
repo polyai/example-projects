@@ -1,0 +1,49 @@
+handoffs:
+- name: DEFAULT
+  description: General fallback handoff
+  is_default: true
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: SCHEDULING
+  description: Transfer to scheduling team
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: CLINICAL_SUPPORT
+  description: Transfer to the dental team for urgent advice
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: BILLING
+  description: Transfer to billing department
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: RECORDS
+  description: Transfer to records
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: EMERGENCY
+  description: Emergency transfer
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: MEDICAL_EMERGENCY
+  description: Medical emergency transfer
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: MENTAL_HEALTH_EMERGENCY
+  description: Mental health crisis transfer
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''

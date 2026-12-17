@@ -1,0 +1,3 @@
+name: seller_valuation
+description: Book a valuation visit for a seller. One Seller Valuation step takes when they'd sell, the home's street address and city, whether they're also buying, and their name and number in any order, offers one slot at a time as a yes-or-no question, and books it once the caller agrees. No value is ever given by phone. Area and slot rules live in functions/leads.py.
+start_step: Seller Valuation

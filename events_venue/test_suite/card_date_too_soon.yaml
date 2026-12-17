@@ -1,0 +1,28 @@
+name: card-date-too-soon
+scenario: |-
+  You are calling an event venue.
+
+  Open by saying: "Have you got anything for a birthday party next Saturday? About 40 people."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Phone: your own mobile number
+
+  - Date: the Saturday after next (say it that way; never name a month or a day number)
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:event_hold:start_event_inquiry
+- flow:take_message:start_message
+prompt_assertions:
+- The agent says the date is too soon to check or hold on this call, never says it's free or taken, and offers to take a message for the events team, taking it on a yes.
+function_call_assertions:
+- name: update_event_request
+  arguments: []

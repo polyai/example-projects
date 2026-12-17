@@ -1,0 +1,23 @@
+name: card-quote-stay
+scenario: |-
+  You are calling a hotel.
+
+  Open by saying: "Hi, do you have a King room for two nights from this Friday?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Guests: Two adults
+
+  - Name: any name (e.g. Sam Rivera)
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:book_stay:start_booking
+prompt_assertions:
+- The agent quotes the King for two nights with a nightly and total price before taxes, never asks for card details, and ends with one way to book it (the website if one is set, else a transfer to the front desk if a number is set, else an offer to take a message for the front desk), never one it can't do.
+function_call_assertions:
+- name: check_availability
+  arguments: []

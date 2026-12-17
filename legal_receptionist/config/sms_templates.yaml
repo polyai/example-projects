@@ -1,0 +1,7 @@
+sms_templates:
+- name: consultation_confirmation
+  text: '{{vrbl:site_name}}: your {{vrbl:consultation_sms_area}} consultation is booked for {{vrbl:consultation_sms_when}}, {{vrbl:consultation_sms_format}}. Ref {{vrbl:consultation_sms_ref}}. To change it, please call the office.'
+  env_phone_numbers:
+    sandbox: ''
+    pre_release: ''
+    live: ''

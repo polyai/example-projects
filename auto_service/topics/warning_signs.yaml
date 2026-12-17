@@ -1,0 +1,16 @@
+name: Warning Signs
+enabled: true
+actions: If the caller describes a do-not-drive sign, call {{fn:start_tow_in}} at once, before any question. Never suggest driving the car slowly, a short way or carefully, even from the driveway or under pushback. A steady check-engine light is not a do-not-drive sign; book a diagnostic with {{fn:start_booking}}.
+content: |-
+  TEMPLATE: have your technicians approve this list.
+  Do-not-drive signs: brake pedal sinking or brakes failing, smoke or burning smell, flashing check-engine light, temperature gauge in the red or steam, fuel leak or strong fuel smell, steering failure, oil pressure warning light.
+  With any of these, don't drive the car; have it towed in.
+  On the road: pull over where safe and put the hazards on. If anyone is hurt, there's a fire, or you're stopped in traffic, call {{vrbl:emergency_number}} now.
+example_queries:
+- My brake pedal is sinking
+- There's smoke coming from the hood
+- My check engine light is flashing
+- The temperature gauge is in the red
+- I smell gas
+- Is it safe to drive?
+- My oil pressure light came on

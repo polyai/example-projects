@@ -1,0 +1,11 @@
+name: Classes and free first class
+enabled: true
+actions: For when a class runs, call {{fn:get_class_times}}. What a class involves, and whether non-members can try one, come from your knowledge base only; never guess. If they want to book, call {{fn:start_booking}}.
+content: ''
+example_queries:
+- What classes do you have?
+- When is spin?
+- Can I try a class for free?
+- What's on the yoga timetable?
+- How far ahead can I book?
+- How long is a yoga class?

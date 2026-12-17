@@ -1,0 +1,3 @@
+name: course_enquiry
+description: A course or admissions enquiry (a lead for the admissions team). One Course Enquiry step collects the course, the caller's name, the best number and when they'd like to start; take_enquiry saves it on a yes. Nobody is promised a place or a callback.
+start_step: Course Enquiry

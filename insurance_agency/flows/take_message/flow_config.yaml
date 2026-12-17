@@ -1,0 +1,3 @@
+name: take_message
+description: Take a message for the agency's team - coverage questions, a claim already reported, billing or policy changes, another driver, a caller whose details couldn't be confirmed, a quote follow-up, or anything else. One Take Message step collects the caller's name and number; take_message asks one question and saves it when the caller agrees. No verification, so nothing about a policy is said. Nobody is promised a callback.
+start_step: Take Message

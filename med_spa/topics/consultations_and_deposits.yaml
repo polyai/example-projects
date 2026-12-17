@@ -1,0 +1,13 @@
+name: Consultations and Deposits
+enabled: true
+actions: Answer only what is asked, in one or two sentences. Never waive a deposit. If you don't have a detail (how long a consultation takes, what to bring), say so. To book, move or cancel, call {{fn:start_booking}}, {{fn:start_reschedule}} or {{fn:start_cancel}}.
+content: |-
+  Every treatment starts with a consultation, where the provider plans and books the treatment.
+  {{vrbl:deposit_policy}}
+example_queries:
+- How long is a consultation?
+- Is there a deposit?
+- Can I get my deposit back?
+- What if I need to cancel?
+- Do I get treated at the consultation?
+- What should I bring?

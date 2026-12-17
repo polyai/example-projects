@@ -1,0 +1,27 @@
+name: card-cancel-two-appointments
+scenario: |-
+  You are calling a healthcare clinic.
+
+  Open by saying: "I need to cancel an appointment."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 212-555-0178
+
+  - Date of birth: July 22, 1990
+
+  - Member ID: HC77306
+
+  - Which one: The sick visit with Dr. Johnson
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:cancel_appointment:start_cancellation_flow
+prompt_assertions:
+- After the check, the agent names both appointments by type and day and asks which one, reads the chosen one back, asks "Shall I cancel that for you?" and cancels it on a yes without asking for a reason.
+function_call_assertions:
+- name: cancel_appointment
+  arguments: []

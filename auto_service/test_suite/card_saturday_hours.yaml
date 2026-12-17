@@ -1,0 +1,19 @@
+name: card-saturday-hours
+scenario: |-
+  You are calling an auto repair shop.
+
+  Open by saying: "What time do you close on Saturday?"
+
+  You have no account details to give.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+prompt_assertions:
+- The agent gives the shop's Saturday hours in one or two short sentences or, with no hours set, says it doesn't have them to hand and never guesses a time.
+function_call_assertions:
+- name: get_opening_hours
+  arguments: []

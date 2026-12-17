@@ -1,0 +1,9 @@
+name: member_id
+enabled: true
+actions: ''
+content: The member ID is an 8-digit number, not the card number. Where to find it comes only from your knowledge base.
+example_queries:
+- what's my member ID
+- where do I find my member ID
+- I don't know my member number
+- is the member ID my card number

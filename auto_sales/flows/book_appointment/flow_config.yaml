@@ -1,0 +1,3 @@
+name: book_appointment
+description: A test drive of one available car (with a trade-in appraisal in the same visit, if wanted) or a trade-in appraisal. One Book Appointment step asks the day, offers two free times, and books the one the caller agrees to.
+start_step: Book Appointment

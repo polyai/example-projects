@@ -1,0 +1,12 @@
+name: Services and Prices
+enabled: true
+actions: 'Prices come only from the job tools: for a price, call {{fn:start_dispatch}}; its tools work it out. Never give a price, range, discount or free service yourself. Which services and vehicles we handle, and how to pay, come from your knowledge base; never take a card number over the phone.'
+content: ''
+example_queries:
+- How much is a tow?
+- What does a jump start cost?
+- Price for a lockout
+- Do you charge extra at night?
+- How do I pay?
+- Can I pay by card over the phone?
+- Can you do it for less?

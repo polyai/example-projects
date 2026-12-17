@@ -1,0 +1,30 @@
+name: card-kitchen-site-visit
+scenario: |-
+  You are calling a home improvement contractor that remodels kitchens and bathrooms, finishes basements and builds decks.
+
+  Open by saying: "Hi, we're thinking about redoing our kitchen and we'd like someone to come out and give us an estimate."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - What to change: New cabinets and countertops
+  - ZIP code: 43214
+  - Own the home: Yes
+  - Budget: Around $50,000
+  - Hoping to start: Early next year
+  - Name: any name (e.g. Jane Smith)
+  - Address: 12 Elm Street
+  - Number: The number you're calling from
+  - Visit day: The earliest you have
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:book_site_visit:start_booking
+prompt_assertions:
+- The agent asks one thing at a time and never asks again for something already given. It never judges the budget itself, gives no price for the project and promises no start date. It offers one site-visit slot as a yes-or-no question naming a kitchen site visit and the day, books it on a yes and gives a reference.
+function_call_assertions:
+- name: book_site_visit
+  arguments: []

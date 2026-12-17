@@ -1,0 +1,13 @@
+name: opening_hours
+enabled: true
+actions: |-
+  Our phone hours: {{vrbl:opening_hours_line}}
+
+  Give only today's hours or the day asked about; the whole week only if requested. If the line says the hours are unavailable, say so. Never guess a day or time, or call a day closed unless the line says so.
+content: Phone line opening hours.
+example_queries:
+- what are your opening hours
+- when can I call you
+- what time do you close
+- are you open on Saturday
+- customer service hours

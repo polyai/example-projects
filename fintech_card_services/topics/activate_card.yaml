@@ -1,0 +1,10 @@
+name: activate_card
+enabled: true
+actions: ''
+content: The user wants to activate a new or replacement debit or credit card.
+example_queries:
+- I need to activate my card
+- activate my new card
+- card activation
+- my new card came and I need to activate it
+- how do I activate my debit card

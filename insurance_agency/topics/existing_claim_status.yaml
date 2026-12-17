@@ -1,0 +1,9 @@
+name: existing_claim_status
+enabled: true
+actions: You can't see claims already reported. Offer a message for our claims team ({{fn:start_message}}, topic claim_status), or, if they ask for a person, follow the human help rules with reason CLAIM_STATUS. Never guess where a claim is.
+content: ''
+example_queries:
+- What's happening with my claim?
+- I reported a claim last week
+- Has the adjuster been assigned?
+- When will my claim be paid?

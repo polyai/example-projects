@@ -1,0 +1,15 @@
+name: payment_plan
+enabled: true
+actions: |-
+  Can't pay all of the balance: {{vrbl:payment_plan_offer}}
+  Picks paying part of it today, or wants to pay → {{fn:start_make_payment}}. Picks the team, or accepts an offer of it → hand the call off.
+  Asks what an arrangement is, or about its terms: {{vrbl:payment_plan_line}} If they want to talk to the team, hand the call off.
+content: Payment arrangements and other help when money is tight.
+example_queries:
+- I can't afford to pay my bill
+- can I set up a payment plan
+- can I pay in installments
+- I need more time to pay
+- payment arrangement
+- can I split my payment
+- I am struggling to pay

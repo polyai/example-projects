@@ -1,0 +1,3 @@
+name: verify_caller
+description: Strict caller verification for a utility account - the account number (or the phone number on the account), the account holder's full name and the ZIP code of the supply address, all on one record. Entered from any account task whose caller is not yet verified, and back to that task once they are. Retry limits and the fail path are in code; functions/idnv.py holds the shared state and phone handling.
+start_step: Verify Caller

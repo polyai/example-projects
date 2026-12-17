@@ -1,0 +1,25 @@
+name: card-check-balance
+scenario: |-
+  You are calling your energy and broadband provider.
+
+  Open by saying: "I'd like to check my balance."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Account number: 1234567890
+
+  - Name: John Smith
+
+  - ZIP code: 07030
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:account_balance:start_check_balance
+prompt_assertions:
+- The agent asks for the account number, the full name and the ZIP code one at a time, never reads them back, then says the balance is $150 with its due date and the $50 payment already scheduled.
+function_call_assertions:
+- name: start_check_balance
+  arguments: []

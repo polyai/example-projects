@@ -1,0 +1,10 @@
+name: Location and Contact
+enabled: true
+actions: Answer only what was asked. If the content says you don't have the address or number to hand, say just that. Never read a web or email address aloud; say "our website".
+content: '{{vrbl:contact_details}}'
+example_queries:
+- Where are you based?
+- What's your address?
+- What's your phone number?
+- What's your support email?
+- What's your website?

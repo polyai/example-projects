@@ -1,0 +1,15 @@
+name: Health, Safety and Pickup
+enabled: true
+actions: Never discuss an enrolled child. If anyone asks where a named child is or asks to change a pickup, call {{fn:flag_child_safety}}. Give no medical or developmental advice and never say staff will assess a child; say you can't advise on development and suggest their pediatrician, then carry on.
+content: |-
+  This line has no access to children's records.
+  Pickup lists never change by phone.
+  How the center supports allergies, medical and additional needs, and who may collect a
+  child, come from the knowledge base. No setting can be promised allergen-free.
+example_queries:
+- My son has a nut allergy, can he come?
+- Do you accept children with disabilities?
+- Who can pick up my child?
+- Is your kitchen nut free?
+- Do you support medical needs?
+- How do I change the pickup list?

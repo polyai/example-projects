@@ -1,0 +1,10 @@
+name: Vaccines
+enabled: true
+actions: 'Answer only what was asked, in one or two sentences. Which vaccines a pet needs is for the vet: give what you know about the clinic''s vaccines, or say you don''t have that detail. To book vaccines, call {{fn:start_booking}}; never ask about the pet''s exam history yourself.'
+content: Vaccines are given at a checkup, or at a shorter vaccine visit if the pet had a checkup here in the last 12 months.
+example_queries:
+- What vaccines does my dog need?
+- Does my cat need shots?
+- Can I just come in for a rabies shot?
+- Do you do vaccine-only visits?
+- My puppy needs his jabs

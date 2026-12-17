@@ -1,0 +1,14 @@
+name: Plumbing
+enabled: true
+actions: 'For update_repair: category plumbing, hazard none. Flooding, water through a ceiling or sewage backing up is an emergency: call {{fn:start_emergency}} with flooding_or_ceiling_leak or sewage_backup.'
+content: |-
+  Plumbing follow-ups, one at a time: where is the water coming from; is it dripping, running or flooding; is it coming through a ceiling or into another apartment; is it clean water or sewage; is there hot water.
+  Priority guide: flooding, ceiling leak or sewage backup is emergency; no hot water or a toilet that won't flush (only toilet) is high; slow drain, running toilet or leak contained under a sink is medium; a dripping faucet is low.
+example_queries:
+- My kitchen sink is leaking
+- The toilet won't stop running
+- Water is coming through my ceiling
+- My drain is clogged
+- No hot water
+- The faucet keeps dripping
+- Sewage is backing up into the tub

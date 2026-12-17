@@ -1,0 +1,3 @@
+name: cancel_booking
+description: Cancel an upcoming booking. The entry step checks ID&V (lax), picks the booking and asks the question (with the cancellation policy inside 24 hours); the Cancel Booking step cancels it on a yes.
+start_step: cancel_entry

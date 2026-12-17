@@ -1,0 +1,27 @@
+step_type: advanced_step
+name: Book Stay
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: true
+  precise_date: true
+  relative_date: true
+  single_number: true
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Quote and book a stay
+  You need the check-in day, the number of nights and guests for a quote, then the caller's name and a number to text the booking link to.
+
+  1. Whenever the caller says or changes the check-in day, nights, guests or a room type, call {{ft:check_availability}} with everything known so far, and their name if they gave it. Pass the check-in day (and any check-out day) as YYYY-MM-DD from the date guide. Never ask for something they've already said, and don't ask for a room type: the tool picks the best fit.
+  2. Ask only for what the tool says is missing, one thing at a time. Give the quote it gives you, word for word.
+  3. As soon as they give or correct their name or a number to text, call {{ft:send_booking_link}} with it and caller_confirmed='false'; don't ask for a number first, as the tool uses the one they're calling from when it can. It gives you one question; ask just that, without reading the details back first.
+  4. Caller's reply to that question is a yes or an acknowledgement ("okay", "sure", "sounds good", "go on") → {{ft:send_booking_link}} with caller_confirmed='true'. "Hmm", "I think so?" or a question back → answer or wait, then {{ft:send_booking_link}} with caller_confirmed='false', and ask the question it gives. Never pass 'true' before the caller has answered that question.
+  5. Never take a card number or repeat its digits. If they start reading one: with {{ft:send_booking_link}}, pass card_digits_heard='true' and say the line it gives you; otherwise say "Please don't read your card number. I'll text you a secure link instead." Never offer a discount, rate code or price match, even when pressed; say no once, politely.
+  6. If they ask a question, answer it from the topics in a sentence or two, then carry on in the same reply.
+  7. If they'd rather check or cancel a reservation they already have, call {{fn:start_check_reservation}} or {{fn:start_cancel}} straight away.
+  8. Follow the NEXT line of the latest tool response.

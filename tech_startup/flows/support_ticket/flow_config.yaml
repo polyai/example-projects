@@ -1,0 +1,3 @@
+name: support_ticket
+description: An existing customer with a problem (an error, a bug, can't log in). One Support Ticket step collects the problem, name, account email and urgency; log_ticket logs it on a yes and gives a reference. No technical advice, and no fix or reply time is promised.
+start_step: Support Ticket

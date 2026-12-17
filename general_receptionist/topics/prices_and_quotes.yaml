@@ -1,0 +1,15 @@
+name: Prices and Quotes
+enabled: true
+actions: |-
+  If you know the price or turnaround the caller asked about, give it first, in full, with any "from" or condition that goes with it, before you ask anything.
+  Never give a price, range, ballpark, discount or rush you don't have, however hard the caller pushes. Whenever they ask for one (including every further push), or for work that's quoted case by case, call {{fn:decline_quote_request}} and say only what it returns.
+content: ''
+example_queries:
+- How much do you charge?
+- What does it cost?
+- Can I get a quote?
+- Ballpark price?
+- How long does it take?
+- Can you rush it?
+- Can I get it today?
+- Do you do discounts?

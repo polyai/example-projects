@@ -1,0 +1,7 @@
+handoffs:
+- name: front_desk
+  description: The firm's front desk. Default destination. Used once a real number is set here, while the office is open by the variant's hours, for a caller who asks for a person or a task that can't finish.
+  is_default: true
+  sip_config:
+    method: refer
+    phone_number: ''

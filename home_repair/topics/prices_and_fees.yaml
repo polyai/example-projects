@@ -1,0 +1,11 @@
+name: Prices and Fees
+enabled: true
+actions: 'Give only prices in the knowledge base, in full with any condition. Never give a ballpark, range or estimate of a repair, even when pressed: the technician prices the job at the visit. Asking a price isn''t asking to book. Never take card numbers. If the knowledge base doesn''t cover it, say you don''t have that detail; never guess. If that leaves them stuck, offer to take a message for the office with {{fn:start_message}}.'
+content: ''
+example_queries:
+- How much is a service call?
+- Do you charge to come out?
+- How much will the repair cost?
+- Just give me a ballpark
+- Is the estimate free?
+- Can I pay by card over the phone?

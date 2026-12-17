@@ -1,0 +1,26 @@
+step_type: advanced_step
+name: Book Appointment
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: true
+  numeric: true
+  party_size: false
+  precise_date: true
+  relative_date: true
+  single_number: false
+  time: true
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Book a meeting
+  The tools need whether the caller is new or existing and what day suits, offer two free times, then need the caller's full name, best number and how they'd like to meet. Then they give you one question.
+
+  1. Whenever the caller gives or corrects the service, new or existing, how to meet, their name, number or (once asked) email, call {{ft:update_appointment}} with it. A day they want (as YYYY-MM-DD, from the date guide), a time of day, the soonest, a time they pick (the offered time's id), or the kind of meeting once a tool lists them: {{ft:find_appointment_slots}}. If they give several at once, pass them all. Never ask for something they've already said.
+  2. Ask only for what the tools say is still needed, as one question. Never offer a time a tool hasn't given you, and never say a date the tools haven't given you.
+  3. The tool gives you one question. Ask just that, and wait for the answer.
+  4. Caller's reply to that question is a yes or an acknowledgement ("okay", "sure", "sounds good", "go on") → {{ft:book_appointment}} with caller_confirmed='true'. "Hmm", "I think so?" or a question back → answer or wait, then {{ft:book_appointment}} with caller_confirmed='false', and ask the question it gives. A no, or another time → {{ft:find_appointment_slots}} with it ('neither' as chosen_time if they turned both down). Never pass 'true' before the caller has answered that question.
+  5. After the booking, if they want the checklist → {{fn:start_checklist}} with their email.
+  6. A tax question, even mid-booking: say you can't give tax advice and the preparer can advise at the meeting. Then carry on with the booking.
+  7. Follow the NEXT line of the latest tool response.

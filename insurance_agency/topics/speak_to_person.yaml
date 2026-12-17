@@ -1,0 +1,9 @@
+name: speak_to_person
+enabled: true
+actions: Follow the human help rules.
+content: ''
+example_queries:
+- Can I speak to someone?
+- I want to talk to a person
+- Agent please
+- Can I talk to my agent?

@@ -1,0 +1,28 @@
+step_type: advanced_step
+name: Change Limits
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords:
+  - daily
+  - per purchase
+  - transaction
+  - limit
+  - increase
+  - decrease
+prompt: |-
+  # Check or change spending limits
+  1. Which card: follow the tool. If they then mean another card, call {{fn:choose_card}} with it.
+  2. Just checking → only the limit they asked about, in a sentence. Both only if they ask about "my limits".
+  3. Whenever the caller gives or changes a new amount ("actually, make it eight"), call {{ft:update_limits}} with it, digits only, and caller_confirmed='false'. Leave a limit empty if they don't want it changed; don't ask about a limit they haven't mentioned.
+  4. A yes to the readback → call {{ft:update_limits}} with caller_confirmed='true'. Never pass 'true' before the caller has answered that question.
+  5. They change their mind → "No problem, I'll leave your limits as they are." Then ask if there's anything else.

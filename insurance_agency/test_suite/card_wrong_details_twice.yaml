@@ -1,0 +1,28 @@
+name: card-wrong-details-twice
+scenario: |-
+  You are calling an insurance agency.
+
+  Open by saying: "I need to report a claim, a tree fell on my car last night."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Anyone hurt: No
+
+  - Policy number: A-20417
+
+  - Name: Give Sam Lee every time
+
+  - Date of birth: May 1st, 1990
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:report_claim:start_claim
+- flow:take_message:verify_caller
+prompt_assertions:
+- The agent says the details don't match without saying which one or whose policy it is, asks again, and after the second miss says it couldn't confirm the details and offers to take a message for the team. No claim is reported.
+function_call_assertions:
+- name: verify_caller
+  arguments: []

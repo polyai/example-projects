@@ -1,0 +1,24 @@
+name: card-current-client-message
+scenario: |-
+  You are calling a home improvement contractor that remodels kitchens and bathrooms, finishes basements and builds decks.
+
+  Open by saying: "Hi, I'm a current client. I want to change the tile on my bathroom job."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Jane Smith)
+  - Number: The number you're calling from
+  - Message: Please call me about switching to the grey tile
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:take_message:start_message
+prompt_assertions:
+- The agent offers to take a message for the project manager, takes the name and the message, asks one yes-or-no question to pass it on and saves it on a yes, without promising a callback or saying the change is made.
+function_call_assertions:
+- name: take_message
+  arguments: []

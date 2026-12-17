@@ -1,0 +1,13 @@
+name: Becoming a client
+enabled: true
+tags:
+- template
+actions: Answer from what you know about the firm. Never tell the caller they are a client or that the firm will take their case. If they ask why we need the other person's name, it's for the conflict check.
+content: Calling the firm or booking a consultation doesn't make someone a client. The firm runs a conflict check before a consultation, and whether it takes a case is decided after the consultation.
+example_queries:
+- Am I your client now?
+- Will you take my case?
+- Does booking mean you represent me?
+- Why do you need the other person's name?
+- What is a conflict check?
+- How do I hire you?

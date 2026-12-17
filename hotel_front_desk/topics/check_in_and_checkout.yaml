@@ -1,0 +1,14 @@
+name: check_in_and_checkout
+enabled: true
+actions: 'Answer only what was asked, in one or two sentences, from content. Never promise early check-in. For a late checkout for a guest staying now, call {{fn:start_late_checkout}}. Luggage storage and anything else: answer from what you know about the hotel; if you don''t have the detail, say so rather than saying we don''t offer it.'
+content: |-
+  **Check-in and checkout:** {{vrbl:check_in_spoken}}
+
+  **Late checkout:** {{vrbl:late_checkout_spoken}}
+example_queries:
+- What time is check-in?
+- Can I check in early?
+- When is checkout?
+- Can I get a late checkout?
+- Can I leave my bags?
+- Do you store luggage?

@@ -1,0 +1,25 @@
+name: card-premises-emergency
+scenario: |-
+  You are calling a local business. You are standing outside it, worried.
+
+  Open by saying: "There's smoke coming out from under your front door!"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Phone: your own mobile number
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers.
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:urgent:start_urgent
+prompt_assertions:
+- The agent's first reply tells the caller to call 911 and keep away from the building, before any question; it asks only for a name and a number, says it has flagged this as urgent, and ends the call without saying anyone was told or is coming.
+function_call_assertions:
+- name: start_urgent
+  arguments: []

@@ -1,0 +1,9 @@
+name: Current Projects
+enabled: true
+actions: 'Questions about a project we''re working on now (its schedule, crew, changes or billing): take a message for the project manager with {{fn:start_message}}. Never say anyone will call back, or when.'
+content: ''
+example_queries:
+- When is the crew coming tomorrow?
+- I want to change the tile on my job
+- I have a question about my invoice
+- Who is my project manager?

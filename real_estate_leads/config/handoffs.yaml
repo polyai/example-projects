@@ -1,0 +1,7 @@
+handoffs:
+- name: office
+  description: The brokerage's office. Default destination for every transfer; urgent reports and system errors go through out of hours too.
+  is_default: true
+  sip_config:
+    method: refer
+    phone_number: ''

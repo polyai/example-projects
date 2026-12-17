@@ -1,0 +1,11 @@
+name: quotes_and_new_cover
+enabled: true
+actions: 'Never give a price, an estimate or a discount, and never say they''re eligible: only a licensed agent quotes. If they want a quote or new cover, call {{fn:start_quote}}; if they want to be contacted later, {{fn:start_follow_up}}. A question about a quote they already have: {{fn:start_message}}, topic quote_follow_up.'
+content: Quotes come from a licensed agent, who compares options for the caller. Which kinds of insurance the agency offers and which insurers it works with are on its website.
+example_queries:
+- How much would car insurance cost?
+- Can I get a quote?
+- I just bought a house and need insurance
+- Can you beat my current price?
+- Do you do renters insurance?
+- I'd like to switch my insurance to you

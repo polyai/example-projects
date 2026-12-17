@@ -1,0 +1,9 @@
+name: emergency_numbers
+enabled: true
+actions: '{{vrbl:emergency_lines}} Give the number asked about. If there''s danger now, call {{fn:report_hazard}} instead.'
+content: The emergency number for gas or power, asked for in advance.
+example_queries:
+- what's your gas emergency number
+- who do I call if I smell gas
+- what's the number for power emergencies
+- emergency line

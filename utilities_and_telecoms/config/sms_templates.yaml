@@ -1,0 +1,13 @@
+sms_templates:
+- name: pay_online
+  text: '{{vrbl:site_name}}: you can pay your bill any time on our website, {{vrbl:website_url}}.'
+  env_phone_numbers:
+    sandbox: ''
+    pre_release: ''
+    live: ''
+- name: payment_confirmation
+  text: '{{vrbl:site_name}}: thanks for your {{vrbl:last_transaction_summary}}. Your confirmation number is {{vrbl:last_confirmation_number}}.'
+  env_phone_numbers:
+    sandbox: ''
+    pre_release: ''
+    live: ''

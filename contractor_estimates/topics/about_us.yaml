@@ -1,0 +1,11 @@
+name: About Us
+enabled: true
+actions: 'Answer what we do, where we work and whether we''re licensed or insured only from the knowledge base. Whether we take on a project or cover their area: if they want a site visit, call {{fn:start_booking}}, which checks. If the knowledge base doesn''t cover it, say you don''t have that detail; never guess. If that leaves them stuck, offer to take a message for the office with {{fn:start_message}}.'
+content: ''
+example_queries:
+- Where are you located?
+- Do you work in my area?
+- What kind of work do you do?
+- Do you do roofing?
+- Can you build an addition?
+- Are you licensed and insured?

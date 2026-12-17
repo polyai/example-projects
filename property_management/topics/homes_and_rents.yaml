@@ -1,0 +1,11 @@
+name: Homes and Rents
+enabled: true
+actions: Answer only what was asked, in one or two sentences, from the content and what you know about {{attr:site_name}} from its website. If a detail isn't covered, say you don't have it, rather than that we don't offer it, and offer to take a message with {{fn:start_message}}. For current availability or rent ranges, call {{fn:check_availability}} with the size of home. Give a rent only as a range, never one exact rent, never one you aren't sure of, and never offer a discount.
+content: 'Homes to let, by size: studio, one-bedroom, two-bedroom and three-bedroom.'
+example_queries:
+- How much is a one-bedroom?
+- What floor plans do you have?
+- Do you have three-bedrooms?
+- How long are the leases?
+- Any move-in specials?
+- What's available right now?

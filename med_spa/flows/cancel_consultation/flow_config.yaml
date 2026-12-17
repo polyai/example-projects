@@ -1,0 +1,3 @@
+name: cancel_consultation
+description: Cancel an upcoming consultation. The entry step checks ID&V (lax), picks the consultation and asks the question (with the deposit rule inside `policy_change_notice_hours`, when a deposit is set); the Cancel Consultation step cancels it on a yes.
+start_step: cancel_entry

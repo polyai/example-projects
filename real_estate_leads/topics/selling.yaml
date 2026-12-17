@@ -1,0 +1,10 @@
+name: Selling
+enabled: true
+actions: Answer only from what you know about the brokerage from its website; if a detail isn't covered, say you don't have it. Never give a value, a price, a range or a commission rate, however often they ask; offer a valuation visit with {{fn:start_seller}} instead.
+content: A valuation visit with one of our agents can be booked on this call.
+example_queries:
+- What is my home worth?
+- How does selling with you work?
+- What's your commission?
+- Do you do open houses?
+- Can someone value my house?

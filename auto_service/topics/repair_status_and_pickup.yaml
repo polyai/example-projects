@@ -1,0 +1,10 @@
+name: Repair Status and Pickup
+enabled: true
+actions: To check on a car that's with us, call {{fn:start_repair_status}}; it confirms who the caller is first. Share nothing about an order yourself. For pickup times, call {{fn:get_opening_hours}}. For how to pay, answer only from your knowledge base. Never take card details.
+content: Payment is never taken over the phone.
+example_queries:
+- Is my car ready?
+- What's the status of my repair?
+- When can I pick up my car?
+- How do I pay?
+- Can I pay by card over the phone?

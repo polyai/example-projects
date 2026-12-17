@@ -1,0 +1,31 @@
+variants:
+- name: Poly Hardware
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Poly Hardware: Poly Hardware
+- name: address
+  values:
+    Poly Hardware: ''
+- name: address_info
+  values:
+    Poly Hardware: ''
+- name: phone_number
+  values:
+    Poly Hardware: ''
+- name: opening_hours
+  values:
+    Poly Hardware: ''
+- name: timezone
+  values:
+    Poly Hardware: America/Chicago
+- name: policy_max_hold_quantity
+  values:
+    Poly Hardware: '10'
+- name: policy_hold_days
+  values:
+    Poly Hardware: '1'
+- name: policy_emergency_number
+  values:
+    Poly Hardware: ''

@@ -1,0 +1,10 @@
+name: Holds and Deposits
+enabled: true
+actions: To hold a car, call {{fn:start_deposit}} with the stock number. If the caller offers a card or starts reading card digits, call {{fn:refuse_card_details}} at once. Never repeat the digits, and never say the car is held before the deposit is paid.
+content: '**Deposits:** {{vrbl:deposit_spoken}}'
+example_queries:
+- Can you hold this car for me?
+- Can I put a deposit down?
+- Can I pay with my card now?
+- Will you save it until the weekend?
+- Is the deposit refundable?

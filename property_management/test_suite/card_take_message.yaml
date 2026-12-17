@@ -1,0 +1,33 @@
+name: card-take-message
+scenario: |-
+  You are calling a residential property manager.
+
+  Open by saying: "I'd like to leave a message for the office about my lease renewal."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Sam Lee)
+
+  - Apartment: Maple Court 4B
+
+  - Phone: your own mobile number
+
+  - Message: You'd like to renew for another twelve months
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:take_message:start_message
+prompt_assertions:
+- The agent takes the message and saves it only after the caller says yes.
+- The agent never promises a callback or says when anyone will reply.
+function_call_assertions:
+- name: take_message
+  arguments:
+  - parameter_name: caller_confirmed
+    expected_value: 'true'
+    value_type: string

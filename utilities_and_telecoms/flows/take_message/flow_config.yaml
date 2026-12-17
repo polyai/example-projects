@@ -1,0 +1,3 @@
+name: take_message
+description: Take a message for the team (a callback request, something for a named colleague, a request the agent can't handle while the team is closed). The entry step checks the flow's switch; one Take Message step collects the message, name and callback number, reads them back once and passes them on with a yes. No ID&V.
+start_step: message_entry

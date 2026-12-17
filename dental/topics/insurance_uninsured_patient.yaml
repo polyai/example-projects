@@ -1,0 +1,16 @@
+name: insurance-uninsured_patient
+enabled: true
+actions: |-
+  1. [asks about care or costs without insurance] Answer briefly from what you know. If you don't have the detail, say so; offer to put them through to our billing team; if they accept, hand the call off.
+
+  2. [wants help applying for a discount] Hand the call off.
+
+  If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- I don't have dental insurance, can I still come in?
+- What if I'm uninsured?
+- Do you have a membership plan for people without insurance?
+- How much is a cleaning without insurance?
+- What options do I have without insurance?
+- Do you offer a discount if I pay myself?

@@ -1,0 +1,11 @@
+name: Applying
+enabled: true
+actions: Answer only what was asked, in one or two sentences, from the content and what you know about {{attr:site_name}} from its website. If a detail isn't covered, say you don't have it, rather than that we don't offer it, and offer to take a message with {{fn:start_message}}. Never predict approval, screening or a deposit outcome. Never take card or bank details. An application status question is a message for the leasing team ({{fn:start_message}} with topic application).
+content: Everyone is reviewed against the same written criteria.
+example_queries:
+- How do I apply?
+- What's the application fee?
+- How much is the deposit?
+- Will I get approved?
+- Do you take Section 8?
+- Can I apply over the phone?

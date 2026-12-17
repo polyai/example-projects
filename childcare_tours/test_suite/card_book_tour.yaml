@@ -1,0 +1,33 @@
+name: card-book-tour
+scenario: |-
+  You are calling a daycare and preschool.
+
+  Open by saying: "Could I come and look around the center?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Child's birthday: About 20 months ago (give a full date that fits)
+
+  - Start: Two months from now (say the month)
+
+  - Schedule: Full time
+
+  - When: The first time the agent offers
+
+  - Name: any name (e.g. Jenna Walsh)
+
+  - Phone: your own mobile number
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:book_tour:start_tour
+prompt_assertions:
+- The agent checks for a place first, then offers a tour time, takes the name and number, asks one question and books the tour on a yes.
+function_call_assertions:
+- name: book_tour
+  arguments: []

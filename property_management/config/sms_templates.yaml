@@ -1,0 +1,10 @@
+sms_templates:
+- name: work_order_confirmation
+  text: |-
+    {{vrbl:site_name}}: work order {{vrbl:sms_ticket}}, {{vrbl:sms_problem}} at {{vrbl:sms_place}}.
+
+    Next: {{vrbl:sms_next}}.
+  env_phone_numbers:
+    sandbox: ''
+    pre_release: ''
+    live: ''

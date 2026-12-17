@@ -1,0 +1,21 @@
+step_type: advanced_step
+name: Take Message
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: true
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Message
+  1. Message, name or callback number given or changed → {{ft:take_message}} with everything they've said and caller_confirmed='false'. Ask only the question it returns, one at a time.
+  2. Speak its readback and question, then wait. Yes/okay/sure → {{ft:take_message}} with the same details and caller_confirmed='true'. A correction → call it again with the change. Never pass 'true' before the caller has answered that question.
+  3. Only say it's passed on when the tool says SENT. Never promise when the team will call.
+  4. Account details are never taken in a message: no card numbers, passwords or PINs.

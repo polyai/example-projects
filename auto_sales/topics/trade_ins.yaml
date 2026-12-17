@@ -1,0 +1,10 @@
+name: Trade-Ins
+enabled: true
+actions: Never give a value or range by phone. Offer an appraisal and, if they want one, call {{fn:start_appointment}} with appointment_type=trade_in_appraisal and the car they described (year, make, model and rough miles); it can share a visit with a test drive.
+content: '**Appraisals:** {{vrbl:appraisal_spoken}}'
+example_queries:
+- What's my car worth?
+- Do you take trade-ins?
+- How much would you give me for my truck?
+- Can I trade in my old car?
+- What do I bring for an appraisal?

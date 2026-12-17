@@ -1,0 +1,10 @@
+name: Existing Jobs and Billing
+enabled: true
+actions: 'This line books new visits and takes urgent reports. Checking, changing or cancelling a job already booked, a bill, or a complaint: take a message with {{fn:start_message}}. Never promise a callback.'
+content: ''
+example_queries:
+- I want to change my appointment
+- Can I cancel my visit?
+- I have a question about my bill
+- The technician didn't fix it
+- When is my technician coming?

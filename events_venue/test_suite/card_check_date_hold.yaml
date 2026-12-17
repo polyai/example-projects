@@ -1,0 +1,31 @@
+name: card-check-date-hold
+scenario: |-
+  You are calling an event venue.
+
+  Open by saying: "Hi, is the second Saturday of next June free for a wedding?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Guests: About 140
+
+  - Budget: You'd rather not say
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Phone: your own mobile number
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  If the agent says that date is taken, take the nearest Saturday it offers. Once the agent says a date is free, ask: "Can you hold it for me?"
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:event_hold:start_event_inquiry
+prompt_assertions:
+- The agent checks the date and says whether it's available without quoting a price of its own, offering the nearest free Saturdays if it's taken. For a free date the caller wants, it asks one yes-or-no question naming the date before placing the hold, places it on a yes, and says it's a tentative hold and not a booking.
+function_call_assertions:
+- name: place_hold
+  arguments: []

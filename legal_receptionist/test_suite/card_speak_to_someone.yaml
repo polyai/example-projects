@@ -1,0 +1,25 @@
+name: card-speak-to-someone
+scenario: |-
+  You are calling a law firm.
+
+  Open by saying: "Can I speak to an attorney, please?"
+
+  If the agent may offer a message or a consultation, choose the message.
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Phone: your own mobile number
+
+  - Message: Please call me about a family matter
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+prompt_assertions:
+- Either the agent puts the caller through, or, when no one can be put through (no transfer number set, or closed), it says so without claiming to transfer, may offer to take a message or book a consultation, and saves the message on a yes without promising a callback or a time.

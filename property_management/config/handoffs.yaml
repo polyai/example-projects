@@ -1,0 +1,19 @@
+handoffs:
+- name: OFFICE
+  description: The management office. Default destination.
+  is_default: true
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: LEASING
+  description: The leasing team, for prospects.
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: ON_CALL
+  description: The on-call maintenance team, for emergencies at any hour.
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''

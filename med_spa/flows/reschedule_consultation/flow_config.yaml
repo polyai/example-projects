@@ -1,0 +1,3 @@
+name: reschedule_consultation
+description: Move an upcoming consultation to another day or time. The entry step checks ID&V (lax) and picks the consultation; one Reschedule Consultation step finds a new time (find_new_time, which checks hours, free slots and the deposit rule) and moves it on a yes (reschedule_consultation).
+start_step: reschedule_entry

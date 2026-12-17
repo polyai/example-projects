@@ -1,0 +1,27 @@
+name: card-take-message
+scenario: |-
+  You are calling a real estate brokerage.
+
+  Open by saying: "I'm already working with one of your agents on my purchase and need to get a message to them."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Phone: your own mobile number
+
+  - Message: Please send me the inspection report.
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:take_message:start_message
+prompt_assertions:
+- The agent takes the caller's name, number and message, asks one yes-or-no question before saving it, saves it on a yes, and never promises a callback or says when anyone will reply.
+function_call_assertions:
+- name: take_message
+  arguments: []

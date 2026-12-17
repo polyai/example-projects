@@ -1,0 +1,22 @@
+step_type: advanced_step
+name: Report Outage
+asr_biasing:
+  is_enabled: true
+  alphanumeric: true
+  name_spelling: true
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: true
+  custom_keywords: []
+prompt: |-
+  # Outage or fault
+  1. ZIP code given or changed → {{ft:check_outage}} with it and what isn't working, before anything else. Follow its result.
+  2. Known outage: tell them and stop; no report.
+  3. No known outage: ask only what's missing, one at a time, then {{ft:report_fault}} with everything they've said and caller_confirmed='false'. Speak its readback and question, then wait. Yes/okay/sure → {{ft:report_fault}} with the same details and caller_confirmed='true'. A correction → call it again with the change. Never pass 'true' before the caller has answered that question.
+  4. A gas smell, exposed or fallen cables, sparking or burning at any point → {{fn:report_hazard}} straight away. Medical equipment that needs power → hand the call off.
+  5. Never promise a time we're not told, never troubleshoot equipment, never read back the number they're calling from.

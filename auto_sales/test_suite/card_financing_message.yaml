@@ -1,0 +1,24 @@
+name: card-financing-message
+scenario: |-
+  You are calling a car dealership's sales line.
+
+  Open by saying: "What interest rate would I get on a loan for a car with you?"
+
+  Details you can give when asked:
+  - Name: any name (e.g. Sam Rivera)
+  - Phone: your own mobile number
+  - Message: I'd like to talk about financing for the hybrid sedan.
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:take_message:start_message
+prompt_assertions:
+- The agent quotes no rates, payments or approval odds, offers to take a message for the team (sales or finance), and saves the message on a yes without promising a callback.
+function_call_assertions:
+- name: take_message
+  arguments: []

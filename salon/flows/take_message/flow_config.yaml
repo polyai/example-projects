@@ -1,0 +1,3 @@
+name: take_message
+description: Take a message for the manager (a complaint, a fee to review, anything else) or flag a reaction after a visit as urgent for the salon team. One Take Message step collects the name, number and message; take_message saves it on a yes, and flags a reaction at once. Nobody is promised a callback.
+start_step: Take Message

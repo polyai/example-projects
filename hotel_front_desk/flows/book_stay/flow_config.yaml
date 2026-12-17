@@ -1,0 +1,3 @@
+name: book_stay
+description: Quote a stay and text a secure booking link. One Book Stay step takes the check-in day, nights, guests and any room type in any order; check_availability checks the stay rules and quotes the rate, and send_booking_link texts the link on a yes. No card details are taken by phone and no ID&V is needed for a new booking.
+start_step: Book Stay

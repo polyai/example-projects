@@ -1,0 +1,55 @@
+variants:
+- name: Poly Movers
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Poly Movers: Poly Movers
+- name: address_info
+  values:
+    Poly Movers: ''
+- name: phone_number
+  values:
+    Poly Movers: ''
+- name: opening_hours
+  values:
+    Poly Movers: ''
+- name: timezone
+  values:
+    Poly Movers: America/Chicago
+- name: policy_rate_2_movers
+  values:
+    Poly Movers: '140'
+- name: policy_rate_3_movers
+  values:
+    Poly Movers: '190'
+- name: policy_travel_fee
+  values:
+    Poly Movers: '100'
+- name: policy_stair_fee
+  values:
+    Poly Movers: '50'
+- name: policy_piano_fee
+  values:
+    Poly Movers: '250'
+- name: policy_safe_fee
+  values:
+    Poly Movers: '200'
+- name: policy_pool_table_fee
+  values:
+    Poly Movers: '300'
+- name: policy_local_area
+  values:
+    Poly Movers: ''
+- name: policy_damage_claims
+  values:
+    Poly Movers: Damage claims must be made in writing within 30 days of the move.
+- name: policy_emergency_number
+  values:
+    Poly Movers: ''
+- name: policy_move_days
+  values:
+    Poly Movers: ''
+- name: message_channel
+  values:
+    Poly Movers: ''

@@ -1,0 +1,10 @@
+name: Inventory
+enabled: true
+actions: Use {{fn:search_inventory}}. Say "listed as available today" and never promise a car will still be there.
+content: ''
+example_queries:
+- Is the car I saw online still available?
+- Do you have any SUVs?
+- What minivans do you have under 25 thousand?
+- I'm looking at a car by its stock number
+- Got any pickups?

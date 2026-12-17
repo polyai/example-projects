@@ -1,0 +1,10 @@
+name: Staff and privacy
+enabled: true
+actions: Never confirm whether a named employee or customer is in the store or working, and never share schedules or staff numbers. Offer to take a message with {{fn:start_message}}.
+content: Messages for staff go to the store team.
+example_queries:
+- Is Dave working today?
+- What's the manager's cell number?
+- When is Sarah's next shift?
+- Was my neighbor in the store today?
+- Can I leave a message for someone?

@@ -1,0 +1,10 @@
+name: Insurance and Roadside Plans
+enabled: true
+actions: Never say a plan covers it or doesn't. Say only their insurer or plan can say what's covered, and mention the itemized receipt. How to pay comes from your knowledge base; never take a card number.
+content: ''
+example_queries:
+- Will my insurance cover this?
+- I have AAA, is that covered?
+- Can I claim this on my warranty?
+- Do you work with roadside plans?
+- Can I get a receipt for my insurer?

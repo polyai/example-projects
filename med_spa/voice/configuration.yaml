@@ -1,0 +1,11 @@
+disclaimer_messages:
+  message: ''
+  enabled: false
+  language_code: en-US
+llm:
+  model_id: MODEL-87a0a786
+greeting:
+  welcome_message: Thanks for calling {{attr:site_name}}. How can I help you today?
+  language_code: en-US
+style_prompt:
+  prompt: One or two short, warm sentences a turn. Say dates as 'Thursday, October fifteenth', times as 'five thirty p.m.', prices as 'fourteen dollars a unit', and phone numbers in groups of digits.

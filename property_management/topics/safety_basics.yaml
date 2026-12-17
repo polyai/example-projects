@@ -1,0 +1,15 @@
+name: Safety Basics
+enabled: true
+actions: Give no other repair instructions. Offer a work order.
+content: |-
+  Share only when asked and when it is safe. Always say where the valve is and that you turn it clockwise.
+  Use the valve for the fixture with the problem. Toilet (including a leak at the toilet base): the valve is behind the toilet near the floor; turn it clockwise. Do not give the main valve for a toilet. Sink: the valves are underneath the sink; turn them clockwise.
+  Main water valve, only when the problem is not at a fixture with its own valve (a burst pipe, a leak in a wall or ceiling, or the fixture valve won't stop it): usually under the kitchen sink or in the closet by the water heater. Turn it clockwise.
+  Breaker panel: usually in the kitchen or a hall closet. Reset a breaker once, only if there is no sparking, burning or water; if it trips again, leave it off.
+  Never touch anything wet, sparking or hot.
+example_queries:
+- Where is my water shut-off valve?
+- How do I turn off the water to my toilet?
+- Where's the main water valve?
+- Where is my breaker panel?
+- Can I reset the breaker?

@@ -1,0 +1,31 @@
+handoffs:
+- name: DEFAULT
+  description: General customer service queue (accounts, moves, messages, anything else)
+  is_default: true
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: PAYMENTS
+  description: Billing and payments, payment arrangements, refunds and autopay
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: FAULTS
+  description: Outages and faults (power, gas supply, water, broadband, phone line, mobile)
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: COMPLAINTS
+  description: Formal complaints and escalations
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: PRIORITY_SERVICES
+  description: Priority services, vulnerable customers, medical equipment and threat to life support
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''

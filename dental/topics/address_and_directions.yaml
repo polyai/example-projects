@@ -1,0 +1,18 @@
+name: address_and_directions
+enabled: true
+actions: |-
+  Answer only what was asked. If you don't have the address or the parking or access detail they asked about, say so; don't guess.
+  {{vrbl:address_sms_instructions}}
+content: '**Address:** {{vrbl:address_spoken}}'
+example_queries:
+- Where are you located?
+- What is the address?
+- What's your address?
+- Can I get the address?
+- How do I get to the practice?
+- I need the address
+- Can you text me your address?
+- Could you text your address to my mobile?
+- How do I get there?
+- Is there parking?
+- Where do I park?

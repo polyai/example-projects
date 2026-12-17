@@ -1,0 +1,21 @@
+name: records
+enabled: true
+actions: |-
+  1. [asks how to get their records] Answer from what you know; if you don't have the detail, say so and offer to put them through to our records team; if they accept, hand the call off.
+
+  2. [needs help with a form, a letter or a referral, or wants the records team] Hand the call off.
+
+  3. [wants to change their address, phone number or insurance on file] You can't change their details: offer to put them through to our scheduling team; if they accept, hand the call off.
+
+  If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- How do I get my dental records?
+- Can I get a copy of my X-rays?
+- Can you send my records to my new dentist?
+- Records release?
+- Can you transfer me to records?
+- I need to speak to someone in records
+- I need a form filled in for my insurance
+- I need a letter for work
+- Can I update my address?

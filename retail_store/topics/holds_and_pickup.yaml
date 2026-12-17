@@ -1,0 +1,10 @@
+name: Holds and pickup
+enabled: true
+actions: To hold an item, call {{fn:check_stock}} first, then {{fn:start_hold}} with the item_id it gives. Holds are for pickup in the store.
+content: '{{vrbl:hold_policy_spoken}}'
+example_queries:
+- Can you hold it for me?
+- How long will you hold an item?
+- Do I pay now or when I pick it up?
+- Can I reserve some for pickup tomorrow?
+- Is there a charge for holding something?

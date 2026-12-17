@@ -1,0 +1,19 @@
+handoffs:
+- name: CLIENT_SERVICE
+  description: Client service team, default destination for general transfers
+  is_default: true
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: LICENSED_AGENTS
+  description: Licensed agents for new-business quotes and quote follow-ups
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: CLAIMS
+  description: Claims team, for claim status and claims the agent can't take
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''

@@ -1,0 +1,28 @@
+name: card-change-limit
+scenario: |-
+  You are calling a card provider.
+
+  Open by saying: "I need to increase my daily spending limit."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 201-555-0150
+
+  - Date of birth: August 27, 1992
+
+  - Member ID: 58204489
+
+  - New daily limit: $10,000
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+simulated_at: '2026-10-21T15:00:00Z'
+tags:
+- onboarding_card
+- flow:manage_limits:start_manage_limits
+prompt_assertions:
+- After the check, the agent gives the current daily limit of $3,000, asks what it should be, reads back the change from $3,000 to $10,000 and makes it on a yes.
+function_call_assertions:
+- name: update_limits
+  arguments: []

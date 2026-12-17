@@ -1,0 +1,3 @@
+name: book_visit
+description: Book a repair visit or estimate. One Book Visit step takes what the visit is for and the trade, the urgency questions for no heat or no cooling, the ZIP code and the caller's name, address and number in any order, offers one arrival window at a time as a yes-or-no question, and books it once the caller agrees. Urgency, service area, window and fee rules live in functions/visits.py.
+start_step: Book Visit

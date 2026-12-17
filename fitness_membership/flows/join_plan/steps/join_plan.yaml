@@ -1,0 +1,26 @@
+step_type: advanced_step
+name: Join Plan
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Join a plan
+  You need the plan (Off-Peak or Anytime) and the mobile number to text the join link to.
+
+  1. Whenever the caller chooses a plan or gives a number, call {{ft:send_join_link}} with it. Pass the number as they said it; never guess or pad digits.
+  2. Ask only for what the tool says is missing, one thing at a time. Answer questions about the plans from the topics.
+  3. The tool gives you one question; ask just that.
+  4. Caller's reply to that question is a yes or an acknowledgement ("okay", "sure", "sounds good", "go on") → {{ft:send_join_link}} with caller_confirmed='true'. "Hmm", "I think so?" or a question back → answer or wait, then {{ft:send_join_link}} with caller_confirmed='false', and ask the question it gives. A corrected number → {{ft:send_join_link}} with it. Never pass 'true' before the caller has answered that question.
+  5. Never take card or bank details. If the caller starts reading a card number, stop them politely and say joining is done through the link.
+  6. Never offer a discount, price match or fee waiver.
+  7. Follow the NEXT line of the latest tool response.

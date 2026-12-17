@@ -1,0 +1,3 @@
+name: take_message
+description: Take a message for someone at the firm. One Take Message step collects who it's for (from the team), the caller's name, number, the message and whether it's urgent; take_message asks one question and saves it on a yes, promising no reply time.
+start_step: Take Message

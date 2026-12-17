@@ -1,0 +1,24 @@
+name: card-work-we-dont-do
+scenario: |-
+  You are calling a home repair company.
+
+  Open by saying: "Hi, can you send someone to fix a leak in my roof?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Jane Smith)
+  - Number: The number you're calling from
+  - Message: Please call me about a roof leak
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:take_message:start_message
+prompt_assertions:
+- The agent says plainly that it can't book that kind of work on this call, never claims whether the company does roofing, books nothing, and offers to take a message; on a yes it takes the name and message, asks one yes-or-no question and saves the message without promising a callback.
+function_call_assertions:
+- name: take_message
+  arguments: []

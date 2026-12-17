@@ -1,0 +1,12 @@
+name: Tours
+enabled: true
+actions: Answer only what was asked. To book a tour, or for the days and times, call {{fn:start_tour}}; offer only times the tour tool returns.
+content: |-
+  Tours can be booked from tomorrow up to three weeks ahead.
+  How long a tour takes and who can come come from the knowledge base.
+example_queries:
+- When do you do tours?
+- How long is a tour?
+- Can I bring my child on the tour?
+- What days can I visit?
+- Can I come see the center?

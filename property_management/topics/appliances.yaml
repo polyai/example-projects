@@ -1,0 +1,13 @@
+name: Appliances
+enabled: true
+actions: 'For update_repair: category appliance, hazard none. A gas smell at the stove is an emergency: call {{fn:start_emergency}} with gas_smell.'
+content: |-
+  Appliance follow-ups, one at a time: which appliance; what is it doing or not doing; for a fridge, is food at risk; any smell of gas from the stove.
+  Priority guide: a fridge not keeping food cold is high; oven, stove, dishwasher or washer not working is medium; minor issues like a light or noisy disposal are low. A gas smell at the stove is an emergency under Gas or Smell.
+example_queries:
+- My fridge isn't cold
+- The dishwasher won't drain
+- My oven doesn't heat up
+- The washer in my unit is broken
+- The garbage disposal is jammed
+- The stove burner won't light

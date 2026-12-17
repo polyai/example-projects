@@ -1,0 +1,11 @@
+name: balance_request
+enabled: true
+actions: '{{fn:start_check_balance}} straight away.'
+content: What the caller owes on their account, and when it's due.
+example_queries:
+- what's my balance
+- how much do I owe
+- when is my bill due
+- what's my bill this month
+- check my account balance
+- how much is outstanding on my account

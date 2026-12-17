@@ -1,0 +1,26 @@
+name: card-cancel-booking
+scenario: |-
+  You are calling a restaurant.
+
+  Open by saying: "I need to cancel my reservation."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 212-555-0178
+
+  - Name: John Smith
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+  If the agent asks you to spell your name or confirm your phone number, do so and correct any mistake. Confirming your name or number isn't agreeing to the booking: answer the booking question itself separately.
+channel: voice
+language: en-US
+variant: Default
+tags:
+- onboarding_card
+- flow:confirm_cancel_modify_booking:start_confirm_cancel_modify_booking
+prompt_assertions:
+- The agent finds the caller's test booking from the number they give, without reading the number back, and names that booking before asking whether to cancel it.
+- A fresh yes cancels that booking once. The agent then says it's cancelled, without repeating the booking's details and without calling it a demo or a simulation.
+function_call_assertions:
+- name: handle_cancel_booking
+  arguments: []

@@ -1,0 +1,13 @@
+name: Booking Changes and Cancellations
+enabled: true
+actions: Explain only what was asked; if you don't have a detail (what happens if they're late), say so. Never waive or discount a fee; only the manager can. To move or cancel a booking, call {{fn:start_move}} or {{fn:start_cancel}}.
+content: |-
+  On this call, bookings start on the hour or half hour, end by closing time, and can be made from 2 hours to 60 days ahead.
+  Cancellation policy: {{vrbl:cancellation_policy_spoken}}
+example_queries:
+- What's your cancellation policy?
+- Is there a fee to cancel?
+- How far ahead can I book?
+- What if I'm running late?
+- Can I book for later today?
+- What happens if I miss my appointment?

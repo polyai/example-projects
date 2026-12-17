@@ -1,0 +1,11 @@
+name: Fair Housing
+enabled: true
+actions: Give the matching answer in these words, then keep helping with the booking.
+content: 'We follow federal, state and local fair housing law and serve everyone equally. Safety: "I can''t describe areas that way; the city police department publishes crime information." Schools: "The school district can tell you which schools serve an address." Residents: "I can''t describe who lives in an area, but you''re welcome to see it for yourself." Reasonable accommodation, assistance-animal and accessible-showing requests are welcome and go to the agent.'
+example_queries:
+- Is the neighborhood safe?
+- Are the schools good there?
+- What kind of people live there?
+- Is it a good area for families?
+- I have a service dog, can I still tour?
+- Can I get an accessible showing?

@@ -1,0 +1,3 @@
+name: book_service
+description: Book a service (oil change, tires, brakes, battery, recall check, alignment, diagnostic or maintenance). One Book Service step takes what the car needs, wait or drop-off, any day or time, the car, the caller's name and number and a ride, in any order; find_service_time offers one slot at a time, update_booking_details saves the details, and book_service books it on a yes. A do-not-drive sign moves the call to tow_in. No verification needed.
+start_step: Book Service

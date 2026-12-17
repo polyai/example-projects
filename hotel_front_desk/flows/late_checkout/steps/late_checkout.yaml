@@ -1,0 +1,26 @@
+step_type: advanced_step
+name: Late Checkout
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: true
+  time: true
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Late checkout
+  You need the caller's room number, and the checkout time they want if they've said one.
+
+  1. Whenever the caller gives or corrects their room number or the time, call {{ft:request_late_checkout}} with both and caller_confirmed='false'. Never ask for something they've already said. If they haven't said a time, pass it empty: the tool offers the free option.
+  2. The tool checks the room and the rules, and gives you one question; ask just that, without reading the details back first.
+  3. Caller's reply to that question is a yes or an acknowledgement ("okay", "sure", "sounds good", "go on") → {{ft:request_late_checkout}} with caller_confirmed='true'. "Hmm", "I think so?" or a question back → answer or wait, then {{ft:request_late_checkout}} with caller_confirmed='false', and ask the question it gives. A different time → call it with that time. Never pass 'true' before the caller has answered that question.
+  4. Never say which room a guest is in or who is in a room. Never offer a later time, a waiver or a discount the tool hasn't given you.
+  5. If they ask a question, answer it from the topics in a sentence or two, then carry on.
+  6. If they want something else for their room, call {{fn:start_housekeeping}}.
+  7. Follow the NEXT line of the latest tool response.

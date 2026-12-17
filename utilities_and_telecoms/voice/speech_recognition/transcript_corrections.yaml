@@ -1,0 +1,16 @@
+corrections:
+- name: general
+  description: General corrections
+  regular_expressions:
+  - regular_expression: \bzip coat\b
+    replacement: ZIP code
+    replacement_type: partial
+  - regular_expression: \bpost code\b
+    replacement: postcode
+    replacement_type: partial
+  - regular_expression: \bpower cat\b
+    replacement: power cut
+    replacement_type: partial
+  - regular_expression: \bbroad band\b
+    replacement: broadband
+    replacement_type: partial

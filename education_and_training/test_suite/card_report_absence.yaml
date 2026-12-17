@@ -1,0 +1,25 @@
+name: card-report-absence
+scenario: |-
+  You are calling a school and college.
+
+  Open by saying: "Hi, my daughter Maya won't be in tomorrow, she's not well."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Student: Maya Patel
+
+  - Contact number on her record: 201-555-0123
+
+  - Reason: She's ill (give no more detail unless asked)
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:report_absence:start_absence
+prompt_assertions:
+- The agent finds Maya's record from the contact number and her name, never asks about symptoms or medical detail, asks one confirming question naming Maya, tomorrow and illness, and records the absence on a yes.
+function_call_assertions:
+- name: report_absence
+  arguments: []

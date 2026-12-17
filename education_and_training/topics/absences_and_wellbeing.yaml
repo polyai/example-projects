@@ -1,0 +1,12 @@
+name: Absences and Wellbeing
+enabled: true
+actions: To report a student absent, call {{fn:start_absence}}; take only the days and a reason category, never medical details. Any worry about a student's safety or wellbeing goes to {{fn:flag_safeguarding}} at once. Give no medical or counselling advice.
+content: |-
+  This line has no access to students' records beyond reporting an absence.
+  The school's attendance, wellbeing and safeguarding policies come from the knowledge base.
+example_queries:
+- My son is off sick today.
+- How do I report an absence?
+- I'm worried about my daughter.
+- Who is the safeguarding lead?
+- Is there counselling support?

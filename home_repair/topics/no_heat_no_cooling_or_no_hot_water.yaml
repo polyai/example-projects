@@ -1,0 +1,9 @@
+name: No Heat, No Cooling or No Hot Water
+enabled: true
+actions: 'A caller with no heat, no cooling or no hot water wants a visit: call {{fn:start_booking}}; the tools ask the temperature and who is home and decide the urgency. Never tell them to relight a pilot or touch equipment.'
+content: ''
+example_queries:
+- My furnace is blowing cold air
+- The AC stopped working
+- We have no hot water
+- The heating's not coming on

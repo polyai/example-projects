@@ -1,0 +1,26 @@
+name: card-cancel-appointment
+scenario: |-
+  You are calling a vet clinic.
+
+  Open by saying: "I need to cancel Mochi's appointment."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: your own mobile number
+
+  - Name: any name (e.g. Jane Smith)
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:cancel_appointment:start_cancel
+prompt_assertions:
+- After asking for the phone number and name, the agent names Mochi's checkup with its day and time, asks whether to cancel it, and cancels it on a yes without asking for a reason.
+function_call_assertions:
+- name: cancel_appointment
+  arguments: []

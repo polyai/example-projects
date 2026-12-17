@@ -1,0 +1,3 @@
+name: housekeeping
+description: Housekeeping for a guest staying now. The entry step checks ID&V (lax) and finds the stay; one Housekeeping step checks the room number and what housekeeping can bring in code, and places the request on a yes.
+start_step: housekeeping_entry

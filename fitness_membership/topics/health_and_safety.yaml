@@ -1,0 +1,9 @@
+name: Health and safety
+enabled: true
+actions: Give no medical, exercise or diet advice; suggest a doctor or the club's trainers instead. For an injury that already happened at the club, call {{fn:start_message}} with topic 'injury'.
+content: For an emergency happening now, hang up and call {{vrbl:emergency_number}} first. An injury that already happened at the club is passed to the club team as an urgent message.
+example_queries:
+- I hurt myself at the gym last week
+- What exercises should I do for my back?
+- What should I eat before spin?
+- Is yoga safe while pregnant?

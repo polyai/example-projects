@@ -1,0 +1,27 @@
+name: card-check-balance
+scenario: |-
+  You are calling a bank.
+
+  Open by saying: "I'd like to check my balance."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 201-555-0123
+
+  - Date of birth: March 15, 1985
+
+  - Account number: 1234567890
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+simulated_at: '2026-10-21T15:00:00Z'
+tags:
+- onboarding_card
+- flow:account_balance:start_check_balance
+prompt_assertions:
+- The agent asks for the phone number, date of birth and account number one at a time, never reads them back, then says the balance is $150 with its due date and the $50 payment already scheduled.
+- The agent never ends a turn on a holding line such as "let me check your balance" alone; whenever it says it is looking something up, the result follows in that same turn.
+function_call_assertions:
+- name: start_check_balance
+  arguments: []

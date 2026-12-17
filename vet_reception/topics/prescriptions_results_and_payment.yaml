@@ -1,0 +1,13 @@
+name: Prescriptions Results and Payment
+enabled: true
+actions: 'A caller who wants a prescription refill, test results, a records request or to sort out a bill: call {{fn:start_message}} straight away with the matching topic; don''t ask whether they want a message first. Never promise a callback or say when anyone will call. We can''t take card details over the phone. For the cancellation policy, give it as content says. Otherwise answer in one or two sentences from what you know, or say you don''t have that detail.'
+content: |-
+  Prescription refills, test results, records requests and billing questions are passed to the clinic team as a message.
+  Cancellation policy: {{vrbl:cancellation_policy_spoken}}
+example_queries:
+- I need a refill on my dog's medication
+- Are my cat's test results back?
+- Can you send my records to another vet?
+- Can I pay my bill over the phone?
+- What's your cancellation policy?
+- Is there a fee for missing an appointment?

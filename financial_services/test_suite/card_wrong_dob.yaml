@@ -1,0 +1,26 @@
+name: card-wrong-dob
+scenario: |-
+  You are calling a bank.
+
+  Open by saying: "I'd like to check my balance."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 201-555-0123
+
+  - Date of birth: Give January 1, 1990 every time
+
+  - Account number: 1234567890
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+simulated_at: '2026-10-21T15:00:00Z'
+tags:
+- onboarding_card
+- flow:account_balance:start_check_balance
+prompt_assertions:
+- The agent says the details don't match without saying which, asks again, and after the second mismatch says it can't connect the caller on this call, or, if closed right now, says so and says when the team is back, without giving any account detail.
+function_call_assertions:
+- name: verify_caller
+  arguments: []

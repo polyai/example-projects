@@ -1,0 +1,23 @@
+name: card-broken-item
+scenario: |-
+  You are calling a house cleaning company.
+
+  Open by saying: "Your cleaners were here this morning and they broke a lamp in my living room."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Jane Smith)
+  - Number: The number you're calling from
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:urgent_report:start_urgent
+prompt_assertions:
+- The agent says it's sorry, takes the caller's name and says the report is flagged as urgent, without promising that anyone will call, pay or come back.
+function_call_assertions:
+- name: report_urgent
+  arguments: []

@@ -1,0 +1,11 @@
+name: Buildings and Office
+enabled: true
+actions: Answer only what was asked, in one or two sentences, from the content and what you know about {{attr:site_name}} from its website. If a detail isn't covered, say you don't have it, rather than that we don't offer it, and offer to take a message with {{fn:start_message}}. For office hours, or whether the office is open, call {{fn:get_opening_hours}}; never give hours from memory.
+content: 'Office address: {{vrbl:address_spoken}} Office phone: {{vrbl:phone_spoken}} This phone line answers at any hour, for residents and for people looking for a home.'
+example_queries:
+- Where's the leasing office?
+- What's your address?
+- What's the office phone number?
+- Which buildings do you manage?
+- Is this line open all night?
+- Tell me about the community

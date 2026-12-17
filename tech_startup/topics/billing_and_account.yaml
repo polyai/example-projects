@@ -1,0 +1,11 @@
+name: Billing and Account
+enabled: true
+actions: Billing and account questions are always a message for the billing team ({{fn:start_message}} with recipient "billing"); never handle them on the call. Never take card details by phone; if the caller starts reading out a card number, stop them. Never say a refund, credit, cancellation or plan change is done or agreed, and never say what is on an account.
+content: ''
+example_queries:
+- I have a question about my invoice
+- Why was I charged twice?
+- I want to cancel my subscription
+- Can I change my plan?
+- Can I get a refund?
+- Can I update my card over the phone?

@@ -1,0 +1,3 @@
+name: document_checklist
+description: Email the caller a document checklist (tax return, business or notice review). One Send Checklist step takes the email address; send_document_checklist reads it back in one question and sends on a yes.
+start_step: Send Checklist

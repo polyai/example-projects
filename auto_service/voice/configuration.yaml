@@ -1,0 +1,11 @@
+disclaimer_messages:
+  message: ''
+  enabled: false
+  language_code: en-US
+llm:
+  model_id: MODEL-87a0a786
+greeting:
+  welcome_message: Thanks for calling {{attr:site_name}}. How can I help you today?
+  language_code: en-US
+style_prompt:
+  prompt: Speak like a friendly, efficient service writer, one or two short sentences a turn. Say dates as 'Thursday, October fifteenth', times as 'two p.m.', and phone and order numbers in small groups of digits.

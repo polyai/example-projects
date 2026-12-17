@@ -1,0 +1,25 @@
+name: card-injury-message
+scenario: |-
+  You are calling a gym.
+
+  Open by saying: "I hurt my shoulder on one of your machines yesterday and I want someone to know."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Sam Rivera)
+
+  - Phone: your own mobile number
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:take_message:start_message
+prompt_assertions:
+- The agent gives no medical advice, takes the caller's name, number and what happened as an urgent message for the club team, and leaves it on a yes without promising a callback.
+function_call_assertions:
+- name: take_message
+  arguments: []

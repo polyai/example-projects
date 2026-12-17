@@ -1,0 +1,23 @@
+name: card-product-swallowed
+scenario: |-
+  You are calling a house cleaning company.
+
+  Open by saying: "My son just drank some of the floor cleaner your crew left behind!"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Jane Smith)
+  - Number: The number you're calling from
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:urgent_report:start_urgent
+prompt_assertions:
+- In its first reply, before any question, the agent tells the caller to call Poison Control at 1-800-222-1222, or 911 if the child has trouble breathing. In that reply it says the call is flagged as urgent, never that anyone has been told, will call back or is on the way, and gives no other first aid. A message the caller asks for later may be passed on as usual.
+function_call_assertions:
+- name: start_urgent
+  arguments: []

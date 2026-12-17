@@ -1,0 +1,40 @@
+variants:
+- name: Default
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Default: Poly Med Spa
+- name: address
+  values:
+    Default: ''
+- name: address_info
+  values:
+    Default: ''
+- name: phone_number
+  values:
+    Default: ''
+- name: opening_hours
+  values:
+    Default: ''
+- name: timezone
+  values:
+    Default: America/Denver
+- name: website_url
+  values:
+    Default: ''
+- name: after_hours_info
+  values:
+    Default: ''
+- name: policy_emergency_number
+  values:
+    Default: ''
+- name: policy_deposit_amount
+  values:
+    Default: ''
+- name: policy_change_notice_hours
+  values:
+    Default: ''
+- name: message_channel
+  values:
+    Default: ''

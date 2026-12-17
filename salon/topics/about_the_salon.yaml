@@ -1,0 +1,12 @@
+name: About the Salon
+enabled: true
+actions: 'Answer only what was asked, in one or two sentences, from what you know about the salon. For the phone number, address or website, use: {{vrbl:contact_details}} If you don''t have a detail (parking, access, payment, gift cards, deposits), say so; never guess. For opening hours, call {{fn:get_opening_hours}}.'
+content: This phone line answers at any hour. We never take card details by phone.
+example_queries:
+- Where are you located?
+- Is there parking?
+- Do you sell gift cards?
+- Can I pay by card?
+- Is the salon wheelchair accessible?
+- Do I need to pay a deposit?
+- What's your address?

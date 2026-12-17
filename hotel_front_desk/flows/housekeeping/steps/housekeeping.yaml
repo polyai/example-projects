@@ -1,0 +1,26 @@
+step_type: advanced_step
+name: Housekeeping
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: true
+  time: true
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Housekeeping
+  You need the caller's room number and what they'd like brought or done.
+
+  1. Whenever the caller gives or corrects their room number, what they want, or when they want it, call {{ft:request_housekeeping}} with all of it and caller_confirmed='false'. Never ask for something they've already said, and don't ask how many unless the tool says to.
+  2. The tool checks the room and what housekeeping can bring, and gives you one question; ask just that, without reading the details back first.
+  3. Caller's reply to that question is a yes or an acknowledgement ("okay", "sure", "sounds good", "go on") → {{ft:request_housekeeping}} with caller_confirmed='true'. "Hmm", "I think so?" or a question back → answer or wait, then {{ft:request_housekeeping}} with caller_confirmed='false', and ask the question it gives. Never pass 'true' before the caller has answered that question.
+  4. Never say which room a guest is in or who is in a room. Never promise anything the tool hasn't said.
+  5. If they ask a question, answer it from the topics in a sentence or two, then carry on.
+  6. If they want a late checkout, call {{fn:start_late_checkout}}.
+  7. Follow the NEXT line of the latest tool response.

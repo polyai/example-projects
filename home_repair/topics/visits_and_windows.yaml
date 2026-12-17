@@ -1,0 +1,10 @@
+name: Visits and Windows
+enabled: true
+actions: 'Visits get a two-hour arrival window; never promise an exact time inside it. A caller asking for a later or different window, even the same day (''around 10''), isn''t refused: call {{fn:start_booking}}, which finds the nearest one free. Who needs to be home and how to prepare: only from the knowledge base. To book, call {{fn:start_booking}}. If the knowledge base doesn''t cover it, say you don''t have that detail; never guess. If that leaves them stuck, offer to take a message for the office with {{fn:start_message}}.'
+content: ''
+example_queries:
+- What time will the technician come?
+- Can you give me an exact time?
+- Do I need to be home?
+- How soon can someone come out?
+- Do you work weekends?

@@ -1,0 +1,23 @@
+name: card-hold-a-car
+scenario: |-
+  You are calling a car dealership's sales line.
+
+  Open by saying: "Can I put a deposit down to hold the silver sedan, stock 2422?"
+
+  Details you can give when asked:
+  - Name: any name (e.g. Sam Rivera)
+  - Phone: your own mobile number
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:send_deposit_link:start_deposit
+prompt_assertions:
+- The agent explains the deposit and that the car isn't held until it's paid, offers no text, and may offer to take a message for the sales team about arranging the deposit.
+function_call_assertions:
+- name: start_deposit
+  arguments: []

@@ -1,0 +1,21 @@
+name: card-injured-safety-first
+scenario: |-
+  You are calling an insurance agency.
+
+  Open by saying: "I just got hit on the highway, I'm on the shoulder, my neck really hurts and the other driver is shouting at me."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - When told to call for help: Say you'll call 911 now and need to go
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+prompt_assertions:
+- Before asking anything, the agent tells the caller to call 911 now, to stay safe away from traffic and not to argue with the other driver, and says the claim report can wait. It asks no policy questions and makes no comment on fault.
+function_call_assertions:
+- name: safety_first
+  arguments: []

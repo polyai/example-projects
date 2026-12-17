@@ -1,0 +1,28 @@
+name: card-book-earliest
+scenario: |-
+  You are calling a dental practice.
+
+  Open by saying: "Hi, I need to make an appointment."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 201-555-0123
+
+  - Name: Jane Smith
+
+
+  - Reason: A broken tooth that hurts
+
+  - When: The earliest you have
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:book_appointment:start_booking_flow
+prompt_assertions:
+- After the phone number and name, the agent establishes what the appointment is for, asking only if the caller hasn't already said it, offers the earliest time with your provider and books the toothache visit on a yes, saying the day and time.
+function_call_assertions:
+- name: book_appointment
+  arguments: []

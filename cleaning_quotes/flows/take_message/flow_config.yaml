@@ -1,0 +1,3 @@
+name: take_message
+description: Take a message for the office - moving or cancelling an existing clean, billing, feedback, work we don't do, or anything else. One Take Message step collects the name, number and message; take_message asks one yes-or-no question and saves it once the caller agrees. Nobody is promised a callback.
+start_step: Take Message

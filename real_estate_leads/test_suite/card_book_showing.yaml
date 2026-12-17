@@ -1,0 +1,33 @@
+name: card-book-showing
+scenario: |-
+  You are calling a real estate brokerage.
+
+  Open by saying: "Hi, I'd like to see the house at 2417 Tamsen Street."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Working with another agent: No
+
+  - Financing: Pre-approved
+
+  - Moving: Within the next three months
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Phone: your own mobile number
+
+  - When: Tomorrow afternoon
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:buyer_appointment:start_buyer
+prompt_assertions:
+- The agent gives the home's listing facts without any opinion on its value, asks only for what it still needs (it may ask for the name and number together), offers a showing time (the soonest free one, or one that fits when the caller gives a preference), and books the showing on a yes, saying the day and time.
+function_call_assertions:
+- name: book_buyer_appointment
+  arguments: []

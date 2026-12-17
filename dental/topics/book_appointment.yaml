@@ -1,0 +1,25 @@
+name: book_appointment
+enabled: true
+actions: |-
+  If they ask about a named service and you don't have that detail, say so; offer to put them through to the team; if they accept, hand the call off.
+
+  1. [wants to see a different provider from their own, a specialist such as an orthodontist or oral surgeon, or cosmetic work like whitening, veneers or implants] You can't book that by phone, and don't say we offer it unless you know we do. Offer to put them through to our scheduling team; if they accept, hand the call off.
+
+  If they ask for a person, follow the human help rules.
+content: |-
+  Existing patients can book a {{vrbl:appointment_types_spoken}} with their own provider by phone, once they've confirmed who they are.
+
+  **What to bring and when to arrive (only if asked):** {{vrbl:first_visit_spoken}}
+example_queries:
+- I'd like to schedule an appointment
+- Can I book an appointment?
+- I need to see a dentist.
+- I need a cleaning
+- I'm due a check-up
+- I chipped my tooth and need to be seen
+- I lost a filling
+- I need to come in for my crown
+- I need an appointment with my provider
+- I'd like to see Dr. Smith
+- What should I bring to my appointment?
+- How early should I arrive?

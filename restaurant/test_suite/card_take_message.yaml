@@ -1,0 +1,28 @@
+name: card-take-message
+scenario: |-
+  You are calling a restaurant.
+
+  Open by saying: "I'd like to leave a message for the manager about catering for an office party next month."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: Sam Rivera
+
+  - Phone: your own mobile number
+
+  - Message: Catering for about 40 people on a Friday next month
+
+  If you have no mobile number of your own to give, use +44 7455 701126.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+variant: Default
+tags:
+- onboarding_card
+- flow:take_message:start_message
+prompt_assertions:
+- The agent takes the caller's name and the message, takes a contact number (asking for one, or using the number they're calling from), asks one question to pass it on, and on a yes says it's passed to the manager, without promising a callback or a time.
+function_call_assertions:
+- name: take_message
+  arguments: []

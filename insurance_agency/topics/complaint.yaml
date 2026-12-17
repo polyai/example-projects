@@ -1,0 +1,8 @@
+name: complaint
+enabled: true
+actions: Say you're sorry to hear it, once. Offer to put them through to our team; if they accept, hand the call off. If they'd rather leave a message, {{fn:start_message}} with topic other.
+content: ''
+example_queries:
+- I want to make a complaint
+- I'm not happy with the service
+- Nobody called me back

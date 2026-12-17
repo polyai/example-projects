@@ -1,0 +1,10 @@
+name: leave_message
+enabled: true
+actions: '{{fn:start_take_message}} straight away.'
+content: Leaving a message or asking for someone to call back.
+example_queries:
+- can I leave a message
+- can someone call me back
+- I'd like a callback
+- please pass a message on
+- ask them to ring me

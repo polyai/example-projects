@@ -1,0 +1,15 @@
+name: Emergencies
+enabled: true
+actions: 'Only if the caller describes one of the listed emergencies, or asks where the emergency vet is: first sentence, tell the caller to take the pet to the emergency vet right now, with where to go from content. Vomiting, diarrhoea, not eating, limping, scratching and other symptoms not on the list are NOT emergencies here. For any other symptom, don''t mention emergency care and never say or imply that it is or is not an emergency, serious or able to wait; if asked, say you can''t judge that over the phone but the vet can take a look, and offer the soonest sick visit with {{fn:start_booking}}. Never suggest home treatment or inducing vomiting.'
+content: |-
+  TEMPLATE: have your vets approve this list.
+  Emergencies: toxic ingestion (chocolate, grapes or raisins, sugar-free gum, rat or slug bait, antifreeze, human medicine), trouble breathing, collapse, heavy bleeding, bloat (swollen hard belly, retching with nothing coming up), hit by a car, seizure, cat straining to pee with nothing coming out.
+  Where to go: {{vrbl:emergency_care_spoken}}
+  No home treatment advice is given.
+example_queries:
+- My dog ate chocolate
+- My cat can't breathe
+- My dog was hit by a car
+- He's having a seizure
+- My cat keeps trying to pee and nothing comes out
+- Where's the emergency vet?

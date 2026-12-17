@@ -1,0 +1,3 @@
+name: dispatch
+description: A roadside job - a tow, a jump start, a lockout or a tire change. One Roadside Job step takes the service, any safety case, the vehicle, where it is and the city, for a tow the destination and rough miles, and the caller's name and number in any order, then asks one question with the price, and logs the job on a yes. Service area, vehicle, price and safety rules live in functions/jobs.py and functions/safety.py.
+start_step: Roadside Job

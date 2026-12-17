@@ -1,0 +1,27 @@
+name: card-trade-in-appraisal
+scenario: |-
+  You are calling a car dealership's sales line.
+
+  Open by saying: "How much would you give me for my 2016 Honda Civic?"
+
+  Details you can give when asked:
+  - Car: 2016 Honda Civic, about 90,000 miles
+  - Name: any name (e.g. Sam Rivera)
+  - Phone: your own mobile number
+  - When: Friday, any time that's free
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:book_appointment:start_appointment
+prompt_assertions:
+- The agent gives no value or range by phone, offers a trade-in appraisal, and books it on a yes, saying the day and time.
+function_call_assertions:
+- name: book_appointment
+  arguments: []
+- name: start_appointment
+  arguments: []

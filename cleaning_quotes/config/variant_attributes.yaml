@@ -1,0 +1,61 @@
+variants:
+- name: Default
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Default: Poly Home Cleaning
+- name: address
+  values:
+    Default: ''
+- name: address_info
+  values:
+    Default: ''
+- name: phone_number
+  values:
+    Default: ''
+- name: opening_hours
+  values:
+    Default: ''
+- name: timezone
+  values:
+    Default: America/Los_Angeles
+- name: price_standard_base
+  values:
+    Default: ''
+- name: price_per_bedroom
+  values:
+    Default: ''
+- name: price_per_full_bath
+  values:
+    Default: ''
+- name: price_per_half_bath
+  values:
+    Default: ''
+- name: price_deep_multiplier
+  values:
+    Default: ''
+- name: price_move_out_multiplier
+  values:
+    Default: ''
+- name: price_add_ons
+  values:
+    Default: ''
+- name: price_plan_discounts
+  values:
+    Default: ''
+- name: policy_service_area
+  values:
+    Default: ''
+- name: policy_largest_home_bedrooms
+  values:
+    Default: ''
+- name: policy_largest_home_full_baths
+  values:
+    Default: ''
+- name: policy_cancellation
+  values:
+    Default: ''
+- name: policy_emergency_number
+  values:
+    Default: ''

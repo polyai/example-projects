@@ -1,0 +1,3 @@
+name: freeze_card
+description: Freeze a card until the caller unfreezes it, or unfreeze a frozen one. The entry step checks the caller is verified (strict) and picks the card; one Freeze Card step reads it back and freezes or unfreezes it on a yes. Nothing is reissued.
+start_step: freeze_entry

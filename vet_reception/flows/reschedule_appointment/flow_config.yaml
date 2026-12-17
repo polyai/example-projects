@@ -1,0 +1,3 @@
+name: reschedule_appointment
+description: Move a pet's upcoming appointment to another day or time. The entry step checks ID&V (lax) and picks the appointment; one Reschedule Appointment step finds a new time (find_new_time, which checks hours, free slots and notice) and moves it on a yes (reschedule_appointment).
+start_step: reschedule_entry

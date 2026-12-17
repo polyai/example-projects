@@ -1,0 +1,12 @@
+name: Pest Control
+enabled: true
+actions: 'For update_repair: category pest_control, hazard none.'
+content: |-
+  Pest follow-ups, one at a time: what kind of pest; where in the apartment; how long has it been going on.
+  Priority guide: bed bugs or a wasp nest at a door or window is high; mice, rats or roaches are medium; occasional ants or spiders are low.
+example_queries:
+- I've got mice
+- There are cockroaches in my kitchen
+- I think I have bed bugs
+- Ants everywhere
+- There's a wasp nest by my window

@@ -1,0 +1,11 @@
+name: Amenities Parking and Utilities
+enabled: true
+actions: Answer only what was asked, in one or two sentences, from the content and what you know about {{attr:site_name}} from its website. If a detail isn't covered, say you don't have it, rather than that we don't offer it, and offer to take a message with {{fn:start_message}}.
+content: Amenities, parking and utilities at the community.
+example_queries:
+- Is there a pool?
+- Do you have a gym?
+- Is parking included?
+- Are utilities included?
+- Is there a washer and dryer?
+- Do you have package lockers?

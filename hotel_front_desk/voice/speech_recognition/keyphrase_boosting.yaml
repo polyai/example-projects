@@ -1,0 +1,21 @@
+keyphrases:
+- keyphrase: 'yes'
+  level: maximum
+- keyphrase: 'no'
+  level: maximum
+- keyphrase: reservation
+  level: boosted
+- keyphrase: late checkout
+  level: boosted
+- keyphrase: housekeeping
+  level: boosted
+- keyphrase: towels
+  level: boosted
+- keyphrase: crib
+  level: boosted
+- keyphrase: King
+  level: boosted
+- keyphrase: Double Queen
+  level: boosted
+- keyphrase: suite
+  level: boosted

@@ -1,0 +1,3 @@
+name: take_message
+description: Take a message for someone at the firm - an existing client, a caller who wants to change a consultation booked earlier, or anyone who wants a person. One Take Message step collects who it's for, the caller's name, number and the message; take_message asks one question and saves it on a yes. Urgent matters are refused here and go to start_urgent. Nobody is promised a callback.
+start_step: Take Message

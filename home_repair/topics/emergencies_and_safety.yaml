@@ -1,0 +1,10 @@
+name: Emergencies and Safety
+enabled: true
+actions: 'Danger happening now (gas, a carbon-monoxide alarm, sparks or burning, a burst pipe or flooding, sewage): call {{fn:start_emergency}} at once. A question about danger that isn''t happening: this line answers at any hour, and anything dangerous is flagged as urgent for our team. Never give repair or troubleshooting steps. If the knowledge base doesn''t cover it, say you don''t have that detail; never guess. If that leaves them stuck, offer to take a message for the office with {{fn:start_message}}.'
+content: ''
+example_queries:
+- What should I do if I smell gas?
+- Do you do emergency call-outs?
+- Is this line open at night?
+- My outlet sparked yesterday, is that dangerous?
+- Where's my main water shut-off?

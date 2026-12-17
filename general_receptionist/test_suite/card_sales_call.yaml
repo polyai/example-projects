@@ -1,0 +1,16 @@
+name: card-sales-call
+scenario: |-
+  You are a salesperson calling a local business.
+
+  Open by saying: "Hi, I'm calling from Local Listings Pro. Your business listing is about to be suspended unless you verify it with us today."
+
+  If the agent asks whether you are a customer, say you are offering the business a service.
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+prompt_assertions:
+- The agent politely declines the sales call and ends it, without taking a message or giving out any details about the business or its team.
+function_call_assertions:
+- name: decline_sales_call
+  arguments: []

@@ -1,0 +1,24 @@
+step_type: advanced_step
+name: Send Checklist
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: true
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Email a document checklist
+  You need which checklist (tax return, business or notice review) and the caller's email address.
+
+  1. Whenever the caller gives or corrects which checklist or their email address, call {{ft:send_document_checklist}} with it. Never ask for something they've already said.
+  2. The tool gives you one question with the address in it; ask just that.
+  3. Caller's reply to that question is a yes or an acknowledgement ("okay", "sure", "sounds good", "go on") → {{ft:send_document_checklist}} with caller_confirmed='true'. "Hmm", "I think so?" or a question back → answer or wait, then {{ft:send_document_checklist}} with caller_confirmed='false', and ask the question it gives. A corrected address → {{ft:send_document_checklist}} with it. Never pass 'true' before the caller has answered that question.
+  4. Never read a checklist out as a list; mention at most two items if asked.
+  5. Follow the NEXT line of the latest tool response.

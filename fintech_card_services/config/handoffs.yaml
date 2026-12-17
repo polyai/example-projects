@@ -1,0 +1,19 @@
+handoffs:
+- name: DEFAULT
+  description: General fallback handoff to the card services team
+  is_default: true
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: CARD_SECURITY
+  description: Transfer to card security for lost, stolen, fraud, or locked accounts
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: DISPUTES
+  description: Transfer to the transaction disputes team
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''

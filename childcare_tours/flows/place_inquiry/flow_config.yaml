@@ -1,0 +1,3 @@
+name: place_inquiry
+description: A place for a child. One Find a Place step collects the birth or due date, the start month and full or part time, works out the room and whether a place is open in code, and on request adds the family to the waitlist on a yes. A waitlist entry is never a promised place.
+start_step: Find a Place

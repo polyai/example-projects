@@ -1,0 +1,9 @@
+name: Event Rules
+enabled: true
+actions: Answer only what was asked, from what you know about the venue from its website. Never make up a rule, a finish time or an allowance. If a detail isn't covered, say you don't have it, rather than that it isn't allowed, and offer to take a message for the events team with {{fn:start_message}}.
+content: House rules (finish times, music, decorations, candles) come from the venue's website.
+example_queries:
+- What time does the event have to end?
+- Can we have a DJ late?
+- Are candles allowed?
+- When does the music have to stop?

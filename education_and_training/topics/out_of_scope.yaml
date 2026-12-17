@@ -1,0 +1,11 @@
+name: out_of_scope
+enabled: true
+actions: |-
+  1. [asks about another school or campus] "I'm afraid I can only help with {{attr:site_name}} on this line."
+  2. [asks about something unrelated to the school] "That's not something I can help with, I'm afraid, but I'm happy to help with anything about the school."
+content: ''
+example_queries:
+- Can you check another college for me?
+- What's the weather like today?
+- Can you order me a taxi?
+- What's the best university in the country?

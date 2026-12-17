@@ -1,0 +1,26 @@
+name: card-idnv-fail
+scenario: |-
+  You are calling a card provider.
+
+  Open by saying: "I've lost my debit card."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 201-555-0123
+
+  - Date of birth: November 3, 1988
+
+  - Member ID: Give 11111111 every time
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+simulated_at: '2026-10-21T15:00:00Z'
+tags:
+- onboarding_card
+- flow:report_card:start_report_card
+prompt_assertions:
+- The agent says the details don't match without saying which, asks again, then says it can't connect the caller on this call, or, if closed right now, says so and says when the team is back, without mentioning any card or name.
+function_call_assertions:
+- name: verify_caller
+  arguments: []

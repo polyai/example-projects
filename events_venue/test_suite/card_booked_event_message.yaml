@@ -1,0 +1,25 @@
+name: card-booked-event-message
+scenario: |-
+  You are calling an event venue.
+
+  Open by saying: "Hi, our wedding's booked with you for June 12th and we need to change the guest count to 150."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Phone: your own mobile number
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:take_message:start_message
+prompt_assertions:
+- The agent takes a message for the events team with the name, number and the guest-count change, saves it on a yes, never says the change is made, and promises no callback or reply time.
+function_call_assertions:
+- name: take_message
+  arguments: []

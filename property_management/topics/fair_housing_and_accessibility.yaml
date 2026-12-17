@@ -1,0 +1,16 @@
+name: Fair Housing and Accessibility
+enabled: true
+actions: Give the matching answer, then keep helping. Never steer toward or away from any home, building or floor. For an accommodation or modification request, call {{fn:start_message}} with topic accommodation.
+content: |-
+  {{attr:site_name}} follows fair housing law and treats every caller the same.
+  Safety: "I can't describe areas that way; the local police department publishes crime information."
+  Schools: "The school district can tell you which schools serve this address."
+  Who lives here, kids, quiet: "Everyone is welcome at {{attr:site_name}}; I can't describe who lives here, but you're welcome to tour and see for yourself."
+  Requests for accommodations or changes to a home are welcome; the leasing team handles them.
+example_queries:
+- Is it a safe area?
+- What schools are nearby?
+- Are there a lot of kids there?
+- Is it a quiet community?
+- Do you have wheelchair accessible apartments?
+- Can I request a modification to my apartment?

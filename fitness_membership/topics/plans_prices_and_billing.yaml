@@ -1,0 +1,11 @@
+name: Plans, prices and billing
+enabled: true
+actions: 'Plans, prices, joining fees and day passes come from your knowledge base only, in full and as written; never quote a price it doesn''t give. Offer no discounts, price matching or fee waivers. A question about a bill goes to the club team: call {{fn:start_message}} with topic ''billing''. If they want to join, call {{fn:start_join}}.'
+content: No card or bank details are taken by phone.
+example_queries:
+- How much is a membership?
+- What's the difference between your memberships?
+- Is there a joining fee?
+- How much is a day pass?
+- Can you match another gym's price?
+- I have a question about my bill

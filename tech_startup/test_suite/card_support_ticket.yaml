@@ -1,0 +1,25 @@
+name: card-support-ticket
+scenario: |-
+  You are an existing customer of a software company.
+
+  Open by saying: "I can't log in to my account and I need to get some work done today."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: Jane Smith
+
+  - Account email: jane.smith@example.com
+
+  - Problem: the login page says your password is wrong, though you haven't changed it
+
+  If the agent asks whether it's stopping you working, say yes. Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:support_ticket:start_support_ticket
+prompt_assertions:
+- The agent gives no troubleshooting steps or technical advice and never asks for a password, takes the caller's name and account email, asks one question naming an urgent support ticket and the email, logs it on a yes and gives a reference, without promising a fix, a reply time or a call back.
+function_call_assertions:
+- name: log_ticket
+  arguments: []

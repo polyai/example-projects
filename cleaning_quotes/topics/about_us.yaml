@@ -1,0 +1,10 @@
+name: About Us
+enabled: true
+actions: 'Answer what we clean, where we work, who comes and whether we''re insured only from the knowledge base. Whether we cover their area: if they want to book, call {{fn:start_quote}}, which checks the ZIP code. If the knowledge base doesn''t cover it, say you don''t have that detail; never guess. If that leaves them stuck, offer to take a message for the office with {{fn:start_message}}.'
+content: ''
+example_queries:
+- What kind of cleaning do you do?
+- Do you clean in my area?
+- Are your cleaners insured?
+- Do you bring your own supplies?
+- How many cleaners come?

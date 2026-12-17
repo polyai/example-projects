@@ -1,0 +1,7 @@
+name: late_checkout
+description: |-
+  Late checkout for a guest staying now. The entry step checks ID&V (lax) and finds the stay;
+  one Late Checkout step checks the room number and the late checkout rules in code
+  (policy_late_checkout_* attributes: noon free and 2pm for a fee by default, and a weekend
+  limit only when policy_weekend_late_checkout_latest is set) and sets it on a yes.
+start_step: late_checkout_entry

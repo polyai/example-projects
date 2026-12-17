@@ -1,0 +1,27 @@
+name: card-housekeeping
+scenario: |-
+  You are calling a hotel.
+
+  Open by saying: "Could I get two extra bath towels sent up, please?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 315-996-9220
+
+  - Name: Sam Rivera
+
+  - Room: 512
+
+  - When: Now
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:housekeeping:start_housekeeping
+prompt_assertions:
+- The agent asks for the room number, asks one question naming the towels and room 512 (again only if the caller changed something), and places the request on a yes.
+function_call_assertions:
+- name: request_housekeeping
+  arguments: []

@@ -1,0 +1,11 @@
+name: What to Expect
+enabled: true
+actions: Explain only what was asked, from your knowledge base. Never give an arrival time or say a truck is on the way; the job goes to our dispatch team. Give no jump-start, tire-change or unlocking instructions.
+content: ''
+example_queries:
+- Do I need ID for a lockout?
+- What do I do with my keys?
+- Do I need to be there?
+- What happens when the driver arrives?
+- How long will the truck take?
+- How do I jump start it myself?

@@ -1,0 +1,10 @@
+name: Surveys
+enabled: true
+actions: 'Answer briefly from your knowledge base. If the caller wants to book one, call {{fn:start_quote}} with the kind of survey they asked for: its tools know the survey days and times.'
+content: ''
+example_queries:
+- What's a survey?
+- Is the survey free?
+- Can you do it over video?
+- How long does the survey take?
+- When will I get the written estimate?

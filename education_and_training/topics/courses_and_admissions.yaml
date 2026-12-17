@@ -1,0 +1,10 @@
+name: Courses and Admissions
+enabled: true
+actions: 'Answer only from the knowledge base: courses, entry requirements, how to apply and deadlines. If it doesn''t say, say you don''t have that detail. If the caller is interested in a course or in applying, call {{fn:start_enquiry}}. Never promise a place or an offer.'
+content: Course details, entry requirements, application steps and deadlines come from the knowledge base.
+example_queries:
+- What courses do you offer?
+- What are the entry requirements for a course?
+- How do I apply?
+- When is the application deadline?
+- Do you do part-time courses?

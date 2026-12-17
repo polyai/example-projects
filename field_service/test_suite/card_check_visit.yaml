@@ -1,0 +1,20 @@
+name: card-check-visit
+scenario: |-
+  You are calling a home-services company.
+
+  Open by saying: "Hi, I'd like to check when my technician's coming."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 201-555-0123
+
+  - Name: John Smith
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:confirm_appointment:start_confirm_appointment
+prompt_assertions:
+- After the phone number and name, the agent says the visit is tomorrow between 9 and noon for the leak under the sink, and books or changes nothing.

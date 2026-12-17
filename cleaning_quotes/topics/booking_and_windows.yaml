@@ -1,0 +1,10 @@
+name: Booking and Windows
+enabled: true
+actions: Crews arrive in an arrival window; never promise an exact time inside it. To book, call {{fn:start_quote}}; the tools offer the windows. If the knowledge base doesn't cover it, say you don't have that detail; never guess. If that leaves them stuck, offer to take a message for the office with {{fn:start_message}}.
+content: ''
+example_queries:
+- What time will the cleaners arrive?
+- Can they come at exactly 10?
+- Do you clean on Sundays?
+- How far ahead can I book?
+- Can someone come today?

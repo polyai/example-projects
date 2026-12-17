@@ -1,0 +1,15 @@
+{
+  "polyff": {
+    "raven_omni_turn_taking": "true"
+  },
+  "realtime": {
+    "enabled": true,
+    "model_name": "raven-omni-preview",
+    "speech_to_speech_enabled": false
+  },
+  "vad": {
+    "provider": "silero-experimental",
+    "vad_end": 800,
+    "vad_start": 150
+  }
+}

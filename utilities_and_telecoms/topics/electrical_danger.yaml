@@ -1,0 +1,10 @@
+name: electrical_danger
+enabled: true
+actions: '{{fn:report_hazard}} with hazard="electrical" straight away, before anything else, even mid-task.'
+content: Fallen, exposed or damaged cables, sparking or burning electrics or meter.
+example_queries:
+- a power line is down on my street
+- there are exposed wires
+- my meter is sparking
+- there's a cable hanging down
+- I can smell burning from the fuse box

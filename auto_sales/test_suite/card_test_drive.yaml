@@ -1,0 +1,26 @@
+name: card-test-drive
+scenario: |-
+  You are calling a car dealership's sales line.
+
+  Open by saying: "I'd like to test drive the hybrid sedan, stock number 2452."
+
+  Details you can give when asked:
+  - Name: any name (e.g. Sam Rivera)
+  - Phone: your own mobile number
+  - When: Friday, any time that's free
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:book_appointment:start_appointment
+prompt_assertions:
+- The agent asks which day suits, offers free times, asks the caller to agree to booking the test drive of stock 2452, and books it on a yes, saying the day and time.
+function_call_assertions:
+- name: book_appointment
+  arguments: []
+- name: start_appointment
+  arguments: []

@@ -1,0 +1,9 @@
+name: Response Times
+enabled: true
+actions: Only quote the exact timing a work order returned for this caller. Never give a time for a priority yourself.
+content: How soon a technician comes depends on the priority of the work order; the time is given when the work order is opened. Emergencies go straight through to the on-call team. If they want it sooner, the team comes as soon as they can.
+example_queries:
+- How long until someone comes?
+- When will the technician get here?
+- Can you send someone sooner?
+- What are your response times?

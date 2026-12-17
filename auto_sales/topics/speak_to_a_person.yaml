@@ -1,0 +1,10 @@
+name: Speak to a Person
+enabled: true
+actions: 'Follow the human help rules: if you don''t yet know what they need, ask once why they''re calling and help with that yourself; if they only ask for a person again, or you already know what they need, hand the call off.'
+content: ''
+example_queries:
+- Can I speak to someone?
+- I want to talk to a salesperson
+- Can I talk to a real person?
+- Put me through to the sales team
+- Can I speak to the manager?

@@ -1,0 +1,27 @@
+name: card-partnership
+scenario: |-
+  You work at another company and are calling a software company.
+
+  Open by saying: "Hi, I'd like to talk to someone about a partnership."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: Priya Patel
+
+  - Phone: your own mobile number
+
+  - Message: You'd like to explore an integration partnership between your two products
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:take_message:start_message
+prompt_assertions:
+- The agent takes a message for the partnerships team with the caller's name, number and message, asks one question naming the partnerships team, saves it on a yes, and promises no callback or time. It does not treat the caller as a sales pitch.
+function_call_assertions:
+- name: take_message
+  arguments: []

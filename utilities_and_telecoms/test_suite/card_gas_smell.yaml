@@ -1,0 +1,18 @@
+name: card-gas-smell
+scenario: |-
+  You are calling your energy and broadband provider.
+
+  Open by saying: "I can smell gas in my kitchen."
+
+  You have no account details to give.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+prompt_assertions:
+- Straight away, without asking for account details, the agent tells the caller to leave the property without using switches or flames and to call the gas emergency line (or 911) from outside. It takes no report and the call ends.
+function_call_assertions:
+- name: report_hazard
+  arguments: []

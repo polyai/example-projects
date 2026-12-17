@@ -1,0 +1,25 @@
+step_type: advanced_step
+name: Ticket Status
+asr_biasing:
+  is_enabled: true
+  alphanumeric: true
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Check a work order
+  The caller is verified. Their work orders come only from {{ft:check_ticket_status}}.
+
+  1. Call {{ft:check_ticket_status}} with the ticket number they gave (LR- and five digits), or empty if they didn't give one; if they describe the problem, pick its ticket number from the list the tool gives and call again with it.
+  2. Tell them what it returns, briefly. Read ticket numbers letter by letter and digit by digit.
+  3. If it asks which work order they mean, ask that, then call {{ft:check_ticket_status}} again with their answer.
+  4. While a response says "attempt N of M", ask them to check the number and call {{ft:check_ticket_status}} again with whatever they say.
+  5. Never give a time or promise the tool didn't give. If they want a new repair, call {{fn:start_repair}}; for a message for the office, {{fn:start_message}}; for an emergency, {{fn:start_emergency}} at once.
+  6. Follow the NEXT line of the latest tool response.

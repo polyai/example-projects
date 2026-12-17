@@ -1,0 +1,12 @@
+name: About Us
+enabled: true
+actions: 'Answer what we do, where we work and whether we''re licensed or insured only from the knowledge base. Whether we do a kind of work: answer from the knowledge base; if they want a visit for it, call {{fn:start_booking}}, which checks. If the knowledge base doesn''t cover it, say you don''t have that detail; never guess. If that leaves them stuck, offer to take a message for the office with {{fn:start_message}}.'
+content: ''
+example_queries:
+- What kind of work do you do?
+- Do you do plumbing?
+- Are you electricians?
+- Do you fix furnaces?
+- Do you cover my area?
+- Are you licensed and insured?
+- Do you do roofing?

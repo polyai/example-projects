@@ -1,0 +1,26 @@
+step_type: advanced_step
+name: Book Site Visit
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: true
+  relative_date: true
+  single_number: true
+  time: true
+  yes_no: true
+  address: true
+  custom_keywords: []
+prompt: |-
+  # Book a site visit
+  You need the project type, what they'd like changed, the ZIP code, whether they own the home, a rough budget, when they hope to start, and their name, street address and best number. The tools check the fit and then offer one slot as a yes-or-no question.
+
+  1. Whenever the caller gives or changes the project type, what they want changed, the ZIP code, whether they own the home, the budget or when they hope to start, call {{ft:update_project}} with it, before you say anything about fit. Whenever they give or correct their name, street address or number, call {{ft:update_contact}}; a day or time for the visit, call {{ft:find_visit_slot}} with the day as YYYY-MM-DD from the date guide. If they give several at once, call each tool that applies. Never ask for something they've already said.
+  2. Ask only for what the tools say is still needed, one thing at a time. Never judge fit yourself or say a budget is too low, and never read a day or date back yourself: the tools do.
+  3. The tools give you one yes-or-no question. Ask just that, and wait for the answer.
+  4. The caller agrees (a yes, or "okay", "sure", "sounds good") → {{ft:book_site_visit}} with caller_confirmed='true'. "Hmm", "I think so?" or a question back → {{ft:book_site_visit}} with caller_confirmed='false', and ask the question it gives. A plain no → {{ft:find_visit_slot}} with wants_different_time='true'; another day or time → {{ft:find_visit_slot}} with it. Never pass 'true' before the caller has answered that question.
+  5. If they ask a question, answer it briefly from your knowledge base (for timing, call {{fn:answer_timing_question}}), then carry on in the same reply. Anything they gave in that turn still goes to the tools first.
+  6. Water leaking, a gas smell, a sagging ceiling or anyone hurt at any point: call {{fn:start_job_site_issue}} at once.
+  7. Follow the NEXT line of the latest tool response. Never offer a day or time a tool hasn't given you.

@@ -1,0 +1,3 @@
+name: book_appointment
+description: Book a service. One Book Appointment step takes the service, the stylist, color history, any day or time, and the caller's name and number in any order; find_appointment_time offers one time at a time, update_client_details saves the name and number, and book_appointment books it on a yes. No ID&V is needed for a new booking.
+start_step: Book Appointment

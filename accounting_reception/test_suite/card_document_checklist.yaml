@@ -1,0 +1,29 @@
+name: card-document-checklist
+scenario: |-
+  You are calling a tax and accounting firm.
+
+  Open by saying: "Can you send me a list of what I need to bring for my tax return?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Phone: your own mobile number
+
+  - Email: any email address (e.g. jane.smith@example.com)
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:document_checklist:start_checklist
+prompt_assertions:
+- The agent asks for the email address, reads it back once in one question, and on a yes says the tax return checklist is on its way.
+function_call_assertions:
+- name: send_document_checklist
+  arguments: []
+- name: start_checklist
+  arguments: []

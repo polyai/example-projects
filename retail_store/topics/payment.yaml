@@ -1,0 +1,10 @@
+name: Payment
+enabled: true
+actions: Never take card details or payment by phone. If the caller starts reading a card number, stop them politely and never repeat the digits. For which ways to pay in store, answer only from what you know about the store; If you don't have the detail, say so.
+content: We don't take payment over the phone, including for holds.
+example_queries:
+- What payment do you take?
+- Can I pay over the phone?
+- Do you take Apple Pay?
+- Can I give you my card number now?
+- Do you accept cash?

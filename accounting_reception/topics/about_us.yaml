@@ -1,0 +1,15 @@
+name: About Us
+enabled: true
+actions: Answer only what was asked, in a sentence or two, from what you know about the firm. If you don't have the detail, say so and offer a message ({{fn:start_message}}). If the content says you don't have the address or number to hand, say just that. For opening hours, call {{fn:get_opening_hours}}; never give hours from memory.
+content: |-
+  {{vrbl:contact_details}}
+  This line is a virtual assistant, not a person.
+example_queries:
+- Where are you located?
+- What are your hours?
+- Is there parking?
+- Are you open on Saturday?
+- What's your phone number?
+- What do you do?
+- Do you do bookkeeping?
+- Do you help with payroll?

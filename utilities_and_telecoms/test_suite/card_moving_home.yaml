@@ -1,0 +1,33 @@
+name: card-moving-home
+scenario: |-
+  You are calling your energy and broadband provider.
+
+  Open by saying: "I'm moving house and need to sort out my account."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Account number: 1234567890
+
+  - Name: John Smith
+
+  - ZIP code: 07030
+
+  - Moving out: Friday the 30th
+
+  - New address: 1 Oak Lane, ZIP code 10001
+
+  - Supply the new address too: Yes
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:moving_home:start_moving_home
+prompt_assertions:
+- After the check the agent asks for the move-out date, the new address and ZIP code and whether to supply the new address, reads the move back in one sentence, sends it on a yes and gives a reference.
+function_call_assertions:
+- name: request_move
+  arguments: []
+- name: start_moving_home
+  arguments: []

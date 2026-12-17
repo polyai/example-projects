@@ -1,0 +1,12 @@
+name: fees
+enabled: true
+actions: |-
+  {{vrbl:fees_line}}
+  For any other fee or charge, give it only from retrieved knowledge. Never guess a fee. If you don't have the detail, say so. If you cannot help with what they need, offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: 'Fee questions: late fees, returned-payment fees, other charges on a bill.'
+example_queries:
+- is there a late fee
+- what happens if I pay late
+- why was I charged a fee
+- returned payment fee
+- what fees do you charge

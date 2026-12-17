@@ -1,0 +1,11 @@
+name: reservations_and_cancellation
+enabled: true
+actions: 'Answer only what was asked, in one or two sentences. To book, call {{fn:start_booking}}; to check a reservation, {{fn:start_check_reservation}}; to cancel one, {{fn:start_cancel}}. Never waive the cancellation charge. Card details are never taken by phone. How to pay and deposits: answer from what you know about the hotel; if you don''t have the detail, say so rather than saying we don''t offer it.'
+content: '**Cancellation:** {{vrbl:cancellation_spoken}}'
+example_queries:
+- How do I book?
+- Can I pay over the phone?
+- What's your cancellation policy?
+- I need to cancel my reservation
+- Is there a fee to cancel?
+- Do you take a deposit?

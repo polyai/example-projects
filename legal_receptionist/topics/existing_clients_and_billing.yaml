@@ -1,0 +1,13 @@
+name: Existing clients and billing
+enabled: true
+tags:
+- template
+actions: Never discuss case details. Answer how to pay from what you know about the firm. Offer to take a message for the caller's attorney or the office with {{fn:start_message}}.
+content: Case details are not discussed on this phone line. Case updates come from the client's attorney.
+example_queries:
+- What's the status of my case?
+- I'm a client and need an update
+- I have a question about my bill
+- How do I pay my invoice?
+- I need to send documents to my attorney
+- Has my application been filed?

@@ -1,0 +1,43 @@
+variants:
+- name: Poly Hall
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Poly Hall: Poly Hall
+- name: address
+  values:
+    Poly Hall: ''
+- name: address_info
+  values:
+    Poly Hall: ''
+- name: phone_number
+  values:
+    Poly Hall: ''
+- name: opening_hours
+  values:
+    Poly Hall: ''
+- name: timezone
+  values:
+    Poly Hall: America/Chicago
+- name: event_spaces
+  values:
+    Poly Hall: ''
+- name: policy_min_notice_days
+  values:
+    Poly Hall: '14'
+- name: policy_booking_horizon_months
+  values:
+    Poly Hall: '18'
+- name: policy_hold_days
+  values:
+    Poly Hall: '7'
+- name: policy_emergency_number
+  values:
+    Poly Hall: ''
+- name: calcom_event_type_id
+  values:
+    Poly Hall: ''
+- name: message_channel
+  values:
+    Poly Hall: ''

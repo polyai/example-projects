@@ -1,0 +1,3 @@
+name: book_class
+description: Book a spin or yoga class, for a member or as a non-member's trial class. One Book Class step takes the class, any day or time, whether the caller is a member, and a non-member's name and number in any order; find_class offers one class at a time, update_booking_details saves who it's for, and book_class books it on a yes. A member booking needs lax ID&V first (their plan decides which classes they can book); a trial class needs none.
+start_step: Book Class

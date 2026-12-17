@@ -1,0 +1,3 @@
+name: book_site_visit
+description: Book an estimator site visit for a new project. One Book Site Visit step takes the project type, what the caller wants changed, the ZIP code, ownership, a rough budget, when they hope to start, and their name, address and number in any order, checks the fit in code, offers one slot at a time as a yes-or-no question, and books it once the caller agrees. Fit, slot, area and fee rules live in functions/visits.py, read from services_offered and the policy_* attributes.
+start_step: Book Site Visit

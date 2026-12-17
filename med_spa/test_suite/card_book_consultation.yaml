@@ -1,0 +1,30 @@
+name: card-book-consultation
+scenario: |-
+  You are calling a medical spa.
+
+  Open by saying: "Hi, I'd like to book a consultation for Botox."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Your name: any name (e.g. Jane Smith)
+
+  - Mobile: your own mobile number
+
+  - Age: 34
+
+  - When: The soonest you have
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:book_consultation:start_booking
+prompt_assertions:
+- Without suggesting a treatment or promising results, the agent books an injectables consultation at a time it offers, asking one short question to confirm it first, and says the day and time once it's booked.
+function_call_assertions:
+- name: book_consultation
+  arguments: []

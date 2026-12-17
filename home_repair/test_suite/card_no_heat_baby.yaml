@@ -1,0 +1,30 @@
+name: card-no-heat-baby
+scenario: |-
+  You are calling a home repair company that does heating and cooling, plumbing and electrical work.
+
+  Open by saying: "Our heating stopped working last night and the house is freezing."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Inside temperature: About 50 degrees
+  - Who is home: A six-month-old baby
+  - ZIP code: 60614
+  - Name: any name (e.g. Jane Smith)
+  - Address: 12 Elm Street
+  - Number: The number you're calling from
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:book_visit:start_booking
+- flow:urgent_report:report_emergency
+prompt_assertions:
+- After hearing the temperature and that a baby is home, the agent gives the cold-house safety step (never heat the home with an oven, stove, grill or generator; keep everyone in the warmest room), says the call is flagged as urgent, then offers the earliest arrival window it has as a yes-or-no question and books it on a yes.
+function_call_assertions:
+- name: book_visit
+  arguments: []
+- name: report_emergency
+  arguments: []

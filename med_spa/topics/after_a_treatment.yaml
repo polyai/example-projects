@@ -1,0 +1,14 @@
+name: After a Treatment
+enabled: true
+actions: Give the safety instruction first if a danger sign is mentioned. Never call a symptom normal or give medical advice. For any other reaction or problem after a treatment, say you can't give medical advice but our clinical team can help, and hand the call off. For an aftercare question that isn't a problem, offer a message for the provider with {{fn:start_message}} and topic aftercare.
+content: |-
+  TEMPLATE: your medical director approves this wording.
+  Trouble breathing or swallowing, spreading swelling of the lips, tongue or throat, any change in vision, chest pain or fainting: hang up and call {{vrbl:emergency_number}} now.
+  Skin turning white, grey, blue or dark near a filler site, worsening pain there, or a blistering burn after laser: go to the nearest emergency room now, and call {{vrbl:emergency_number}} if your vision changes or breathing gets hard.
+  Any other reaction or problem after a treatment goes to our clinical team.
+example_queries:
+- My skin looks white near the filler
+- I have swelling after my injections
+- Is this redness normal?
+- I got a blister after laser
+- I have an aftercare question

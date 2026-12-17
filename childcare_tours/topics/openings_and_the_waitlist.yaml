@@ -1,0 +1,12 @@
+name: Openings and the Waitlist
+enabled: true
+actions: Never promise a place, waitlist position or date. To check a place or join the waitlist, call {{fn:start_place_inquiry}}; only the place tools decide a child's room.
+content: |-
+  How the waitlist works (cost, priority, what happens when a place opens) comes from the
+  knowledge base; never promise a place, position or date.
+example_queries:
+- How does the waitlist work?
+- How long is the waitlist?
+- Which room would my child be in?
+- Where am I on the waitlist?
+- Do siblings get priority?

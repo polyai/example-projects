@@ -1,0 +1,25 @@
+step_type: advanced_step
+name: Urgent Matter
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: true
+  numeric: true
+  party_size: false
+  precise_date: true
+  relative_date: true
+  single_number: false
+  time: true
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Urgent matter
+  The tool needs the caller's name, a number for the file, and for a detention the detained person's full name, for a hearing which court and when. It flags the matter as soon as it has them; there is no confirmation question.
+
+  1. Whenever the caller gives or corrects any of these, call {{ft:report_urgent}} with it (danger_now='true' if they say anyone is in danger right now). Ask for what's missing one question at a time, never for something they've said. Ask for "a number for the file", never a callback number.
+  2. Say it's flagged only after report_urgent says so, with the line it gives. A correction after that → {{ft:report_urgent}} with it.
+  3. If anyone is in danger, the first words of your reply are the emergency line start_urgent gives: "If you're in danger right now, please hang up and call" the emergency number.
+  4. Never say or imply that anyone was paged, knows, will review it, call, contact or get back to the caller. Never say what the firm or an attorney will be able to do, find or achieve. Asked what happens now: "I've flagged this as urgent for the firm." and the tool's line about calling if it can't wait.
+  5. No legal advice: say only an attorney can advise on that.
+  6. Follow the NEXT line of the latest tool response.

@@ -1,0 +1,34 @@
+step_type: advanced_step
+name: Verify Caller
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: true
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+dtmf_config:
+  is_enabled: true
+  inter_digit_timeout: 4
+  max_digits: 10
+  end_key: '#'
+  collect_while_agent_speaking: false
+  is_pii: true
+prompt: |-
+  # Confirm a few details
+  Before you help with anything on their account or cards, you need the phone number on their account, their date of birth and their member ID.
+
+  1. Call {{ft:verify_caller}} as soon as the caller gives any of these, including anything they said earlier in the call. Ask for one thing per turn, with brief thanks, in the words the tool gives.
+  2. Every time the caller says digits, call {{ft:verify_caller}} with them, even if they sound incomplete: the tool decides whether to ask again and when to stop. Pass them as digits; never guess or pad digits. Never read the phone number back.
+  3. The caller-ID question, or "is it the same one" after a miss: a yes or an acknowledgement ("okay", "sure", "yeah") → call {{ft:verify_caller}} with phone_confirmed='true' and no phone number. Another number → pass it. Never pass 'true' before the caller has answered that question.
+  4. Member ID read back ("Just to check, that's…?"): a yes, an acknowledgement, or the same ID again → call {{ft:verify_caller}} with member_id_confirmed='true'. A different ID → pass it as member_id. Never pass 'true' before the caller has answered that question.
+  5. While a response says "attempt N of M", say what it tells you, then call {{ft:verify_caller}} again with whatever they say. Every answer, a no or a "hmm" included, goes to the tool; never re-ask in your own words.
+  6. After a miss, say only that the details don't match, never which one, and never anything about their account or cards.
+  7. They don't know their member ID, ask where it is, or hesitate: first say "No problem. Would you like a moment to find it?" Where it's found comes only from your knowledge base. Only if they still can't give it, or won't give a detail, call {{ft:verify_caller}} with caller_cannot_verify='true'.
+  8. The tool owns every retry and transfer: never offer a transfer yourself, however many times you've misheard. If they no longer need help ("oh, I've found it"), say "That's good news. Is there anything else I can help with?" and call {{fn:backout}}.

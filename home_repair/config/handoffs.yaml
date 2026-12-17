@@ -1,0 +1,7 @@
+handoffs:
+- name: OFFICE
+  description: The office. Default destination for the handoff tool and for task tools that can't finish (a number they couldn't take, a system error, a switched-off flow), while the office is open.
+  is_default: true
+  sip_config:
+    method: refer
+    phone_number: ''

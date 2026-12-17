@@ -1,0 +1,10 @@
+name: Our Team
+enabled: true
+actions: 'Answer only what was asked: who handles what. If the content says you don''t have the team''s details to hand, say just that. Never give out a team member''s cell number or email, or say whether anyone is in. To leave someone a message, call {{fn:start_message}}.'
+content: '{{vrbl:team_spoken}}'
+example_queries:
+- Who works there?
+- Who handles business returns?
+- Who should I talk to about my extension?
+- Who's the office manager?
+- Is your preparer a CPA?

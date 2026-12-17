@@ -1,0 +1,27 @@
+name: card-quote-transfer
+scenario: |-
+  You are calling an insurance agency.
+
+  Open by saying: "Hi, I just bought a car and I need insurance for it."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Current policy: You don't have one
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Best number: your own mobile number
+
+  - May a licensed agent call or text: Yes
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:quote_request:start_quote
+prompt_assertions:
+- The agent asks only what it needs (no current policy, name and number, permission to be contacted), never gives a price or says the caller is covered, and, with no one to put the caller through to on this call, offers a time for a licensed agent to call them back instead, saying first if the licensed agents aren't in right now.

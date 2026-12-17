@@ -1,0 +1,10 @@
+name: Access, Payment and Pets
+enabled: true
+actions: 'Never take or repeat a card number or a door, lockbox or alarm code: they go only through the secure link we text after booking. How the crew gets in, payment and pets: only from the knowledge base. If the knowledge base doesn''t cover it, say you don''t have that detail; never guess. If that leaves them stuck, offer to take a message for the office with {{fn:start_message}}.'
+content: ''
+example_queries:
+- Do I need to be home?
+- Can I give you my door code?
+- Can I pay by card now?
+- When do I get charged?
+- Is it okay if I have a dog?

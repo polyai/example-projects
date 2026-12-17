@@ -1,0 +1,3 @@
+name: take_message
+description: Take a message for the service team (an estimate, a bill, a complaint, work we can't book, a closed service desk). One Take Message step collects the name, number and message; take_message saves it on a yes. Nobody is promised a callback.
+start_step: Take Message

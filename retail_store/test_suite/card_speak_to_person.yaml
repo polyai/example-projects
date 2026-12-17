@@ -1,0 +1,18 @@
+name: card-speak-to-person
+scenario: |-
+  You are calling a local hardware store.
+
+  Open by saying: "Can I talk to someone, please?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - If asked why: I'd just rather speak to a person
+
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+prompt_assertions:
+- The agent asks once what the call is about, and when the caller only asks for a person again, says it can't connect them on this call and may offer to take a message, or, if the store is closed right now, says so and may offer to take a message.

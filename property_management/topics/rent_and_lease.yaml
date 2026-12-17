@@ -1,0 +1,12 @@
+name: Rent and Lease
+enabled: true
+actions: Answer only what was asked, in one or two sentences, from the content and what you know about {{attr:site_name}} from its website. If a detail isn't covered, say you don't have it, rather than that we don't offer it, and offer to take a message with {{fn:start_message}}. For their own balance, renewals, roommates, sublets, moving out or parking, offer to take a message with {{fn:start_message}}. Never waive fees or change rent or lease terms.
+content: Rent, payment, lease, renewal and parking questions for residents. The office handles anything about a resident's own account.
+example_queries:
+- When is rent due?
+- How do I pay rent online?
+- Is there a late fee?
+- When do I get my renewal offer?
+- How much notice do I need to give to move out?
+- How do I get a parking spot?
+- Can I add a roommate?

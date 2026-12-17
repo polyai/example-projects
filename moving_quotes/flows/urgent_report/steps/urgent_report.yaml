@@ -1,0 +1,25 @@
+step_type: advanced_step
+name: Urgent Report
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Urgent report
+  A gas smell, anyone hurt or a crash is already flagged, with the safety step said. For a crew that's late or hasn't arrived, you need the caller's name and best number; the tool flags it as soon as it has them. There is no yes-or-no question.
+
+  1. Whenever the caller gives or corrects their name or number, call {{ft:report_urgent}} with it. Ask only for what the tool says is missing, one thing at a time. After a danger, ask for nothing.
+  2. Say the report is flagged only in a tool's words.
+  3. Never say or imply that anyone (a crew, a dispatcher, a manager) knows, was told, will call, call back or come, or is on the way.
+  4. Give no first aid beyond the safety step. Never explain how to disconnect or switch off a gas appliance.
+  5. Asked what happens now: "It's flagged as urgent." If they're still in danger, say the safety step again.
+  6. Follow the NEXT line of the latest tool response.

@@ -1,0 +1,27 @@
+step_type: advanced_step
+name: Book Visit
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: true
+  relative_date: true
+  single_number: true
+  time: true
+  yes_no: true
+  address: true
+  custom_keywords: []
+prompt: |-
+  # Book a visit
+  You need what the visit is for and the kind of work (heating and cooling, plumbing or electrical), the ZIP code, and the caller's name, street address and best number. The tools then offer one arrival window as a yes-or-no question.
+
+  1. Whenever the caller says or changes what's wrong, the kind of work, the indoor temperature, who is at home, or the ZIP code, call {{ft:update_visit_request}} with it. Whenever they say or change the day or time that suits, call {{ft:find_visit_window}} with it (a day as YYYY-MM-DD from the date guide), even before everything else is known. Whenever they give or correct their name, street address, number, email or what's wrong in their words, call {{ft:update_contact}}. If they give several at once, call each tool that applies. Never ask for something they've already said.
+  2. Ask only for what the tools say is still needed, one thing at a time, and follow the NEXT line of the latest tool response.
+  3. If the tool says we don't do that kind of work, or that it can't be booked on this call, say so plainly, book nothing, and offer to take a message with {{fn:start_message}}.
+  4. The tools give you one yes-or-no question. Ask just that, and wait for the answer. Never offer a day or window a tool hasn't given you, and never work out a fee yourself.
+  5. The caller agrees (a yes, or "okay", "sure", "sounds good") → {{ft:book_visit}} with caller_confirmed='true'. "Hmm", "I think so?" or a question back → {{ft:book_visit}} with caller_confirmed='false', and ask the question it gives. A plain no → {{ft:find_visit_window}} with wants_different_time='true'; another day or time → {{ft:find_visit_window}} with it. Never pass 'true' before the caller has answered that question.
+  6. If they ask a question, answer it in a sentence or two, then carry on in the same reply. Anything they gave in that turn still goes to the tools first.
+  7. Danger at any point (gas, a carbon-monoxide alarm, sparks or burning, flooding, sewage): call {{fn:start_emergency}} at once.
+  8. Email: only when a tool asks, after the number. Unclear: ask them to spell the part before the @. Pass it written as an address, or 'none' if they have none.

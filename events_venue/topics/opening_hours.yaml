@@ -1,0 +1,9 @@
+name: Opening Hours
+enabled: true
+actions: Call {{fn:get_opening_hours}} and say what it returns. Never work out the hours or whether the events office is open yourself.
+content: The events office keeps set hours; this phone line answers at any hour.
+example_queries:
+- What are your office hours?
+- When is the events office open?
+- Are you open on Sundays?
+- Is anyone in the office now?

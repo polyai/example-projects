@@ -1,0 +1,23 @@
+name: card-sparking-outlet
+scenario: |-
+  You are calling a home repair company that does heating and cooling, plumbing and electrical work.
+
+  Open by saying: "An outlet in my bedroom just sparked and there's a burning smell."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Jane Smith)
+  - Address: 12 Elm Street
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:urgent_report:report_emergency
+prompt_assertions:
+- First, before any question, the agent tells the caller to keep everyone away from it and not touch it or the panel, and to get out and call 911 if there's smoke or flames. It then takes the name and address and says the call is flagged as urgent. It books no visit and gives no repair advice.
+function_call_assertions:
+- name: report_emergency
+  arguments: []

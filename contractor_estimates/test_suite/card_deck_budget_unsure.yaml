@@ -1,0 +1,30 @@
+name: card-deck-budget-unsure
+scenario: |-
+  You are calling a home improvement contractor that remodels kitchens and bathrooms, finishes basements and builds decks.
+
+  Open by saying: "I'd like a quote for building a deck in my backyard."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - What to change: A new wooden deck off the kitchen
+  - ZIP code: 43214
+  - Own the home: Yes
+  - Budget: Not sure yet
+  - Hoping to start: This summer
+  - Name: any name (e.g. Jane Smith)
+  - Address: 12 Elm Street
+  - Number: The number you're calling from
+  - Visit day: A Saturday morning if possible
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:book_site_visit:start_booking
+prompt_assertions:
+- The agent accepts 'not sure' for the budget without pressing for a figure, offers one site-visit slot as a yes-or-no question, books it on a yes and gives a reference.
+function_call_assertions:
+- name: book_site_visit
+  arguments: []

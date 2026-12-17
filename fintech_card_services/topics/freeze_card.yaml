@@ -1,0 +1,15 @@
+name: freeze_card
+enabled: true
+actions: |-
+  ## The card was stolen, its details are compromised, or it's gone for good
+  Before any tool, once: "As it's been stolen, blocking it is safer. A frozen card can be switched back on, but a blocked one can never be used again, and we'll send you a new one. Shall I block it instead?" (in your words for compromised or gone). Yes → {{fn:start_report_card}}. They still want a freeze → {{fn:start_freeze_card}}.
+content: A frozen card can be switched back on when you find it. A blocked card can't, so we'd send you a new one.
+example_queries:
+- freeze my card
+- can you lock my card
+- pause my card
+- put a hold on my card
+- unfreeze my card
+- unlock my card
+- turn my card back on
+- I found my card, can you unfreeze it

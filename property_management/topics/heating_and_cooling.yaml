@@ -1,0 +1,13 @@
+name: Heating and Cooling
+enabled: true
+actions: 'For update_repair: category hvac; hazard no_heat when there is no heat at all, otherwise none; pass the indoor temperature in Fahrenheit if given.'
+content: |-
+  Heating and cooling follow-ups, one at a time: is there any heat at all (ask this alone, first); then, in the next turn, as a separate question, how warm is it inside; is it the whole apartment; for cooling, is any air coming out.
+  Priority guide: no heat in heating season below 64 degrees is emergency; no heat otherwise, or no cooling in a heat wave, is high; weak heat or AC not cooling well is medium; noisy radiator or thermostat glitch is low.
+example_queries:
+- My heat isn't working
+- There's no heat in my apartment
+- The radiator is banging
+- My AC is broken
+- The thermostat isn't doing anything
+- It's freezing in here

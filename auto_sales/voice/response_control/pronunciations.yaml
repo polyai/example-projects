@@ -1,0 +1,7 @@
+pronunciations:
+- regex: 24/7
+  replacement: twenty four seven
+  case_sensitive: false
+- regex: \b10([ -])digit
+  replacement: ten\1digit
+  case_sensitive: false

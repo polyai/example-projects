@@ -1,0 +1,10 @@
+name: Opening hours
+enabled: true
+actions: Call {{fn:get_opening_hours}} with the date they asked about as YYYY-MM-DD (use the date guide), or an empty date for the week. Never state hours yourself.
+content: ''
+example_queries:
+- What are your hours?
+- Are you open on Sunday?
+- What time do you close on Saturdays?
+- Are you open right now?
+- When do you open tomorrow?

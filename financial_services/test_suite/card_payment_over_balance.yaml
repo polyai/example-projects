@@ -1,0 +1,28 @@
+name: card-payment-over-balance
+scenario: |-
+  You are calling a bank.
+
+  Open by saying: "I want to pay five hundred dollars."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 201-555-0123
+
+  - Date of birth: March 15, 1985
+
+  - Account number: 1234567890
+
+  - If offered $150: No thanks
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+simulated_at: '2026-10-21T15:00:00Z'
+tags:
+- onboarding_card
+- flow:make_payment:start_make_payment
+prompt_assertions:
+- After verification the agent says the balance is $150 so it can't take $500, offers to take the full $150 instead, and takes nothing when the caller says no.
+function_call_assertions:
+- name: goodbye_and_hangup
+  arguments: []

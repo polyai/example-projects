@@ -1,0 +1,3 @@
+name: take_message
+description: A message for the office or the dispatch team (truck status, billing, damage, impounds, tows too long to quote by phone, a caller who wants a person, anything the tools can't do). One Take Message step collects the name, number and message; take_message saves it on a yes. Nobody is promised a callback or a reply time.
+start_step: Take Message

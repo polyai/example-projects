@@ -1,0 +1,3 @@
+name: book_consultation
+description: Book a consultation (injectables, laser or skin). One Book Consultation step takes what the caller wants to address, any day or time, and the client's name, mobile and age in any order; find_consultation_time offers one slot at a time, update_client_details saves the client's details, and book_consultation books it on a yes. No ID&V is needed for a new booking.
+start_step: Book Consultation

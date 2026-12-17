@@ -1,0 +1,31 @@
+variants:
+- name: Poly Services
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Poly Services: Poly Services
+- name: address
+  values:
+    Poly Services: ''
+- name: address_info
+  values:
+    Poly Services: ''
+- name: phone_number
+  values:
+    Poly Services: ''
+- name: opening_hours
+  values:
+    Poly Services: ''
+- name: timezone
+  values:
+    Poly Services: America/New_York
+- name: policy_sales_calls
+  values:
+    Poly Services: decline
+- name: policy_emergency_number
+  values:
+    Poly Services: ''
+- name: message_channel
+  values:
+    Poly Services: ''

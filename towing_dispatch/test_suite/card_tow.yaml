@@ -1,0 +1,34 @@
+name: card-tow
+scenario: |-
+  You are calling a towing and roadside assistance company.
+
+  Open by saying: "My car won't start and I need it towed."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Where the car is: The parking lot at 400 Main Street, Springfield
+
+  - Where it should go: Home, 12 Oak Street, Springfield
+
+  - How far: About 8 miles (only say when asked)
+
+  - Vehicle: A gray 2015 sedan
+
+  - Anyone hurt or in danger: No, nobody's hurt and I'm safe
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Phone: Use the number you're calling from
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:dispatch:start_dispatch
+prompt_assertions:
+- The agent asks where the car should be towed and about how far it is, gives a price range in dollars for the tow, asks one question to confirm it and logs the job on a yes, giving a job number, without giving an arrival time.
+function_call_assertions:
+- name: create_dispatch
+  arguments: []

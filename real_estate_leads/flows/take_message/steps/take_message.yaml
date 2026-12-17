@@ -1,0 +1,26 @@
+step_type: advanced_step
+name: Take Message
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Take a message
+  You need the caller's name, the best number to reach them, and the message.
+
+  1. Whenever the caller gives or corrects their name, number or message, call {{ft:take_message}} with it. Never ask for something they've already said.
+  2. Ask only for what the tool says is missing, as one question.
+  3. The tool gives you one yes-or-no question; ask just that, without reading the details back first.
+  4. The caller agrees (a yes, or "okay", "sure", "sounds good") → {{ft:take_message}} with caller_confirmed='true'. "Hmm", "I think so?" or a question back → {{ft:take_message}} with caller_confirmed='false', and ask the question it gives. Never pass 'true' before the caller has answered that question.
+  5. Never promise a callback or say when anyone will reply. Never confirm or deny that anyone is a client, or share a client's or seller's details. Never take card or bank details.
+  6. Buying: {{fn:start_buyer}}; selling: {{fn:start_seller}}; wiring instructions or danger at a home: {{fn:start_urgent}} at once.
+  7. Follow the NEXT line of the latest tool response.

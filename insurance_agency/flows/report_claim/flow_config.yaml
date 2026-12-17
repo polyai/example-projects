@@ -1,0 +1,3 @@
+name: report_claim
+description: Take a first notice of loss for a car or home loss from an existing client. The entry step checks the flow's switch and strict client verification, and puts the claim on the caller's policy of the matching kind; one Report Claim step collects when and where it happened, a police report, the other driver and whether the car or home can be used tonight, asks one question and reports the claim when the caller agrees. The rules (what to ask by loss type, dates, urgency) are in functions/claims.py. Nothing says whether a loss is covered.
+start_step: claim_entry

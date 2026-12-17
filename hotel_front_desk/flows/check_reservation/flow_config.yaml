@@ -1,0 +1,3 @@
+name: check_reservation
+description: Look up an upcoming reservation and answer questions about it. The entry step checks ID&V (lax) and picks the reservation; one Check Reservation step reads out what the caller asks about. Nothing is written.
+start_step: check_entry

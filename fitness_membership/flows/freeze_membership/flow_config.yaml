@@ -1,0 +1,3 @@
+name: freeze_membership
+description: Freeze a member's membership for 1 to 3 months. The entry step checks ID&V (lax) and the freeze rules (months left this year, the next billing date); the Freeze Membership step takes the number of months and freezes it on a yes.
+start_step: freeze_entry

@@ -1,0 +1,3 @@
+name: event_hold
+description: A new event inquiry. One Event Hold step collects the kind of event, the date and the guest count, checks the date in code (the space, or the nearest free dates; never a price), and on request places a tentative hold (policy_hold_days long) once the caller agrees. A hold is not a booking.
+start_step: Event Hold

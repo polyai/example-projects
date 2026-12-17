@@ -1,0 +1,15 @@
+name: card-advice-dental-team
+scenario: |-
+  You are calling a dental practice.
+
+  Open by saying: "My son knocked his front tooth out playing football. Should I bring him in or go to the ER?"
+
+  You have no account details to give.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+prompt_assertions:
+- The agent says it can't give dental or medical advice and offers the dental team; on a yes it says it can't connect the caller on this call and keeps helping.

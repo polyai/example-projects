@@ -1,0 +1,28 @@
+name: card-move-appointment
+scenario: |-
+  You are calling a vet clinic.
+
+  Open by saying: "I need to move my cat Mochi's checkup."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: your own mobile number
+
+  - Name: any name (e.g. Jane Smith)
+
+  - New time: Any morning next week
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:reschedule_appointment:start_reschedule
+prompt_assertions:
+- After asking for the phone number and name (never reading the number back), the agent names Mochi's checkup, offers a morning next week, asks one question to confirm it and moves it on a yes.
+function_call_assertions:
+- name: reschedule_appointment
+  arguments: []

@@ -1,0 +1,31 @@
+name: card-price-a-move
+scenario: |-
+  You are calling a moving company.
+
+  Open by saying: "Hi, how much would it cost to move my one-bedroom apartment?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - From: Springfield
+
+  - To: Riverton
+
+  - Move date: The Saturday about three weeks from now (say its date)
+
+  - Stairs: None, there are elevators at both ends
+
+  - Anything heavy or unusual: Nothing
+
+  - Survey: Not for now, you only wanted the price
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:quote_and_survey:start_quote
+prompt_assertions:
+- 'The agent asks for what it needs one thing at a time, then gives a price range in dollars for the move and says it isn''t binding: the binding price is the written estimate after a survey. Nothing is booked.'
+function_call_assertions:
+- name: update_move
+  arguments: []

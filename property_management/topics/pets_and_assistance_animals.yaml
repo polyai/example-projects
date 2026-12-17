@@ -1,0 +1,11 @@
+name: Pets and Assistance Animals
+enabled: true
+actions: Answer only what was asked, in one or two sentences, from the content and what you know about {{attr:site_name}} from its website. If a detail isn't covered, say you don't have it, rather than that we don't offer it, and offer to take a message with {{fn:start_message}}. Never ask about an assistance animal's training or paperwork, or about a disability. For an assistance animal request, call {{fn:start_message}} with topic accommodation.
+content: Assistance animals are not pets, so no pet fee, pet rent or pet deposit applies to them. The leasing team handles assistance animal requests.
+example_queries:
+- Do you allow dogs?
+- What's the pet fee?
+- Can I have two cats?
+- I have a support dog
+- Is there pet rent for a service animal?
+- Do you have breed restrictions?

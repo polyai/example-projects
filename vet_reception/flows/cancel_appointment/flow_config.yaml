@@ -1,0 +1,3 @@
+name: cancel_appointment
+description: Cancel a pet's upcoming appointment. The entry step checks ID&V (lax), picks the appointment and asks the question; the Cancel Appointment step cancels it on a yes.
+start_step: cancel_entry

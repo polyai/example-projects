@@ -1,0 +1,28 @@
+name: card-follow-up-at-renewal
+scenario: |-
+  You are calling an insurance agency.
+
+  Open by saying: "I'm not ready to switch yet, but my car insurance renews in March. Could someone get in touch with me then?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Best number: your own mobile number
+
+  - May a licensed agent call or text: Yes
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:follow_up:start_follow_up
+prompt_assertions:
+- The agent takes the name and number, asks permission to be contacted, asks one question to have a licensed agent get in touch around March and, on a yes, says it's noted. No price and no set time is promised.
+function_call_assertions:
+- name: save_follow_up
+  arguments: []

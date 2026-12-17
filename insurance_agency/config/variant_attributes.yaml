@@ -1,0 +1,31 @@
+variants:
+- name: Poly_Insurance
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Poly_Insurance: Poly Insurance
+- name: address_info
+  values:
+    Poly_Insurance: ''
+- name: phone_number
+  values:
+    Poly_Insurance: ''
+- name: opening_hours
+  values:
+    Poly_Insurance: ''
+- name: timezone
+  values:
+    Poly_Insurance: America/New_York
+- name: policy_emergency_number
+  values:
+    Poly_Insurance: ''
+- name: policy_lines_quoted
+  values:
+    Poly_Insurance: ''
+- name: policy_licensed_states
+  values:
+    Poly_Insurance: ''
+- name: policy_callback_days_ahead
+  values:
+    Poly_Insurance: '14'

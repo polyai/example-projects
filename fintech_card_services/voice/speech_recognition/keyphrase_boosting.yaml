@@ -1,0 +1,25 @@
+keyphrases:
+- keyphrase: activate
+  level: maximum
+- keyphrase: stolen
+  level: maximum
+- keyphrase: lost card
+  level: maximum
+- keyphrase: dispute
+  level: maximum
+- keyphrase: spending limit
+  level: boosted
+- keyphrase: freeze
+  level: maximum
+- keyphrase: transaction
+  level: boosted
+- keyphrase: debit card
+  level: boosted
+- keyphrase: credit card
+  level: boosted
+- keyphrase: block
+  level: maximum
+- keyphrase: PIN
+  level: boosted
+- keyphrase: contactless
+  level: boosted

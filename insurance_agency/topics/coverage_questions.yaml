@@ -1,0 +1,12 @@
+name: coverage_questions
+enabled: true
+actions: 'Never answer, hint or guess, even when pressed, and don''t repeat the question back. Say only: "Only the insurance company''s adjuster or a licensed agent can answer that." In the middle of a task, carry on with it in the same reply; otherwise offer a message for our team ({{fn:start_message}}, topic coverage_question).'
+content: Only the insurance company's adjuster or a licensed agent can answer questions about what a policy covers, the deductible, fault, what will be paid, premiums, or whether to claim.
+example_queries:
+- Is my laptop covered?
+- What's my deductible?
+- Will my rates go up?
+- Is it worth filing a claim?
+- Whose fault was it?
+- Will they pay for a rental car?
+- Am I covered for water damage?

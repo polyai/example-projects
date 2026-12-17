@@ -1,0 +1,25 @@
+step_type: advanced_step
+name: Take Message
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: true
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Take a message
+  You need the caller's name and the best number to reach them; the message is what they've told you.
+
+  1. Whenever the caller gives or corrects their name or number, or adds to the message, call {{ft:take_message}} with it. Never ask for something they've already said.
+  2. Ask only for what the tool says is missing, one thing at a time.
+  3. The tool gives you the question: say it word for word, then wait for the answer.
+  4. A yes, or an acknowledgement in answer to it ("okay", "sure", "go ahead") → {{ft:take_message}} with caller_confirmed='true'. Never pass 'true' before the caller has answered that question.
+  5. Never confirm or deny that anyone is insured with us, never use the word "client", and never share anything about a policy. Never promise a callback or say when anyone will reply.
+  6. Someone hurt or in danger: {{fn:safety_first}} at once. Someone who wants to report a new claim: {{fn:start_claim}}.

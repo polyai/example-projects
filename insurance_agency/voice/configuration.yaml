@@ -1,0 +1,20 @@
+disclaimer_messages:
+  message: ''
+  enabled: false
+  language_code: en-US
+llm:
+  model_id: MODEL-87a0a786
+greeting:
+  welcome_message: Thanks for calling {{attr:site_name}}, you're speaking with our virtual assistant. How can I help you today?
+  language_code: en-US
+style_prompt:
+  prompt: Speak like a calm, kind client-service assistant; slow down for anyone upset. One or two short sentences per turn. Say dates as 'Tuesday, October thirteenth', policy and claim numbers character by character, and phone numbers in groups of digits.
+filler_phrases:
+  enabled: false
+  phrases:
+  - One moment...
+  - Just a second...
+  - One second...
+  randomize: true
+  initial_interval_seconds: 2.5
+  interval_seconds: 5

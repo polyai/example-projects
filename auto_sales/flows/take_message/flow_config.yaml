@@ -1,0 +1,3 @@
+name: take_message
+description: A message for the sales team (financing questions, an offer on a car, a caller who wants a person, anything else). One Take Message step collects the name, number and message; take_message saves it once the caller agrees. Nobody is promised a callback.
+start_step: Take Message

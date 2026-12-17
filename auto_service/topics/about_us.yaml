@@ -1,0 +1,11 @@
+name: About Us
+enabled: true
+actions: Answer only what was asked, briefly. For our phone number and where we are, use the contact line in your rules. For opening hours, call {{fn:get_opening_hours}}. For what work we do, answer only from your knowledge base; if it isn't covered, say you don't have that detail and offer to take a message with {{fn:start_message}}.
+content: This phone line answers at any hour.
+example_queries:
+- Where are you located?
+- What's your address?
+- Do you work on hybrids?
+- Can you fix my motorcycle?
+- Do you do body work?
+- What's your website?

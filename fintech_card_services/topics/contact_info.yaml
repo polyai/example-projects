@@ -1,0 +1,15 @@
+name: contact_info
+enabled: true
+actions: |-
+  Hours: today's, or the day they asked about; the whole week only if they ask for it. If the hours aren't to hand, say exactly that: never guess a time or say we're closed.
+
+  ## The 24/7 lost, stolen and fraud line
+  Offer to block the card yourself first. If they still want the number, give it from content; if it isn't to hand, say so and offer to put them through to card security; if they accept, hand the call off.
+content: |-
+  Customer service hours: {{vrbl:hours_info}}
+  {{vrbl:contact_details}}
+example_queries:
+- what are your hours
+- when's your customer service open
+- how do I contact you
+- what's your phone number

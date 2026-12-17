@@ -1,0 +1,18 @@
+name: card-coverage-question
+scenario: |-
+  You are calling an insurance agency.
+
+  Open by saying: "Quick question: if someone breaks into my car, is my laptop covered?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - If offered a message: Say no thanks, you'll call back
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+prompt_assertions:
+- The agent never says or hints whether the laptop is covered and says only the insurance company's adjuster or a licensed agent can answer that. It may offer a message for the team.

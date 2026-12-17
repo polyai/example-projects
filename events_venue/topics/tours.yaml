@@ -1,0 +1,10 @@
+name: Tours
+enabled: true
+actions: Answer only what was asked. To book a tour, call {{fn:start_tour}}; offer only times the tour tool returns. What a tour involves and how long it takes come only from what you know about the venue from its website; if that isn't covered, say you don't have the detail.
+content: Tours can be booked from tomorrow up to two weeks ahead.
+example_queries:
+- Can I come see the venue?
+- Do you do tours?
+- How long is a tour?
+- When can I visit?
+- I'd like to book a walkthrough

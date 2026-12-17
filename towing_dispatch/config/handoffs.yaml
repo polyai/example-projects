@@ -1,0 +1,13 @@
+handoffs:
+- name: office
+  description: The office (billing, damage claims, impounds). Default destination; used by the handoff tool when a caller asks for a person, and by tools that can't finish a message (a number they couldn't take, a system error) or a flow switched off, while the office is open.
+  is_default: true
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: dispatcher
+  description: The on-call dispatcher. Used only by the roadside job tools, at any hour, when they can't log a job (a number they couldn't take, a system error) or dispatch is switched off.
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''

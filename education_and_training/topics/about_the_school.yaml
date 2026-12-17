@@ -1,0 +1,14 @@
+name: About the School
+enabled: true
+actions: Answer only what was asked, briefly. For office hours, call {{fn:get_opening_hours}}; never give hours from here.
+content: |-
+  Our address: {{vrbl:address_spoken}}
+  Our phone number: {{vrbl:phone_spoken}}
+  Our website: {{vrbl:website_spoken}}
+  What the school offers, its campuses and facilities come from the knowledge base; if it doesn't say, say you don't have that detail.
+example_queries:
+- Where are you located?
+- What's your address?
+- What's your website?
+- What kind of school are you?
+- Do you have parking?

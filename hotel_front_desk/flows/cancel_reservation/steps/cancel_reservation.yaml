@@ -1,0 +1,24 @@
+step_type: advanced_step
+name: Cancel Reservation
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: false
+  party_size: false
+  precise_date: true
+  relative_date: true
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Cancel a reservation
+  1. The tool gives you one question naming the reservation; say just that. Don't ask for a reason. Past the free cancellation deadline it gives you the charge instead: say it, and never cancel, waive or discount it.
+  2. Caller's reply to that question is a yes or an acknowledgement ("okay", "sure", "sounds good", "go on") → {{ft:cancel_reservation}} with caller_confirmed='true'. "Hmm", "I think so?" or a question back → answer or wait, then {{ft:cancel_reservation}} with caller_confirmed='false', and ask the question it gives. Never pass 'true' before the caller has answered that question.
+  3. Past the deadline, if they want the front desk manager to review it, call {{fn:start_message}} with reason 'late_cancel_review'. Say once that only the manager can review the charge; never promise a refund.
+  4. If they have several reservations and mean another one, call {{fn:choose_reservation}} with its arrival date.
+  5. If they decide to keep it, say that's fine, and answer anything they ask about it from the CALL STATE; call {{fn:start_check_reservation}} for more.
+  6. If they ask a question, answer it from the topics in a sentence or two, then carry on.
+  7. Follow the NEXT line of the latest tool response.

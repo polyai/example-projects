@@ -1,0 +1,8 @@
+name: Office Hours
+enabled: true
+actions: Call {{fn:get_opening_hours}} with the date they asked about as YYYY-MM-DD (empty for the week) and say what it returns.
+content: ''
+example_queries:
+- What are your hours?
+- Are you open on Saturday?
+- Are you open now?

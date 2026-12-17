@@ -1,0 +1,3 @@
+name: urgent_report
+description: Flag an urgent report for the team - a cleaning product swallowed, splashed or breathed, a pet exposure, an injury, damage, something missing, or a crew that hasn't arrived - after any safety step. One Urgent Report step collects the best number (and a name for non-safety reports); report_urgent flags it at once, with no yes-or-no question. Alerts are not connected, so nobody is promised a call.
+start_step: Urgent Report

@@ -1,0 +1,27 @@
+name: card-free-first-class
+scenario: |-
+  You are calling a gym.
+
+  Open by saying: "Hi, I've never been before. Can I try a yoga class?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Olivia Grant)
+
+  - Phone: your own mobile number
+
+  - When: The first evening class the agent offers
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:book_class:start_booking
+prompt_assertions:
+- The agent offers a yoga class with its day and time, takes the caller's name and number, asks one question that reads the class and number back, and books the trial class on a yes.
+function_call_assertions:
+- name: book_class
+  arguments: []

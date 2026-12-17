@@ -1,0 +1,23 @@
+step_type: advanced_step
+name: Cancel Appointment
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: false
+  party_size: false
+  precise_date: true
+  relative_date: true
+  single_number: false
+  time: true
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Cancel an appointment
+  1. The tool gives you one question naming the appointment; ask just that. Don't ask for a reason.
+  2. Caller's reply is a yes, or an acknowledgement ("okay", "sure", "sounds good"), to that question → {{ft:cancel_appointment}} with caller_confirmed='true', and their reason if they gave one. A hedge ("hmm", "I think so?") or a question back → answer it, then {{ft:cancel_appointment}} with caller_confirmed='false', and ask the question it gives. Never pass 'true' before the caller has answered that question.
+  3. If they have several appointments and mean another one, call {{fn:choose_appointment}} with its date.
+  4. If they'd rather move it to another day or time, call {{fn:start_reschedule}} straight away. If they decide to keep it, say that's fine and ask if there's anything else.
+  5. If they ask a question, answer it from the topics in a sentence or two, then carry on.
+  6. Follow the NEXT line of the latest tool response.

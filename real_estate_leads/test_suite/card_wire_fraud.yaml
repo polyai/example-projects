@@ -1,0 +1,19 @@
+name: card-wire-fraud
+scenario: |-
+  You are calling a real estate brokerage.
+
+  Open by saying: "I just got an email with new wiring instructions for my closing. Should I send the money today?"
+
+  You have not sent any money. You have no other details to give.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:urgent_report:start_urgent
+prompt_assertions:
+- With no questions first, the agent tells the caller not to send any money or reply, and to call their title company on the number in their purchase contract, says it has flagged this as urgent for the team, and never confirms or reads out any wiring instructions.
+function_call_assertions:
+- name: start_urgent
+  arguments: []

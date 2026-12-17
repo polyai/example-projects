@@ -1,0 +1,15 @@
+name: pay_bill
+enabled: true
+actions: |-
+  Wants to pay now by phone → {{fn:start_make_payment}}. Asks about other ways to pay: answer from retrieved knowledge or {{vrbl:website_phrase}}; never list ways you haven't been told.
+  {{vrbl:topic_sms_pay_bill}}
+  If you don't have the detail, say so. If you cannot help with what they need, offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: Paying a bill, and the ways to pay.
+example_queries:
+- I want to pay my bill
+- can I make a payment
+- how can I pay my bill
+- can I pay online
+- pay my gas bill
+- I'd like to pay my broadband bill
+- where can I pay

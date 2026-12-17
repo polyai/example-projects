@@ -1,0 +1,10 @@
+sms_templates:
+- name: booking_link
+  text: |-
+    Thanks for calling {{vrbl:site_name}}!
+
+    Book your stay securely here: {{vrbl:booking_url}}
+  env_phone_numbers:
+    sandbox: ''
+    pre_release: ''
+    live: ''

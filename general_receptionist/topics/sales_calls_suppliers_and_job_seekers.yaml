@@ -1,0 +1,13 @@
+name: Sales Calls Suppliers and Job Seekers
+enabled: true
+actions: For a sales call, use {{fn:decline_sales_call}}. A supplier or driver about an existing order gets a message for the team ({{fn:start_message}}). A job seeker gets what you know about hiring, else a message for the owner.
+content: |-
+  Sales calls (listings, advertising, websites, card processing, loans) are declined on this line.
+  Suppliers and drivers with an existing order can leave a message for the team.
+example_queries:
+- I'm calling about your Google listing
+- Your business listing will be suspended
+- I'd like to offer you advertising
+- I'm a driver with a delivery for you
+- I'm your supplier about an order
+- Are you hiring?

@@ -1,0 +1,13 @@
+handoffs:
+- name: front_desk
+  description: The spa's front desk. Default destination for every transfer.
+  is_default: true
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: clinical_team
+  description: The spa's clinical team (nurse or provider on duty), for a reaction or problem after a treatment that isn't an emergency.
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''

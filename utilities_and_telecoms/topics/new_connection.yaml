@@ -1,0 +1,10 @@
+name: new_connection
+enabled: true
+actions: 'Not an existing customer at that address: answer from retrieved knowledge only. If you don''t have the detail, say so. If you cannot help with what they need, offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules.'
+content: Starting a new supply or service, or becoming a customer.
+example_queries:
+- I want to start service
+- I've just moved in and need to set up an account
+- how do I become a customer
+- connect my new home
+- sign up for broadband

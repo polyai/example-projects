@@ -1,0 +1,24 @@
+step_type: advanced_step
+name: Activate Card
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords:
+  - debit
+  - credit
+  - activate
+prompt: |-
+  # Activate a card
+  1. Which card: follow the tool. If they then mean another card, call {{fn:choose_card}} with it.
+  2. A yes to the readback → call {{ft:activate_card}} with caller_confirmed='true'. Real hesitation or a question back → answer, then ask again. Never pass 'true' before the caller has answered that question.
+  3. They'd rather do it in the app → the app steps from the activate topic, in a sentence.
+  4. They decide not to → "No problem, I'll leave it for now." Then ask if there's anything else.

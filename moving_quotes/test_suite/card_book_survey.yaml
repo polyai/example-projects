@@ -1,0 +1,40 @@
+name: card-book-survey
+scenario: |-
+  You are calling a moving company.
+
+  Open by saying: "I'm moving next month and I'd like someone to come out and give me a quote."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - From: Springfield
+
+  - To: Riverton
+
+  - Move date: The Saturday about five weeks from now (say its date)
+
+  - Home: Two bedrooms
+
+  - Stairs: None at either end
+
+  - Anything heavy or unusual: Nothing
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Street address: 12 Oak Street
+
+  - Phone: Use the number you're calling from
+
+  - When: The earliest in-home survey
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:quote_and_survey:start_quote
+prompt_assertions:
+- The agent gives a non-binding price range, then offers one in-home survey time as a yes-or-no question and books it on a yes, saying it's booked.
+function_call_assertions:
+- name: book_survey
+  arguments: []

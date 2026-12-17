@@ -1,0 +1,3 @@
+name: place_hold
+description: Hold an item for pickup in the store (in-store stock only, not online orders). start_hold checks the item and quantity against the store's stock; one Place Hold step collects the name and number, asks one yes-or-no question and places the hold on a clear yes. The hold rules (quantity, stock, what can't be held, how long it lasts) are in functions/holds.py.
+start_step: Place Hold

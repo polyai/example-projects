@@ -1,0 +1,23 @@
+name: card-cancel
+scenario: |-
+  You are calling a gym.
+
+  Open by saying: "I want to cancel my membership."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 303-555-0174
+
+  - Name: Keisha Moore
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:cancel_membership:start_cancel
+prompt_assertions:
+- After the phone number and name, the agent makes no retention offer, never asks why, asks one question to cancel the Anytime membership, cancels it on a yes and says when access ends.
+function_call_assertions:
+- name: cancel_membership
+  arguments: []

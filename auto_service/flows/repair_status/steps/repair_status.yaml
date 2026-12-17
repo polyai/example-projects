@@ -1,0 +1,23 @@
+step_type: advanced_step
+name: Repair Status
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Repair status
+  1. Tell the caller what the tool says about their order, briefly. Never add a finish time, price or diagnosis the tool didn't give.
+  2. If they ask about a different order number, or ask again, call {{ft:check_repair_status}} with it.
+  3. For when they can pick up, call {{fn:get_opening_hours}}. For how to pay, answer from the topics. Never take card details.
+  4. To approve an estimate or ask the advisor something, call {{fn:start_message}} with topic estimate.
+  5. If they'd like to book another service, call {{fn:start_booking}}.
+  6. Follow the latest tool response, then ask if there's anything else.

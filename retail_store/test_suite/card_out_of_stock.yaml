@@ -1,0 +1,22 @@
+name: card-out-of-stock
+scenario: |-
+  You are calling a local hardware store.
+
+  Open by saying: "Have you got any snow shovels?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - If offered a message or special order: No thanks
+
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:check_stock:check_stock
+prompt_assertions:
+- The agent checks stock and says snow shovels are out of stock in the store, gives when the next delivery is due, and doesn't offer to hold one.
+function_call_assertions:
+- name: check_stock
+  arguments: []

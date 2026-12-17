@@ -1,0 +1,3 @@
+name: urgent_report
+description: Flag an urgent report - new or changed wiring instructions, money already wired after such a message, or danger at a home. start_urgent gives the safety step and flags it at once, with no questions; report_urgent adds a name or number the caller offers. There is no yes-or-no question. Alerts are not connected, so nobody is promised a call.
+start_step: Urgent Report

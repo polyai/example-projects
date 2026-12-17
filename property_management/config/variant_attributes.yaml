@@ -1,0 +1,43 @@
+variants:
+- name: Poly Residences
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Poly Residences: Poly Residences
+- name: address
+  values:
+    Poly Residences: ''
+- name: address_info
+  values:
+    Poly Residences: ''
+- name: phone_number
+  values:
+    Poly Residences: ''
+- name: opening_hours
+  values:
+    Poly Residences: ''
+- name: timezone
+  values:
+    Poly Residences: America/Chicago
+- name: policy_emergency_number
+  values:
+    Poly Residences: ''
+- name: policy_response_times
+  values:
+    Poly Residences: |-
+      high: 24 hours
+      medium: 3 business days
+      low: 7 days
+- name: policy_heating_season
+  values:
+    Poly Residences: September 15 to June 1
+- name: policy_no_heat_emergency_below_f
+  values:
+    Poly Residences: '64'
+- name: policy_move_in_hold_days
+  values:
+    Poly Residences: '60'
+- name: policy_tour_horizon_days
+  values:
+    Poly Residences: '14'

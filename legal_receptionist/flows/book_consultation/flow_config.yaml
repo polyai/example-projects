@@ -1,0 +1,3 @@
+name: book_consultation
+description: Book a first consultation with an attorney. One Book Consultation step offers two free times, takes the caller's name, number, how they'd like to meet and, for family and employment, the other party's name for the conflict check, in any order; book_consultation asks one question and books on a yes; send_consultation_text offers a text (in a family matter, by asking whether it is safe to text). Area, format and slot rules live in functions/consults.py.
+start_step: Book Consultation

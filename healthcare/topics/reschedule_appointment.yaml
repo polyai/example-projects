@@ -1,0 +1,13 @@
+name: reschedule_appointment
+enabled: true
+actions: 'Cancellation policy questions: give the policy you know for that type of appointment, with its fee, notice period and what it covers. If it doesn''t mention a fee for another type of appointment, say it doesn''t say, rather than that there''s no fee.'
+content: Patients can move an appointment by phone once they've confirmed who they are.
+example_queries:
+- Can I reschedule my appointment?
+- I need to change my appointment time
+- Move my appointment
+- I need a different time for my appointment.
+- Reschedule my visit
+- Can I move my appointment to a different day?
+- I need to change when I come in.
+- Is there anything sooner than my appointment?

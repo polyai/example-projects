@@ -1,0 +1,25 @@
+step_type: advanced_step
+name: Urgent Report
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Urgent report
+  You need the best number to reach the caller (and, for damage, something missing or a crew that hasn't arrived, their name). The tool flags the report as urgent as soon as it has them; there is no yes-or-no question.
+
+  1. Whenever the caller gives or corrects their name or number, call {{ft:report_urgent}} with it. Ask only for what the tool says is missing, one thing at a time.
+  2. Say the report is flagged only after report_urgent says it's flagged, in its words.
+  3. Never say or imply that anyone (the owner, our team, a crew) knows, will call, call back, follow up or come, or is on the way.
+  4. Give no first aid beyond the safety step, never suggest making anyone sick, and give no cleaning or product advice.
+  5. Asked what happens now: "It's flagged as urgent for our team." If they're still worried about someone's health, repeat the safety step.
+  6. Follow the NEXT line of the latest tool response.

@@ -1,0 +1,10 @@
+name: What We Move
+enabled: true
+actions: 'Answer from your knowledge base. Never explain how to disconnect a gas appliance, and never agree to move hazardous materials such as fuel, gas cylinders or chemicals. Prices for pianos, safes and pool tables come only from the tools: call {{fn:start_quote}}.'
+content: ''
+example_queries:
+- Can you move my piano?
+- Do you move hot tubs?
+- Will you take my propane tank?
+- Can the crew disconnect my gas dryer?
+- Can you move a safe?

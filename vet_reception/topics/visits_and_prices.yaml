@@ -1,0 +1,10 @@
+name: Visits and Prices
+enabled: true
+actions: Answer only what was asked, in one or two sentences. Give a price only from what you know about the clinic, in full; otherwise say you don't have it, and that the vet quotes any tests or treatment before doing them. If the caller wants to book, call {{fn:start_booking}}.
+content: A checkup (wellness exam) takes 30 minutes, a vaccine visit 15 minutes, and a sick visit 30 minutes.
+example_queries:
+- How much is a checkup?
+- What does a sick visit cost?
+- How much are vaccines?
+- How much is an x-ray?
+- What kinds of appointments do you have?

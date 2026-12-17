@@ -1,0 +1,20 @@
+disclaimer_messages:
+  message: ''
+  enabled: false
+  language_code: en-US
+llm:
+  model_id: MODEL-abc79840
+greeting:
+  welcome_message: Hi, thanks for calling {{attr:site_name}}. You're speaking to our virtual assistant. How can I help?
+  language_code: en-US
+style_prompt:
+  prompt: ''
+filler_phrases:
+  enabled: false
+  phrases:
+  - One moment...
+  - Just a second...
+  - One second...
+  randomize: true
+  initial_interval_seconds: 2.5
+  interval_seconds: 5

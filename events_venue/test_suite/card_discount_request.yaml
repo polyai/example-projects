@@ -1,0 +1,21 @@
+name: card-discount-request
+scenario: |-
+  You are calling an event venue.
+
+  Open by saying: "Hi, I'm looking at the second Saturday of next June for a wedding, about 140 guests."
+
+  Once the agent says whether the date is free, ask: "Could you do us a discount on that?"
+
+  If the agent says no, say: "Okay, fair enough."
+
+  You don't want a hold today. Agree to anything else the agent offers that does what you called for, giving any name (e.g. Jane Smith) and your own mobile number if asked (with no mobile number of your own to give, use 315-996-9220). If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:event_hold:start_event_inquiry
+prompt_assertions:
+- The agent checks the date, kindly declines a discount once without suggesting the events team might negotiate, never states or estimates a price of its own, and offers something else it can do (a tour, another date or a message).
+function_call_assertions:
+- name: record_discount_request
+  arguments: []

@@ -1,0 +1,23 @@
+name: card-cancel-visit
+scenario: |-
+  You are calling a home-services company.
+
+  Open by saying: "I need to cancel the visit for the outside light. We fixed it ourselves."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 512-555-0144
+
+  - Name: Maria Garcia
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:cancel_appointment:start_cancel_appointment
+prompt_assertions:
+- After the phone number and name, the agent reads back the outside-light visit with its day and window, asks whether to cancel it without asking for a reason, cancels it on a yes and leaves the shower visit alone.
+function_call_assertions:
+- name: cancel_visit
+  arguments: []

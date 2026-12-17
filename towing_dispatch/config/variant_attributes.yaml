@@ -1,0 +1,52 @@
+variants:
+- name: Poly Towing
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Poly Towing: Poly Towing
+- name: address_info
+  values:
+    Poly Towing: ''
+- name: phone_number
+  values:
+    Poly Towing: ''
+- name: opening_hours
+  values:
+    Poly Towing: ''
+- name: timezone
+  values:
+    Poly Towing: America/Los_Angeles
+- name: policy_tow_base_price
+  values:
+    Poly Towing: '125'
+- name: policy_tow_included_miles
+  values:
+    Poly Towing: '5'
+- name: policy_tow_per_mile
+  values:
+    Poly Towing: '5'
+- name: policy_jump_start_price
+  values:
+    Poly Towing: '75'
+- name: policy_lockout_price
+  values:
+    Poly Towing: '85'
+- name: policy_tire_change_price
+  values:
+    Poly Towing: '85'
+- name: policy_after_hours_surcharge
+  values:
+    Poly Towing: '40'
+- name: policy_service_area
+  values:
+    Poly Towing: ''
+- name: policy_emergency_number
+  values:
+    Poly Towing: ''
+- name: policy_vehicles_not_handled
+  values:
+    Poly Towing: ''
+- name: policy_tow_max_miles
+  values:
+    Poly Towing: ''

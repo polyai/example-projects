@@ -1,0 +1,26 @@
+step_type: advanced_step
+name: Report Absence
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: false
+  party_size: false
+  precise_date: true
+  relative_date: true
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Report an absence
+  The caller is verified. You record which day or days the student will be off and the reason, as a category only.
+
+  1. Whenever the caller gives or corrects the days or the reason, call {{ft:report_absence}} with it. Never ask for something they've already said.
+  2. Ask only for what the tool says is missing, one thing at a time.
+  3. Never ask about symptoms, a diagnosis or any medical detail, and never repeat one the caller gives: "illness" is enough.
+  4. The tool gives you one question; ask just that.
+  5. Caller's reply is a yes, or an acknowledgement ("okay", "sure", "sounds good"), to that question → {{ft:report_absence}} with caller_confirmed='true'. A hedge ("hmm", "I think so?") or a question back → answer it, then {{ft:report_absence}} with caller_confirmed='false', and ask the question it gives. Never pass 'true' before the caller has answered that question.
+  6. A worry about the student's safety or wellbeing → {{fn:flag_safeguarding}}. A message for a teacher → {{fn:start_message}}.
+  7. Follow the NEXT line of the latest tool response.

@@ -1,0 +1,31 @@
+variants:
+- name: Poly Academy
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Poly Academy: Poly Academy
+- name: address
+  values:
+    Poly Academy: ''
+- name: address_info
+  values:
+    Poly Academy: ''
+- name: phone_number
+  values:
+    Poly Academy: ''
+- name: website_url
+  values:
+    Poly Academy: ''
+- name: opening_hours
+  values:
+    Poly Academy: ''
+- name: timezone
+  values:
+    Poly Academy: America/New_York
+- name: policy_emergency_number
+  values:
+    Poly Academy: ''
+- name: calcom_event_type_id
+  values:
+    Poly Academy: ''

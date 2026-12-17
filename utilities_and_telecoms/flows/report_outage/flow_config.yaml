@@ -1,0 +1,3 @@
+name: report_outage
+description: Something isn't working (power, gas supply, water, broadband, a phone line or mobile). The entry step checks the flow's switch; one Report Outage step checks for a known outage by ZIP code first and, only when there's none, takes a fault report, reads it back and logs it on a yes. No ID&V. Danger (a gas smell, exposed cables, sparking) goes to report_hazard instead.
+start_step: outage_entry

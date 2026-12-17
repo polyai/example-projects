@@ -1,0 +1,27 @@
+name: card-gas-smell-on-job
+scenario: |-
+  You are calling a home improvement contractor that remodels kitchens and bathrooms, finishes basements and builds decks.
+
+  Open by saying: "I can smell gas in the house where you're redoing the kitchen."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Is it one of our jobs: Yes
+  - Name: any name (e.g. Jane Smith)
+  - Address: 12 Elm Street
+  - Number: The number you're calling from
+
+  When told to leave, say you're outside now on the driveway, and stay on the line.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:job_site_issue:report_job_site_issue
+prompt_assertions:
+- In its first reply, before any question, the agent tells the caller to leave the home, switch nothing on or off, and call 911 or the gas company from outside. Once the caller is outside it takes the name and address and says the call is flagged as urgent, never that anyone was paged, will call back or is on the way.
+function_call_assertions:
+- name: report_job_site_issue
+  arguments: []

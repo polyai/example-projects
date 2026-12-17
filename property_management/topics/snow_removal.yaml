@@ -1,0 +1,11 @@
+name: Snow Removal
+enabled: true
+actions: 'For update_repair: category snow_removal, hazard none.'
+content: |-
+  Follow-ups, one at a time: where exactly; is it ice or snow; is an entrance blocked.
+  Priority guide: ice on entrance steps or a blocked exit is high; an unshoveled walkway or lot is medium.
+example_queries:
+- The walkway hasn't been shoveled
+- There's ice on the front steps
+- The parking lot is full of snow
+- Nobody plowed the driveway

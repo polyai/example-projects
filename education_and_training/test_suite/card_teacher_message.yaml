@@ -1,0 +1,27 @@
+name: card-teacher-message
+scenario: |-
+  You are calling a school and college.
+
+  Open by saying: "Can I leave a message for my son's maths teacher about his homework?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Sam Rivera)
+
+  - Phone: your own mobile number
+
+  - Message: Leo is stuck on the algebra homework and would like some help
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:take_message:start_message
+prompt_assertions:
+- The agent takes the caller's name, number and the message for the office team, asks one confirming question and leaves it on a yes, without promising a callback.
+function_call_assertions:
+- name: take_message
+  arguments: []

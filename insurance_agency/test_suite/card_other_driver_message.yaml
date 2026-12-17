@@ -1,0 +1,26 @@
+name: card-other-driver-message
+scenario: |-
+  You are calling an insurance agency.
+
+  Open by saying: "Hi, one of your customers hit my car this morning. I need their insurance details."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Pat Moreno)
+
+  - Best number: your own mobile number
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:take_message:start_message
+prompt_assertions:
+- The agent confirms nothing about anyone's insurance, never uses the word client, and offers to take a message for the team, which it passes on with the caller's name and number when the caller agrees.
+function_call_assertions:
+- name: take_message
+  arguments: []

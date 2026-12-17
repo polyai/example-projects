@@ -1,0 +1,23 @@
+name: card-member-books-class
+scenario: |-
+  You are calling a gym.
+
+  Open by saying: "I'm a member and I'd like to book a spin class."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 303-555-0161
+
+  - Name: Daniel Brooks
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:book_class:start_booking
+prompt_assertions:
+- After the phone number and name, the agent thanks Daniel, offers a spin class with its day and time, asks one question to book it and books it on a yes.
+function_call_assertions:
+- name: book_class
+  arguments: []

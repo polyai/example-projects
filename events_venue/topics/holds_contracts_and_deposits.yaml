@@ -1,0 +1,13 @@
+name: Holds Contracts and Deposits
+enabled: true
+actions: Answer only what was asked, from the content and what you know about the venue from its website. Never take a card number or deposit by phone, and never make up contract, deposit or cancellation terms. To hold a date, call {{fn:start_event_inquiry}}. If a detail isn't covered, say you don't have it and offer to take a message for the events team with {{fn:start_message}}.
+content: |-
+  {{vrbl:hold_policy_spoken}} One hold per caller.
+  {{vrbl:booking_window_spoken}}
+example_queries:
+- Can I hold a date?
+- How long does a hold last?
+- How much is the deposit?
+- How do I confirm my booking?
+- What's your cancellation policy?
+- Can I pay the deposit now?

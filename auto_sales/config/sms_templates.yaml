@@ -1,0 +1,12 @@
+sms_templates:
+- name: deposit_link
+  text: |-
+    Thanks for calling {{vrbl:site_name}}!
+
+    Here's your secure link for the deposit: {{vrbl:deposit_link_url}}
+
+    The car is held once the deposit is paid.
+  env_phone_numbers:
+    sandbox: ''
+    pre_release: ''
+    live: ''

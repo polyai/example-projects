@@ -1,0 +1,11 @@
+name: medical_equipment
+enabled: true
+actions: 'Hand the call off straight away. Equipment has stopped and someone is in danger now: first say "If you''re in danger right now, please hang up and call {{vrbl:emergency_number}}.", then hand the call off.'
+content: Someone relies on medical equipment that needs power (oxygen, dialysis, a ventilator, a stairlift), or asks about a priority services register.
+example_queries:
+- my son is on oxygen and the power is off
+- I rely on a dialysis machine
+- I use medical equipment at home
+- can I be on your priority list
+- priority services register
+- my mother has a ventilator

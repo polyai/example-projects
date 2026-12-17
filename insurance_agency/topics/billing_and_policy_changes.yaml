@@ -1,0 +1,11 @@
+name: billing_and_policy_changes
+enabled: true
+actions: You can't see or change a policy or a bill. Never guess a balance, a due date or a price. Offer a message for our team ({{fn:start_message}}, topic billing_or_change); if they ask for a person, follow the human help rules with reason BILLING.
+content: ''
+example_queries:
+- I need to change my address
+- I want to add a driver
+- How do I pay my bill?
+- My payment didn't go through
+- I want to cancel my policy
+- I need proof of insurance

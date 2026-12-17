@@ -1,0 +1,11 @@
+name: Intercom
+enabled: true
+actions: 'For update_repair: category intercom, hazard none.'
+content: |-
+  Intercom follow-ups, one at a time: is it the handset in the apartment or the panel at the entrance; does it ring but not open the door, or not ring at all.
+  Priority guide: the entrance panel down for the whole building is high; one apartment's intercom not working is medium.
+example_queries:
+- My intercom doesn't ring
+- I can't buzz people in
+- The buzzer at the front door is broken
+- Visitors can't reach my apartment

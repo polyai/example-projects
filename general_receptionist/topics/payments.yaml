@@ -1,0 +1,10 @@
+name: Payments
+enabled: true
+actions: Answer only what was asked, from what you know about the business. Never take a card number by phone; if the caller starts reading one out, stop them and say we can't take card numbers over the phone. A question about a specific bill is a message for the owner ({{fn:start_message}}).
+content: ''
+example_queries:
+- How do I pay?
+- Can I pay by card over the phone?
+- Do you take cash?
+- I have a question about my invoice
+- Can I pay in installments?

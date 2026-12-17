@@ -1,0 +1,23 @@
+name: card-late-order
+scenario: |-
+  You are calling a retail store.
+
+  Open by saying: "My running shoes were meant to arrive yesterday and they haven't."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 415-555-0136
+
+  - Name: Sam Taylor
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:track_order:start_track_order
+prompt_assertions:
+- After the phone number and name, the agent says the Brooks running shoes were due yesterday and are running late, and doesn't promise a new date.
+function_call_assertions:
+- name: get_order_status
+  arguments: []

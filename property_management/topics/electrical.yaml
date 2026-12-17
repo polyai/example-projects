@@ -1,0 +1,13 @@
+name: Electrical
+enabled: true
+actions: 'For update_repair: category electrical, hazard none. Sparking, burning or heat is an emergency: call {{fn:start_emergency}} with sparking_or_burning.'
+content: |-
+  Electrical follow-ups, one at a time: is there any sparking, burning smell or heat; is the whole apartment out or part of it; has a breaker tripped; is any water near it.
+  Priority guide: sparking, burning or heat is emergency; whole apartment without power is high; a dead outlet or a breaker that keeps tripping is medium; a flickering bulb or light fixture is low.
+example_queries:
+- My outlet isn't working
+- The power is out in half my apartment
+- An outlet is sparking
+- I smell burning from the light switch
+- My breaker keeps tripping
+- The lights are flickering

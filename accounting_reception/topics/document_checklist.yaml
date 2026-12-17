@@ -1,0 +1,10 @@
+name: Document Checklist
+enabled: true
+actions: Never read a list aloud; mention at most two items, then offer to email the checklist with {{fn:start_checklist}}. If the content says you don't have the list to hand, say so and offer to email it.
+content: '{{vrbl:documents_spoken}}'
+example_queries:
+- What documents should I bring?
+- What do I need for my appointment?
+- Can you send me the checklist?
+- What paperwork do you need for my business?
+- What should I bring for a notice review?

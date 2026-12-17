@@ -1,0 +1,3 @@
+name: take_message
+description: A message for the office team (a question about a current student, fees, a message for a teacher, a complaint, a caller who wants a person while the office is closed, anything else). One Take Message step collects the name, number and message; take_message saves it on a yes. Nobody is promised a callback.
+start_step: Take Message

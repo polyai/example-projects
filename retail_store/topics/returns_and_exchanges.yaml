@@ -1,0 +1,11 @@
+name: Returns and exchanges
+enabled: true
+actions: Answer only from what you know about the store's return and exchange policy, giving just the part they asked about. If you don't have the detail, say so and offer to take a message for the store team with {{fn:start_message}}.
+content: Returns and exchanges are handled at the store.
+example_queries:
+- What's your return policy?
+- Can I return something without a receipt?
+- How long do I have to return an item?
+- Can I exchange something for a different size?
+- Can I return something made to order?
+- I lost my receipt

@@ -1,0 +1,12 @@
+name: Demos Pricing and Trials
+enabled: true
+actions: For a demo, pricing beyond what you know, a trial, a quote or buying, call {{fn:start_sales_enquiry}}. Answer a pricing or plan question only from what you know about the business; never give, estimate or negotiate a price, discount or contract term that isn't there.
+content: ''
+example_queries:
+- Can I book a demo?
+- How much does it cost?
+- What plans do you have?
+- Do you have a free trial?
+- Can I get a discount for a big team?
+- I'd like to talk to sales
+- Do you integrate with Salesforce?

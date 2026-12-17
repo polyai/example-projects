@@ -1,0 +1,10 @@
+name: close_account
+enabled: true
+actions: 'Moving out → {{fn:start_moving_home}}. Switching to another provider or cancelling a contract: you can''t do it here. If you don''t have the detail, say so. If you cannot help with what they need, offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules.'
+content: Closing an account or cancelling a contract.
+example_queries:
+- close my account
+- I want to cancel my contract
+- I'm switching to another supplier
+- cancel my mobile plan
+- end my service

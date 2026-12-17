@@ -1,0 +1,11 @@
+name: Booked Events and Privacy
+enabled: true
+actions: 'Changes to a booked event (date, guest count, menu) go to the events team as a message: call {{fn:start_message}} with topic existing_event. Never say a change is made.'
+content: |-
+  The events team handles every change to a booked event.
+  We can't share details of anyone else's event, or whether a named person has an event booked.
+example_queries:
+- I need to change the guest count for my event
+- Can I move my wedding date?
+- Is my friend's party booked with you?
+- Who has the hall next Saturday?

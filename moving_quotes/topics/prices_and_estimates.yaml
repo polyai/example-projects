@@ -1,0 +1,12 @@
+name: Prices and Estimates
+enabled: true
+actions: Give only ranges a tool gives you; for a price, call {{fn:start_quote}}. Never work out a price yourself. No discounts, no guarantees and no price matching. How deposits and payment work comes from your knowledge base; if it isn't covered, say you don't have that detail. Never take card or bank details.
+content: ''
+example_queries:
+- How much do you charge?
+- What's your hourly rate?
+- Can you give me a fixed price?
+- Will you match a competitor's price?
+- Is there a discount?
+- Do I need to pay a deposit?
+- Is the estimate binding?

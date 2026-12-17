@@ -1,0 +1,16 @@
+name: About the Center
+enabled: true
+actions: Answer only what was asked, briefly. For opening hours, call {{fn:get_opening_hours}}; never give hours from here.
+content: |-
+  Our address: {{vrbl:address_spoken}}
+  Our phone number: {{vrbl:phone_spoken}}
+  Our website: {{vrbl:website_spoken}}
+  The ages the center takes, the kind of care, holiday closures and meals come from the
+  knowledge base; if it doesn't say, say you don't have that detail.
+example_queries:
+- Where are you located?
+- What ages do you take?
+- Are you closed on holidays?
+- What's your address?
+- Do you provide meals?
+- Is it a daycare or a preschool?

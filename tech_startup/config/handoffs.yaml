@@ -1,0 +1,13 @@
+handoffs:
+- name: support
+  description: The business's support line. Default destination. Used once a number is set here, while the business is open, for an existing customer who asks for a person or a support task that can't finish.
+  is_default: true
+  sip_config:
+    method: refer
+    phone_number: ''
+- name: sales
+  description: The business's sales line. Used once a number is set here, while the business is open, for a prospect who asks for a person or a sales task that can't finish.
+  is_default: false
+  sip_config:
+    method: refer
+    phone_number: ''

@@ -1,0 +1,10 @@
+name: moving_home
+enabled: true
+actions: '{{fn:start_moving_home}} straight away.'
+content: Moving out, moving house, or closing an account because they're moving.
+example_queries:
+- I'm moving house
+- I'm moving out next week
+- I need to close my account because I'm moving
+- transfer my service to my new address
+- I've sold my house

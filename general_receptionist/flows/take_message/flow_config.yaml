@@ -1,0 +1,3 @@
+name: take_message
+description: A message for the owner or the team (also billing, refunds, complaints and callers who want a person when no one can take the call). One Take Message step collects who it's for, the name, number and message; take_message saves it on a yes. Nobody is promised a callback or a reply time.
+start_step: Take Message

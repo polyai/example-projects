@@ -1,0 +1,3 @@
+name: report_absence
+description: Report a student absent. The entry step checks ID&V (lax - the contact number on the student's record plus the student's name); the Report Absence step takes the days and the reason as a category only (never medical detail) and records it on a yes.
+start_step: absence_entry

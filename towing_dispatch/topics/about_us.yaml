@@ -1,0 +1,11 @@
+name: About Us
+enabled: true
+actions: 'Answer only what was asked, briefly, from your knowledge base. For office hours, call {{fn:get_opening_hours}}. For our phone number or where we are, use the contact line in the rules. Whether we cover a city or handle a vehicle is checked by the job tools: for a real job, call {{fn:start_dispatch}}. If a detail isn''t covered, say you don''t have it.'
+content: ''
+example_queries:
+- Are you open 24 hours?
+- Do you serve my town?
+- What areas do you cover?
+- Can you tow a motorcycle?
+- Where is your yard?
+- What kind of truck do you send?

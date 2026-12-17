@@ -1,0 +1,27 @@
+step_type: advanced_step
+name: Report Repair
+asr_biasing:
+  is_enabled: true
+  alphanumeric: true
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Report a repair
+  You need what's wrong, the building and apartment (or the common area), the tenant's name and best number, and for an apartment whether maintenance may go in and any pets. Then the tool gives you one yes-or-no question.
+
+  1. Ask the follow-up questions from the matching topic, one at a time. Whenever the caller describes the problem, call {{ft:update_repair}} with the category, a short summary, the hazard, the indoor temperature and the priority the topic's guide gives. Set already_answered to 'true' once the caller has answered the yes-or-no question the tool asked.
+  2. Building and apartment: ask in one question, then call {{ft:update_location}}. If they correct either at any point, call {{ft:update_location}} again before anything else.
+  3. Name, number, entry and pets: call {{ft:update_contact}} with whatever they give. Never ask again for something they've said.
+  4. Ask only for what the NEXT line says, one thing at a time. When the tool gives you a question of its own (a car in the garage, the temperature inside), ask it as given.
+  5. The tool gives you one yes-or-no question; ask just that, without reading the details back first. The caller agrees (a yes, or "okay", "sure", "sounds good") → {{ft:create_work_order}} with caller_confirmed='true'. "Hmm", "I think so?" or a question back → {{ft:create_work_order}} with caller_confirmed='false', and ask the question it gives. Never pass 'true' before the caller has answered that question.
+  6. The ticket number, priority and timing come only from {{ft:create_work_order}}; never state a priority or time before it returns. Offer a text only when {{ft:create_work_order}} asks about one; then it works the same way with {{ft:send_text_confirmation}}.
+  7. If it turns out to be an emergency (gas, smoke, flooding, sparking, sewage, a break-in, no heat in freezing weather, can't lock), call {{fn:start_emergency}} at once.
+  8. Follow the NEXT line of the latest tool response.

@@ -1,0 +1,13 @@
+name: Structural
+enabled: true
+actions: 'For update_repair: category structural, hazard none. An apartment that can''t be locked is an emergency: call {{fn:start_emergency}} with cannot_lock_unit.'
+content: |-
+  Structural follow-ups, one at a time: what is damaged; is anything falling or at risk of falling; can the apartment be locked; is a window broken or open to the weather.
+  Priority guide: an apartment that can't be locked or a ceiling coming down is an emergency; broken window or window that won't close is high; cracks, sticking doors or soft flooring are medium; cosmetic damage is low.
+example_queries:
+- There's a crack in my ceiling
+- My window won't close
+- The front door to my apartment won't lock
+- Part of the ceiling fell down
+- The floor is soft near the bathroom
+- A window is broken

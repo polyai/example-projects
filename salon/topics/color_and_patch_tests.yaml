@@ -1,0 +1,15 @@
+name: Color and Patch Tests
+enabled: true
+actions: |-
+  Never promise a result such as a shade, gray coverage or no damage.
+  If the caller asks to book or schedule a patch test, say you can't book one on this call; how it's done comes only from your knowledge base. When a first color is booked, the booking tool gives the patch test deadline; never suggest a day yourself, and never one on the appointment day. Don't book a patch test or take a message about one.
+content: |-
+  {{vrbl:patch_test_rule}}
+  A color consultation is a good start for anyone unsure which color service they need; it can be booked like any service.
+example_queries:
+- Do I need a patch test?
+- Why do I need a patch test?
+- Will the color cover my grays?
+- Can you guarantee the shade?
+- Is the consultation free?
+- How long before my color do I need the test?

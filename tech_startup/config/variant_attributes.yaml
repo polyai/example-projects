@@ -1,0 +1,25 @@
+variants:
+- name: Default
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Default: Poly Software
+- name: address
+  values:
+    Default: ''
+- name: address_info
+  values:
+    Default: ''
+- name: phone_number
+  values:
+    Default: ''
+- name: opening_hours
+  values:
+    Default: ''
+- name: timezone
+  values:
+    Default: America/New_York
+- name: policy_pitch_calls
+  values:
+    Default: decline

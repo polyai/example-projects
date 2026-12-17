@@ -1,0 +1,10 @@
+name: Billing Damage and Impounds
+enabled: true
+actions: Billing, damage claims, impounds and where a truck is are handled by people, not on this call. Offer to take a message with {{fn:start_message}}. Never say where a truck is, whether a job exists, or that a refund, claim or release is made.
+content: ''
+example_queries:
+- I have a question about my bill
+- My car was damaged during the tow
+- My car was impounded
+- Where is my truck?
+- I was overcharged

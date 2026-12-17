@@ -1,0 +1,33 @@
+name: card-waitlist
+scenario: |-
+  You are calling a daycare and preschool.
+
+  Open by saying: "I'm expecting a baby and I'd like to get on your waitlist."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Due date: About four months from now (give a full date that fits)
+
+  - Start: Seven months from now (say the month)
+
+  - Schedule: Full time
+
+  - Name: any name (e.g. Jenna Walsh)
+
+  - Phone: your own mobile number
+
+  - Baby's name: No name yet
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:place_inquiry:start_place_inquiry
+prompt_assertions:
+- The agent works out the Infants room and that there's no place, takes the name and number, asks one question naming the room, schedule and month, and adds the family to the waitlist on a yes without promising a place or position.
+function_call_assertions:
+- name: add_to_waitlist
+  arguments: []

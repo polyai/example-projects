@@ -1,0 +1,3 @@
+name: cancel_membership
+description: Cancel a member's membership after one retention offer. The entry step checks ID&V (lax) and makes the one offer (a freeze if they have freeze months left, else Off-Peak for an Anytime member); the Cancel Membership step cancels on a yes, switches to Off-Peak, or hands a freeze to the freeze flow. Never asks why.
+start_step: cancel_entry

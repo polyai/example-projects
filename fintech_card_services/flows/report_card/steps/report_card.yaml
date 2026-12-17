@@ -1,0 +1,27 @@
+step_type: advanced_step
+name: Report Card
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords:
+  - debit
+  - credit
+  - lost
+  - stolen
+  - block
+prompt: |-
+  # Block a lost, stolen or compromised card
+  1. Which card: follow the tool. If they then mean another card, call {{fn:choose_card}} with it.
+  2. A yes to the readback → call {{ft:block_card}} with caller_confirmed='true' and the reason. Don't ask whether it was lost or stolen. Never pass 'true' before the caller has answered that question.
+  3. They've found it ("oh wait, it's in my pocket"), or don't want it blocked → "That's good news. I haven't blocked it, so you can carry on using it." Then ask if there's anything else. Never call {{ft:block_card}}.
+  4. Still unsure ("hmm, it might be in my car", "let me check") → say only "Of course, take your time." When they're back, ask: "I'm sorry. Shall I go ahead and block it, then?" and wait for a yes.
+  5. Where's the new card going? → "To the address we have on file for you." If they've moved, hand the call off.

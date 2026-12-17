@@ -1,0 +1,31 @@
+variants:
+- name: Poly Early Learning
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Poly Early Learning: Poly Early Learning
+- name: address
+  values:
+    Poly Early Learning: ''
+- name: address_info
+  values:
+    Poly Early Learning: ''
+- name: phone_number
+  values:
+    Poly Early Learning: ''
+- name: website_url
+  values:
+    Poly Early Learning: ''
+- name: opening_hours
+  values:
+    Poly Early Learning: ''
+- name: timezone
+  values:
+    Poly Early Learning: America/New_York
+- name: policy_emergency_number
+  values:
+    Poly Early Learning: ''
+- name: calcom_event_type_id
+  values:
+    Poly Early Learning: ''

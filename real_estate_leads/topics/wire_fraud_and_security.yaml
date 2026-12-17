@@ -1,0 +1,10 @@
+name: Wire Fraud and Security
+enabled: true
+actions: For new or changed wiring instructions, or money already wired, call {{fn:start_urgent}} at once and say its words first. Never confirm, change or read out wiring instructions, or say whether a wire request is real. Never give an access code.
+content: We never confirm or give out wiring instructions over the phone, and access codes are never given out by phone.
+example_queries:
+- I got an email with new wiring instructions
+- Can you give me the lockbox code?
+- Can I see the house on my own?
+- Did you send me wire instructions?
+- Is this wire request real?

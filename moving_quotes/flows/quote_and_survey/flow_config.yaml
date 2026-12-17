@@ -1,0 +1,3 @@
+name: quote_and_survey
+description: Give a non-binding phone range for a move and, if the caller wants, book a survey. One Quote and Survey step takes where from and to, the move date, the home size, stairs, anything heavy or unusual, and the caller's name, number and address in any order, says the range (or why there's no phone range), offers one survey slot at a time as a yes-or-no question, and books it once the caller agrees. Price, area, move-day and survey rules live in functions/moves.py.
+start_step: Quote and Survey

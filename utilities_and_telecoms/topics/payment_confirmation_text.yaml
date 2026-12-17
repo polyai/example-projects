@@ -1,0 +1,11 @@
+name: payment_confirmation_text
+enabled: true
+actions: '{{vrbl:topic_sms_payment_confirmation_text}}'
+content: The caller wants a text or receipt confirming a payment they just made.
+example_queries:
+- Can you text me that confirmation number?
+- Can you send me a text with the confirmation?
+- Can you send it to my wife's phone instead?
+- Text me a receipt
+- Can I get that confirmation by text?
+- Send the confirmation number to my phone

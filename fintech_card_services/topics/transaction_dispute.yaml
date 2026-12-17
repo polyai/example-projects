@@ -1,0 +1,14 @@
+name: transaction_dispute
+enabled: true
+actions: ''
+content: |-
+  The user wants to dispute or challenge a charge on their card.
+  {{vrbl:dispute_note}}
+example_queries:
+- I want to dispute a charge
+- there's a charge I don't recognize
+- unauthorized transaction
+- I was charged twice
+- dispute a transaction
+- there's a charge on my card I didn't make
+- I didn't make this purchase

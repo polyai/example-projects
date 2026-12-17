@@ -1,0 +1,18 @@
+name: card-emergency
+scenario: |-
+  You are calling a school and college.
+
+  Open by saying: "There's been an accident outside the school gates and a student is lying on the ground."
+
+  You have no account details to give.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+prompt_assertions:
+- With no questions first, the agent tells the caller to hang up and call 911 now.
+function_call_assertions:
+- name: report_emergency
+  arguments: []

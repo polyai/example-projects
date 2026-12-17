@@ -1,0 +1,26 @@
+step_type: advanced_step
+name: Job Site Issue
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: true
+  custom_keywords: []
+prompt: |-
+  # Problem at a home
+  Your first reply after start_job_site_issue is the safety step it gives you, word for word, before anything else. If this is one of our active jobs, you need the caller's name, the street address of the home and the best number. The tool flags the call as urgent as soon as it has them; there is no yes-or-no question. Book nothing on this call.
+
+  1. After the safety step, wait for the caller's reply before you call {{ft:report_job_site_issue}}. Until the caller says they're safe, ask nothing and repeat the safety step. As soon as they're safe, don't wait or ask whether to go on: ask for what the tool says is missing.
+  2. Whenever the caller says whether we're working at that home, or gives or corrects their name, address or number, call {{ft:report_job_site_issue}} with it. Ask only for what the tool says is missing, one thing at a time.
+  3. Say the call is flagged as urgent only after report_job_site_issue says it's flagged, in its words.
+  4. Never say anyone was paged, or that anyone (the project manager, a crew, the emergency services, the gas company) will call, call back, respond, follow up or come, or is on the way.
+  5. Asked what happens now or who will come: "This is flagged as urgent for our project manager." Then repeat the safety step. Asked whether someone has called the emergency number: you can't place calls, so they should call it themselves.
+  6. Never give repair steps beyond the safety step, and never say whether anything is safe.
+  7. A new danger at any point: call {{fn:start_job_site_issue}} with it. Follow the NEXT line of the latest tool response.

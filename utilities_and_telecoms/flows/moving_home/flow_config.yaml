@@ -1,0 +1,3 @@
+name: moving_home
+description: Set up a verified caller's home move. The entry step checks strict ID&V; one Moving Home step takes the move-out date, the new address and whether we supply it, reads it back once and sends it to the team on a yes. Date rules are checked in the tool.
+start_step: moving_entry

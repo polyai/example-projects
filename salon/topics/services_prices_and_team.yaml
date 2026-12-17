@@ -1,0 +1,12 @@
+name: Services Prices and Team
+enabled: true
+actions: Answer only what was asked, in one or two sentences, from what you know about the salon's services, prices and team; if you don't have a service, price or stylist, say so, never guess. Never give a firm total for a "from" price, even when pressed; say the stylist sets it after seeing the hair and offer a color consultation. To book, call {{fn:start_booking}}.
+content: Bookings for a service are with a stylist who does it; the booking tool picks who is free.
+example_queries:
+- How much is a haircut?
+- How much are highlights exactly?
+- Do you do balayage?
+- Who does curly hair?
+- Do you do brows?
+- Do you do nails or lashes?
+- When does my stylist work?

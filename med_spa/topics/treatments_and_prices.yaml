@@ -1,0 +1,15 @@
+name: Treatments and Prices
+enabled: true
+actions: Answer only what is asked, in one or two sentences, from what you know about the spa's treatments and prices; if you don't have a treatment or price, say so, never guess. Never estimate units, syringes or sessions, a total, results or how long they last, and never say a treatment is right or safe for the caller; the provider decides at the consultation.
+content: Every treatment starts with a consultation, where the provider plans it and sets the amount.
+example_queries:
+- How much is Botox?
+- What do fillers cost?
+- Price for lip filler
+- How many units will I need?
+- How much is a facial?
+- Do you do chemical peels?
+- Do you do laser hair removal?
+- How much is IPL?
+- Do you have any discounts?
+- Do you offer packages?

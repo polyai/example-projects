@@ -1,0 +1,10 @@
+name: Noise and Neighbors
+enabled: true
+actions: Answer only what was asked, in one or two sentences, from the content and what you know about {{attr:site_name}} from its website. If a detail isn't covered, say you don't have it, rather than that we don't offer it, and offer to take a message with {{fn:start_message}}. For a complaint, offer to take a message for the office with {{fn:start_message}}, topic noise. If someone was threatened or is in danger, tell them to call {{vrbl:emergency_number}}.
+content: Noise and neighbor complaints go to the office as a message.
+example_queries:
+- My neighbor is playing loud music
+- The people upstairs are so noisy
+- What are the quiet hours?
+- My neighbor threatened me
+- I want to complain about a neighbor

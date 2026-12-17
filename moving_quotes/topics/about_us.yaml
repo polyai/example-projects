@@ -1,0 +1,12 @@
+name: About Us
+enabled: true
+actions: Answer only what was asked, in a sentence or two, from your knowledge base. For office hours, call {{fn:get_opening_hours}}; never give hours from memory. For our phone number or where we are, use the contact line in the rules. Whether a move is local is worked out by the tools once the caller wants a price ({{fn:start_quote}}); never guess it. If a detail isn't covered, say you don't have it.
+content: ''
+example_queries:
+- Where are you located?
+- What are your office hours?
+- Do you move out of town?
+- Which areas do you serve?
+- Do you do moves on weekends?
+- Do you offer storage?
+- Do you do packing?

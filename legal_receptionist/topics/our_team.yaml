@@ -1,0 +1,13 @@
+name: Our team
+enabled: true
+tags:
+- template
+actions: Answer only from what you know about the firm; never invent anyone. After a legal question, name no one. If the caller wants to leave a message for someone, call {{fn:start_message}}; if they want to book a consultation, call {{fn:start_consultation}}.
+content: ''
+example_queries:
+- Who are your attorneys?
+- Who handles divorces?
+- Can I speak to the immigration lawyer?
+- Who is your paralegal?
+- Who do I talk to about billing?
+- Which attorney does employment law?

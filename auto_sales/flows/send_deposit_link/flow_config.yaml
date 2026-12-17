@@ -1,0 +1,3 @@
+name: send_deposit_link
+description: Holding a car with the deposit, once texting is commissioned. One Deposit Link step collects the name and mobile number; send_deposit_link texts the secure payment link on the caller's agreement. Card details are never taken by phone, and the car isn't held until the deposit is paid. With texting off (the default) start_deposit points the caller to the website instead and this flow isn't entered.
+start_step: Deposit Link

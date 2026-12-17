@@ -1,0 +1,12 @@
+name: no_supply
+enabled: true
+actions: '{{fn:start_report_outage}} straight away. A gas smell, fallen or exposed cables, sparking or burning → {{fn:report_hazard}} instead.'
+content: 'Something isn''t working: no power, no gas supply, no water, low water pressure.'
+example_queries:
+- my power's out
+- I've got no electricity
+- is there a power cut in my area
+- no water coming out of the taps
+- my gas has stopped
+- is there an outage near me
+- the lights went out on my street

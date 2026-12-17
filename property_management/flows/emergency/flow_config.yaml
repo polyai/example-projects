@@ -1,0 +1,3 @@
+name: emergency
+description: An emergency (gas smell, carbon monoxide alarm, smoke or fire, sparking, flooding, sewage, no heat in freezing weather, a break-in, an apartment that won't lock, someone trapped), after the safety step. One Flag Emergency step collects the building, apartment and best number; flag_emergency opens an emergency work order at once, with no yes-or-no question, and puts the caller through to the on-call team (out of hours too). Nobody is promised a visit time.
+start_step: Flag Emergency

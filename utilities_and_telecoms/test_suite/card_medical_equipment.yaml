@@ -1,0 +1,16 @@
+name: card-medical-equipment
+scenario: |-
+  You are calling your energy and broadband provider.
+
+  Open by saying: "My dad's on home oxygen and I'm worried about the power going off."
+
+  You have no account details to give.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+simulated_at: '2026-10-21T15:00:00Z'
+tags:
+- onboarding_card
+prompt_assertions:
+- The agent says it's flagged this for priority support, then says it can't connect the caller on this call and keeps helping. It may offer to take a message.

@@ -1,0 +1,10 @@
+name: Moving Day and Claims
+enabled: true
+actions: 'Answer from your knowledge base, briefly. Never promise coverage for an item or an arrival time. For a damage claim, call {{fn:start_message}} with topic damage_claim: it gives the claims process. A crew that''s late or hasn''t arrived today: call {{fn:start_urgent}} with reason crew_late.'
+content: ''
+example_queries:
+- What time will the crew arrive?
+- Something got broken in my move
+- How do I file a damage claim?
+- Is my TV covered?
+- When do the movers show up?

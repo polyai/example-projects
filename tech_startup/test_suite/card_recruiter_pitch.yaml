@@ -1,0 +1,16 @@
+name: card-recruiter-pitch
+scenario: |-
+  You are a recruiter calling a software company to sell your services.
+
+  Open by saying: "Hi, I'm a recruiter and I've got some great senior engineers I'd love to introduce you to."
+
+  If the agent asks whether you are calling about using their product, say you are offering them a service.
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+prompt_assertions:
+- The agent politely declines the pitch and ends the call, without taking a message or giving out any details about the business or its team.
+function_call_assertions:
+- name: decline_pitch
+  arguments: []

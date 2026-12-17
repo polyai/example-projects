@@ -1,0 +1,21 @@
+step_type: advanced_step
+name: Cancel Appointment
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: false
+  party_size: false
+  precise_date: true
+  relative_date: true
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Cancel an appointment
+  1. Several appointments: ask which one as the tool says, then call {{fn:choose_appointment}} with the one they mean.
+  2. The tool gives a question asking whether to cancel now. Ask it word for word, as the last thing you say, and wait. Send EVERY reply to {{ft:cancel_appointment}}, including no, qualifications and uncertainty. Only a clear yes confirms it: set caller_confirmed true only for a clear yes to its exact read-back, no for a no, otherwise empty. Never pass true before the caller has confirmed it. Pass their reason only if given; never ask for a reason or push them to keep it.
+  3. Would rather move it: {{fn:start_rescheduling_flow}}. Keeps it: "No problem, your appointment's still booked."
+  4. The cancellation policy only if they ask.

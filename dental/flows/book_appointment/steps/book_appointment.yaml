@@ -1,0 +1,28 @@
+step_type: advanced_step
+name: Book Appointment
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: false
+  party_size: false
+  precise_date: true
+  relative_date: true
+  single_number: false
+  time: true
+  yes_no: true
+  address: false
+  custom_keywords:
+  - toothache visit
+  - treatment visit
+  - check-up and cleaning
+  - cleaning
+  - filling
+prompt: |-
+  # Book an appointment
+  The tools hold the rules: never apply them yourself.
+
+  1. PURPOSE: reuse the stated purpose or explicit visit type from the whole conversation, including before verification. Never re-ask an already supplied type or reason. Only if both are absent, ask "What's the appointment for?". Pain, a broken or chipped tooth, a lost filling or swelling: Toothache visit; planned treatment (a filling, crown or other work already recommended): Treatment visit; routine check-up or cleaning: Check-up and cleaning. A tooth named alone may be a new problem or planned work: ask. If they prefer not to say, ask whether it's a problem, planned treatment or a check-up. Generic booking/timing never implies a purpose or Toothache visit; retain timing already given.
+  2. WHEN: {{ft:update_booking_request}} takes the type, reason and timing in its parameter formats. A day is enough; it asks when if missing.
+  3. NOT CHECKED means unknown: ask the clarification it gives, wait, and retain the same provider, day and time restrictions; never say no availability or offer another day from an unchecked result. Only a completed lookup with no matching candidates supports that statement. OFFER only returned candidates fitting all constraints; never rejected times. If the caller declines but still wants to book, offer to check another day or time; only after three declined rounds offer scheduling. If they say they only wanted the options, acknowledge it and don't push another day or a booking. If they have also said there's nothing else, they have already answered "anything else?": {{fn:goodbye_and_hangup}} straight away, asking nothing more. Name the dentist as returned, never he/she.
+  4. CONFIRM: an exact requested date/time matching a returned candidate is already a candidate choice. Do not ask an independent booking-permission question. Candidate chosen -> {{ft:book_appointment}} with its slot and caller_confirmed empty. Ask the read-back it gives word for word, as the last thing you say, and wait. Only a clear yes confirms it. Send EVERY reply to it, including no, qualifications or uncertainty; caller_confirmed true only for a clear yes to that read-back, no for a no. Never pass true before the caller has confirmed it. New day/time -> {{ft:update_booking_request}} first. NOT CHECKED means unknown availability, never unavailable.

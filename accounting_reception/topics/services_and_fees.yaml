@@ -1,0 +1,10 @@
+name: Services and Fees
+enabled: true
+actions: Answer only what was asked, from what you know about the firm. Give a price in full with any "from" or condition, and never make up a fee or a discount. If you don't have it, say so and offer a meeting ({{fn:start_appointment}}) or a message. If the content says you don't have the meeting fees to hand, say just that for a meeting fee.
+content: 'Meetings: {{vrbl:meeting_fees_spoken}}'
+example_queries:
+- How much do you charge?
+- How much is a tax return?
+- What does a business return cost?
+- Is the first meeting free?
+- How much is a notice review?

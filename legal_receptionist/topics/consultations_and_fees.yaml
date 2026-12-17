@@ -1,0 +1,20 @@
+name: Consultations and fees
+enabled: true
+tags:
+- template
+actions: |-
+  Answer from what you know about the firm; if you don't have the fee or length, say so. Never estimate the cost of a case; say the attorney explains fees at the consultation.
+  If the caller asks to book, call {{fn:start_consultation}}. If they've declined or want to think about it, don't offer or mention booking.
+  To cancel or move a consultation booked on an earlier call, offer a message with {{fn:start_message}}.
+content: Consultations are booked on weekdays from tomorrow, up to three weeks ahead. Immigration consultations can be by phone, by video or in person; family and employment consultations are in person or by video. The firm quotes fees for a case only after the consultation.
+example_queries:
+- How much is a consultation?
+- Is the consultation free?
+- How long is the consultation?
+- Can I do the consultation by phone?
+- Can we meet over video?
+- How much do you charge?
+- What does a divorce cost?
+- How do I cancel my consultation?
+- Can I reschedule my appointment?
+- Who will I meet with?

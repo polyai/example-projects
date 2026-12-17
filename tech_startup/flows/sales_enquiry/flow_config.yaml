@@ -1,0 +1,3 @@
+name: sales_enquiry
+description: A prospect asking for a demo, pricing or to buy. One Sales Enquiry step collects what they need, their name, company and an email or number; save_lead books a demo slot from find_demo_slot or passes the details to the sales team, on a yes. No price, discount or reply time is promised.
+start_step: Sales Enquiry

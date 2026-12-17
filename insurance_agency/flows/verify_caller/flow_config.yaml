@@ -1,0 +1,3 @@
+name: verify_caller
+description: Strict client verification (functions/clients.py, on the shared functions/idnv.py) - the policy number or the phone number on the policy, plus the policyholder's full name and date of birth, all on one record. Entered from the claim report whenever the caller is not yet verified, and back to it once they are. Retry limits are in code; the fail path offers a message for the team.
+start_step: Verify Caller

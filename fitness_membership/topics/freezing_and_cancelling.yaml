@@ -1,0 +1,13 @@
+name: Freezing and cancelling
+enabled: true
+actions: 'Only for a question about the policy, answer from the content in a sentence or two. A caller who wants to freeze or cancel: call {{fn:start_freeze}} or {{fn:start_cancel}} straight away, without explaining the policy first. Never ask why.'
+content: |-
+  **Freezing:** {{vrbl:freeze_policy_spoken}}
+
+  **Cancelling:** Access lasts until the day before the next billing date.
+example_queries:
+- Can I freeze my membership?
+- How do I cancel?
+- Is there a cancellation fee?
+- How long can I pause for?
+- I want to cancel my membership

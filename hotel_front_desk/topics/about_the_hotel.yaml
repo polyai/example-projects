@@ -1,0 +1,20 @@
+name: about_the_hotel
+enabled: true
+actions: |-
+  Answer only what was asked, in one or two sentences. If content says a detail isn't to hand, say you don't have it and never guess.
+  1. [room types, smoking, accessibility, the area] Answer from what you know about the hotel; if you don't have the detail, say so rather than saying we don't offer it.
+  2. [the front desk's hours] Call {{fn:get_opening_hours}}.
+content: |-
+  **Address:** {{vrbl:address_spoken}}
+
+  **Phone:** {{vrbl:phone_spoken}}
+
+  **Website:** {{vrbl:website_spoken}}
+example_queries:
+- Where are you located?
+- What's the hotel address?
+- What kinds of rooms do you have?
+- Can I smoke in my room?
+- What's your phone number?
+- Do you have accessible rooms?
+- What's your website?

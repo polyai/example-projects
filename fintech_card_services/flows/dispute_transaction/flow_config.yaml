@@ -1,0 +1,3 @@
+name: dispute_transaction
+description: Dispute a charge. The entry step checks the caller is verified (strict) and lists recent charges on all their cards; one Dispute Charge step reads the dispute back and files it on a yes.
+start_step: dispute_entry

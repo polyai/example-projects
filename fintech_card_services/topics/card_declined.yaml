@@ -1,0 +1,10 @@
+name: card_declined
+enabled: true
+actions: ''
+content: The user's card was declined, or they want to know whether it's working.
+example_queries:
+- my card was declined
+- my card got declined at the shop
+- my payment didn't go through
+- why was my card rejected
+- is my card working

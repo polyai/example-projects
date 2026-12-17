@@ -1,0 +1,11 @@
+name: rooms_and_rates
+enabled: true
+actions: 'For a price, call {{fn:start_booking}}; rates depend on the dates, so never quote one yourself. Never offer any other rate, discount or price match, even when pressed; decline once politely. Room types and what''s in them: answer from what you know about the hotel; if you don''t have the detail, say so rather than saying we don''t offer it.'
+content: ''
+example_queries:
+- What's your rate for a King?
+- How much is a room?
+- What room types do you have?
+- Can I get a discount?
+- Will you match a price I saw online?
+- Do you have AAA rates?

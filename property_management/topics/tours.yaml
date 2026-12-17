@@ -1,0 +1,10 @@
+name: Tours
+enabled: true
+actions: Answer only what was asked, in one or two sentences, from the content and what you know about {{attr:site_name}} from its website. If a detail isn't covered, say you don't have it, rather than that we don't offer it, and offer to take a message with {{fn:start_message}}. To book a tour, call {{fn:start_tour}}; offer only times the tour tool returns.
+content: Tours of the community can be booked on this call.
+example_queries:
+- How do tours work?
+- Can I come see an apartment?
+- How long is a tour?
+- Do you do self-guided tours?
+- I'd like to book a tour

@@ -1,0 +1,3 @@
+name: take_message
+description: Take a message for the team (treatment bookings for existing clients, aftercare, bills, a closed front desk) or flag an urgent note after a danger sign. One Take Message step collects the name, number and message; take_message saves it on a yes. Nobody is promised a callback.
+start_step: Take Message

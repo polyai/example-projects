@@ -1,0 +1,10 @@
+name: Privacy
+enabled: true
+actions: Politely decline once and offer to help with the caller's own move.
+content: We never confirm who our customers are, and never share anyone's address, moving date or destination.
+example_queries:
+- Is my neighbor moving with you?
+- What's the address for the Smith move?
+- When is my sister's moving date?
+- Can you tell me where they're moving to?
+- Is John a customer of yours?

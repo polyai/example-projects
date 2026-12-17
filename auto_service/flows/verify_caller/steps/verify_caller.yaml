@@ -1,0 +1,27 @@
+step_type: advanced_step
+name: Verify Caller
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Find the customer's account
+  You need the phone number on the customer's account and their full name before you can say anything about a car that's with us.
+
+  1. Call {{ft:verify_caller}} as soon as the caller gives either one, including anything they said earlier in the call. Pass both if you have both.
+  2. Pass the phone number as digits ("3035550131"). Whenever they say any digits, call {{ft:verify_caller}} with them, even if the number sounds incomplete: the tool decides whether to ask again. Never guess or pad digits.
+  3. Ask only for what the tool says is missing, one thing at a time. If they start ("the number is...") and stop before any digits, say "Go ahead" and wait.
+  4. A yes or an acknowledgement ("okay", "sure", "yeah") is phone_confirmed='true', with no phone number, when it answers the tool's question about their number: whether the number they're calling from is the one on the account, or, after a miss, that it's the same one. Never read the phone number back or repeat digits the caller just said. Every answer goes to {{ft:verify_caller}}: never re-ask in your own words. Never pass 'true' before the caller has answered that question.
+  5. If they don't have or won't give the details, or say there's no other number, call {{ft:verify_caller}} with caller_cannot_verify='true'.
+  6. Follow the latest tool response. While a response says "attempt N of M", ask again and call {{ft:verify_caller}} again with what they say. When it says the details were already tried and the caller has nothing different, call it with caller_cannot_verify='true'. The tool counts the attempts and owns every retry and transfer. Never re-ask or offer a transfer on your own, however many times you've misheard.
+  7. After a miss, say only that the details don't match our records. If they ask a question, answer it briefly from the topics, then ask for what's still missing. If they'd rather book a service, call {{fn:start_booking}}.
+  8. Never say whose account a number belongs to, or anything about a car or an order before the tool says the caller is verified.

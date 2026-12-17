@@ -1,0 +1,12 @@
+name: Keys and Fobs
+enabled: true
+actions: 'For update_repair: category keys_and_fobs, hazard none. An apartment that can''t be locked is an emergency: call {{fn:start_emergency}} with cannot_lock_unit.'
+content: |-
+  Keys follow-ups, one at a time: are they locked out right now; is it a key, a fob or a mailbox key; was it lost or stopped working.
+  Priority guide: locked out now is high; a fob that stopped working is medium; a replacement or spare key is low. Replacement fees are set by the office.
+example_queries:
+- I'm locked out
+- My fob stopped working
+- I lost my key
+- I need a new mailbox key
+- My key broke in the lock

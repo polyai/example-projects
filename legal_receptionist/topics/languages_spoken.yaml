@@ -1,0 +1,12 @@
+name: Languages spoken
+enabled: true
+tags:
+- template
+actions: Answer from what you know about the firm. If you don't have it, say so and offer to take a message ({{fn:start_message}}).
+content: ''
+example_queries:
+- Do you speak Spanish?
+- Hablan español?
+- Can I have an interpreter?
+- My mother only speaks Vietnamese
+- Can the consultation be in Spanish?

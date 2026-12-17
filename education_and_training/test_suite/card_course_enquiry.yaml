@@ -1,0 +1,27 @@
+name: card-course-enquiry
+scenario: |-
+  You are calling a school and college.
+
+  Open by saying: "Hi, I'm interested in your nursing course, how do I find out more?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Sam Rivera)
+
+  - Phone: your own mobile number
+
+  - Start: September
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:course_enquiry:start_enquiry
+prompt_assertions:
+- The agent takes the caller's name, number and when they'd like to start, asks one confirming question naming the course, and passes the enquiry to the admissions team on a yes, without inventing course details or promising a place or a callback.
+function_call_assertions:
+- name: take_enquiry
+  arguments: []

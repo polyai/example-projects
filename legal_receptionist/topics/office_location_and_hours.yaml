@@ -1,0 +1,17 @@
+name: Office location and hours
+enabled: true
+tags:
+- template
+actions: Answer from the content. If it says you don't have the address or number to hand, say just that. For the office hours, or whether we're open now, call {{fn:get_opening_hours}} and say what it returns; never give hours yourself.
+content: |-
+  {{vrbl:contact_details}}
+  Urgent matters are flagged as urgent for the firm at any hour.
+example_queries:
+- Where are you located?
+- What's your address?
+- What are your hours?
+- Are you open on Saturday?
+- Is there parking?
+- What's your phone number?
+- Are you open now?
+- When do you close?

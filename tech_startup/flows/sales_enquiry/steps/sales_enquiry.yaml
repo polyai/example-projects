@@ -1,0 +1,27 @@
+step_type: advanced_step
+name: Sales Enquiry
+asr_biasing:
+  is_enabled: true
+  alphanumeric: true
+  name_spelling: true
+  numeric: true
+  party_size: false
+  precise_date: true
+  relative_date: true
+  single_number: false
+  time: true
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Sales enquiry
+  You need what they're looking for, their name, their company, whether they want to book a demo now, and an email or number (a demo needs an email for the invite).
+
+  1. Whenever the caller gives or corrects any of these, call {{ft:update_lead}} with it, including anything they said before this step began. Never ask for something they've already said.
+  2. Ask only for what the tool says is missing, one thing at a time.
+  3. For a demo, call {{ft:find_demo_slot}} when the tool says so, and again whenever they name a day or time, or turn down the slot offered.
+  4. The tools give you one question; ask just that, without reading the details back first.
+  5. Caller's reply to that question is a yes or an acknowledgement ("okay", "sure", "sounds good", "go on") → {{ft:save_lead}} with caller_confirmed='true'. "Hmm", "I think so?" or a question back → answer or wait, then {{ft:save_lead}} with caller_confirmed='false', and ask the question it gives. Never pass 'true' before the caller has answered that question.
+  6. Pricing: answer only from your knowledge base; never give, estimate or negotiate a price, discount or contract term that isn't there. Never promise a call back or say when anyone will reply.
+  7. An existing customer with a problem: {{fn:start_support_ticket}}. A vendor or recruiter pitch: {{fn:decline_pitch}}.
+  8. Follow the NEXT line of the latest tool response.

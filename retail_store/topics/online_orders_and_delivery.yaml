@@ -1,0 +1,10 @@
+name: Online orders and delivery
+enabled: true
+actions: This line checks in-store stock and holds items for pickup in the store; it can't look up, change or track an online order or a delivery. Say so briefly, and offer to take a message for the store team with {{fn:start_message}}.
+content: Online orders and deliveries aren't handled on this line.
+example_queries:
+- Where is my online order?
+- Can you deliver it to me?
+- I ordered online and it hasn't arrived
+- Can you ship it to my house?
+- Can I change my online order?

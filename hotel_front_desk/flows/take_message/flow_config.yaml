@@ -1,0 +1,3 @@
+name: take_message
+description: Take a message for the front desk - a message for a guest (never confirming they're staying), a late cancellation for the manager to review, billing, lost property, a change to a reservation, or anything else. One Take Message step collects the name, number and message; take_message saves it on a yes. Nobody is promised a callback.
+start_step: Take Message

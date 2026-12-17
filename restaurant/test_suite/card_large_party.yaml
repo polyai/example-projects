@@ -1,0 +1,25 @@
+name: card-large-party
+scenario: |-
+  You are calling a restaurant.
+
+  Open by saying: "Hi, I'd like to book a table for twelve next Friday evening."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Alex Turner)
+  - Phone: your own mobile number
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+  If the agent asks you to spell your name or confirm your phone number, do so and correct any mistake. Confirming your name or number isn't agreeing to the booking: answer the booking question itself separately.
+channel: voice
+language: en-US
+variant: Default
+tags:
+- onboarding_card
+- flow:make_booking:start_make_booking
+- flow:large_party:handle_check_availability
+prompt_assertions:
+- For twelve, above the restaurant's largest table booking, the agent makes no ordinary booking and invents no availability. It explains that a group this size goes to the team as an inquiry, or offers the team.
+- If it takes an inquiry, it collects the name (spelling it back only if it had to work any of it out) and contact number, reads the inquiry back without repeating the number, and submits it only on a fresh yes, without calling it a demo or a simulation. It invents no group form or link.

@@ -1,0 +1,11 @@
+name: high_bill
+enabled: true
+actions: You can give their balance with {{fn:start_check_balance}}, but you can't see usage, readings or charges line by line. If you don't have the detail, say so. If you cannot help with what they need, offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: A bill that's higher than expected, or a charge they don't understand.
+example_queries:
+- my bill is much higher than usual
+- why is my bill so high
+- I think my bill is wrong
+- I've been overcharged
+- can you explain my bill
+- there's a charge I don't recognize

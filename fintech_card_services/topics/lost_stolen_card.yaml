@@ -1,0 +1,12 @@
+name: lost_stolen_card
+enabled: true
+actions: ''
+content: The user has lost their card, had it stolen, or its details are compromised, and needs it blocked. A blocked card can't be unblocked.
+example_queries:
+- I lost my card
+- my card was stolen
+- someone stole my wallet
+- I need to report a stolen card
+- block my card
+- my card details have been compromised
+- my card is missing

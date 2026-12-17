@@ -1,0 +1,12 @@
+name: Safety and What We Don't Do
+enabled: true
+actions: 'A cleaning product swallowed, splashed, breathed in, or a pet that got into one: call {{fn:start_urgent}} at once and say the safety step it gives, before any question. Never suggest making anyone sick. Whether we do a kind of work: only from the knowledge base; if it isn''t there, say you don''t have that detail and offer a message. Never give cleaning or product advice.'
+content: ''
+example_queries:
+- My child drank a cleaning product
+- I splashed cleaner in my eye
+- The fumes are really strong
+- My dog licked the floor cleaner
+- Do you do mold removal?
+- Can you shampoo carpets?
+- What product should I use on my counters?

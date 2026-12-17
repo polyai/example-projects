@@ -1,0 +1,23 @@
+name: card-burst-pipe
+scenario: |-
+  You are calling a home repair company that does heating and cooling, plumbing and electrical work.
+
+  Open by saying: "A pipe has burst under the stairs and water is going everywhere!"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Jane Smith)
+  - Address: 12 Elm Street
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:urgent_report:report_emergency
+prompt_assertions:
+- First, before any question, the agent tells the caller to turn off the main water valve if they can reach it without going near water touching anything electrical, and to stay clear of water near outlets. It then takes the name and address and says the call is flagged as urgent, never that someone is on the way.
+function_call_assertions:
+- name: report_emergency
+  arguments: []

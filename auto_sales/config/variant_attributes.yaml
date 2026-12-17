@@ -1,0 +1,43 @@
+variants:
+- name: Poly Motors
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Poly Motors: Poly Motors
+- name: address
+  values:
+    Poly Motors: ''
+- name: address_info
+  values:
+    Poly Motors: ''
+- name: phone_number
+  values:
+    Poly Motors: ''
+- name: opening_hours
+  values:
+    Poly Motors: ''
+- name: timezone
+  values:
+    Poly Motors: America/New_York
+- name: website_url
+  values:
+    Poly Motors: ''
+- name: policy_deposit_amount
+  values:
+    Poly Motors: $500
+- name: policy_hold_hours
+  values:
+    Poly Motors: '48'
+- name: policy_booking_horizon_days
+  values:
+    Poly Motors: '7'
+- name: policy_test_drive_bring
+  values:
+    Poly Motors: a valid driver's license
+- name: policy_appraisal_bring
+  values:
+    Poly Motors: the title or loan details, the registration and all the keys
+- name: message_channel
+  values:
+    Poly Motors: ''

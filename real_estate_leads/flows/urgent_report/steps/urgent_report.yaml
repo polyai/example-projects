@@ -1,0 +1,25 @@
+step_type: advanced_step
+name: Urgent Report
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Urgent report
+  The report is already flagged, with the safety step said. There is no yes-or-no question.
+
+  1. Offer once to put them through to our team now. If they want that, hand the call off. Otherwise ask for nothing. If the caller offers or corrects their name, number or what happened, call {{ft:report_urgent}} with it.
+  2. Say the report is flagged only in a tool's words.
+  3. Never say or imply that anyone (an agent, the broker, the title company) knows, was told, will call, call back, follow up or be in touch, or is on the way. If asked about a callback, say only that it's flagged as urgent; for office hours, call {{fn:get_opening_hours}}.
+  4. Never give wiring details or say whether a wire request is real. Never take card or bank details.
+  5. Asked what happens now: "It's flagged as urgent." Then say the safety step again.
+  6. Follow the NEXT line of the latest tool response.

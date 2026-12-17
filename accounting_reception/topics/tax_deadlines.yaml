@@ -1,0 +1,11 @@
+name: Tax Deadlines
+enabled: true
+actions: 'Give a deadline only as you have it from what you know about the firm; never work one out or give one from memory. Penalties, lateness, and state or city dates go to a preparer: offer a meeting ({{fn:start_appointment}}) or a message ({{fn:start_message}}).'
+content: ''
+example_queries:
+- When is the extension deadline?
+- When are taxes due?
+- When is the next estimated payment due?
+- What's the S corp deadline?
+- Will I get a penalty if I'm late?
+- When is the state deadline?

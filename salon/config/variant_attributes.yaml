@@ -1,0 +1,37 @@
+variants:
+- name: Default
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Default: Poly Salon
+- name: address
+  values:
+    Default: ''
+- name: address_info
+  values:
+    Default: ''
+- name: phone_number
+  values:
+    Default: ''
+- name: opening_hours
+  values:
+    Default: ''
+- name: timezone
+  values:
+    Default: America/Los_Angeles
+- name: website_url
+  values:
+    Default: ''
+- name: policy_cancellation_notice
+  values:
+    Default: 24 hours
+- name: policy_cancellation_fee
+  values:
+    Default: ''
+- name: policy_emergency_number
+  values:
+    Default: ''
+- name: message_channel
+  values:
+    Default: ''

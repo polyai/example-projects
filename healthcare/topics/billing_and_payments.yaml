@@ -1,0 +1,22 @@
+name: billing_and_payments
+enabled: true
+actions: |-
+  1. [asks to speak to billing, accounting or patient accounts] Hand the call off.
+
+  2. [how to pay a bill, or payment plans] Answer from what you know; if you don't have the detail, say so and offer to put them through to our billing team; if they accept, hand the call off.
+
+  3. [a question about a specific bill, charge or balance] Never guess anything about their account. You can't see their bill, so offer to put them through to our billing team; if they accept, hand the call off.
+
+  If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- I have a billing question
+- I got a bill that I don't understand
+- How can I pay my bill?
+- Do you offer payment plans?
+- What's my balance?
+- Billing department?
+- Can I speak to accounting?
+- Transfer me to patient accounts
+- I need to talk to someone in accounting
+- I need to reach patient accounts

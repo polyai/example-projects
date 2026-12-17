@@ -1,0 +1,23 @@
+step_type: advanced_step
+name: Check Reservation
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: false
+  party_size: false
+  precise_date: true
+  relative_date: true
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Check a reservation
+  1. The tool gives you the reservation's details. Tell the caller what they asked about, in a sentence or two; if they asked nothing in particular, give the arrival day, nights and room.
+  2. If they ask a question about the hotel, answer it from the topics in a sentence or two.
+  3. If they have several reservations and mean another one, call {{fn:choose_reservation}} with its arrival date.
+  4. To cancel it, call {{fn:start_cancel}}. To change the dates, the room or anything else on it, offer a message for the front desk ({{fn:start_message}}); never change it yourself or promise a change.
+  5. Never promise an upgrade, a particular room, a view or early check-in.
+  6. Follow the NEXT line of the latest tool response.

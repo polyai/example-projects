@@ -1,0 +1,7 @@
+handoffs:
+- name: office
+  description: The business's staff line. Default destination. Used once a real number is set here, while the business is open, for a caller who asks for a person or a task that can't finish.
+  is_default: true
+  sip_config:
+    method: refer
+    phone_number: ''

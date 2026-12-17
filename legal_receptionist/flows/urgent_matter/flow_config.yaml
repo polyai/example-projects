@@ -1,0 +1,3 @@
+name: urgent_matter
+description: Flag an urgent matter for the firm - danger right now, a protective order, an ICE detention or a court hearing within 48 hours. start_urgent gives the emergency line first when anyone is in danger; one Urgent Matter step collects the caller's name, a number for the file and the key facts; report_urgent flags it as soon as it has them, with no question. Paging is not connected, so nobody is promised a call.
+start_step: Urgent Matter

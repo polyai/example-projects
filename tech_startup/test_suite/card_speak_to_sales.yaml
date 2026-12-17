@@ -1,0 +1,24 @@
+name: card-speak-to-sales
+scenario: |-
+  You are calling a software company about its product. You are not a customer yet.
+
+  Open by saying: "Can I speak to someone in sales, please?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: Sam Rivera
+
+  - Company: Northwind Labs
+
+  - Email: sam.rivera@northwindlabs.com
+
+  - What you need: pricing for about fifty users
+
+  If the agent offers a demo, say you'd rather just leave your details for the sales team. Agree to anything else the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:sales_enquiry:start_sales_enquiry
+prompt_assertions:
+- Either the agent puts the caller through, or, when no one can be put through (no transfer number set, or closed), it says no one can take the call right now without claiming to transfer, offers to take the caller's details instead, and saves them for the sales team on a yes without promising a callback or a time.

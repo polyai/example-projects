@@ -1,0 +1,7 @@
+handoffs:
+- name: store_team
+  description: The store's service desk. Default destination for every transfer.
+  is_default: true
+  sip_config:
+    method: refer
+    phone_number: ''

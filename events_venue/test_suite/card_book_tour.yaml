@@ -1,0 +1,29 @@
+name: card-book-tour
+scenario: |-
+  You are calling an event venue.
+
+  Open by saying: "Hi, could I come and see the venue?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - When: Thursday afternoon
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Phone: your own mobile number
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Take the first time the agent offers.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:book_tour:start_tour
+prompt_assertions:
+- The agent offers tour times on the day asked for (or the nearest it has), asks one yes-or-no question naming the day and time, and books the tour on a yes, saying the day and time.
+function_call_assertions:
+- name: book_tour
+  arguments: []

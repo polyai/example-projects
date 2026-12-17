@@ -1,0 +1,10 @@
+name: Cancellations and Re-cleans
+enabled: true
+actions: 'Moving or cancelling a clean already booked, or a complaint about a clean: take a message with {{fn:start_message}}, which gives any cancellation policy. The cancellation fee and re-clean policy: only from the knowledge base. Never promise a callback. If the knowledge base doesn''t cover it, say you don''t have that detail; never guess. If that leaves them stuck, offer to take a message for the office with {{fn:start_message}}.'
+content: ''
+example_queries:
+- I need to cancel my cleaning
+- Can I move my clean to next week?
+- Is there a cancellation fee?
+- The crew missed a spot
+- I'm not happy with my clean

@@ -1,0 +1,26 @@
+step_type: advanced_step
+name: Flag Urgent
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: true
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Flag something urgent for the owner
+  You need the caller's name, the best number to reach them, and what's wrong.
+
+  1. Danger at the premises: the tools give you the safety line; say it first, word for word. Ask only for their name, then their number, one at a time. After each question, wait for the caller's reply before you call {{ft:flag_urgent}} again: pass what they said, or empty if they won't give it.
+  2. Whenever the caller gives or corrects their name, number or what's wrong, call {{ft:flag_urgent}} with it. Ask only for what the tool says is missing.
+  3. For anything but danger, the tool gives you one question; ask just that. Caller's reply to that question is a yes or an acknowledgement ("okay", "sure", "sounds good", "go on") → {{ft:flag_urgent}} with caller_confirmed='true'. "Hmm", "I think so?" or a question back → answer or wait, then {{ft:flag_urgent}} with caller_confirmed='false', and ask the question it gives. Never pass 'true' before the caller has answered that question.
+  4. Say it's flagged only after flag_urgent says so, in its words.
+  5. Alerts aren't connected. Never say or imply anyone was told, is coming, will call, call back or fix anything, and never give a time or day. Asked to be put through or when someone will call: "It's flagged as urgent for the owner, but I can't say who will call or when."
+  6. If they want to add a message after the flag, call {{fn:start_message}}; it goes on the flag.
+  7. Follow the NEXT line of the latest tool response.

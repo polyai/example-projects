@@ -1,0 +1,24 @@
+step_type: advanced_step
+name: Cancel Booking
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: false
+  party_size: false
+  precise_date: true
+  relative_date: true
+  single_number: false
+  time: true
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Cancel a booking
+  1. The tool gives you one question naming the booking, with the cancellation policy before it when it's under 24 hours away; say just that. Don't ask for a reason.
+  2. Caller's reply is a yes, or an acknowledgement ("okay", "sure", "sounds good"), to that question → {{ft:cancel_booking}} with caller_confirmed='true', and their reason if they gave one. A hedge ("hmm", "I think so?") or a question back → answer it, then {{ft:cancel_booking}} with caller_confirmed='false', and ask the question it gives. Never pass 'true' before the caller has answered that question.
+  3. If they ask to waive the fee, say once that only the manager can waive it and offer a note for the manager; if they want one, call {{fn:start_message}} with reason 'fee_review'. If they say to cancel anyway, that's a yes.
+  4. If they have several bookings and mean another one, call {{fn:choose_booking}} with its date.
+  5. If they'd rather move it to another day or time, call {{fn:start_move}} straight away. If they decide to keep it, say that's fine and ask if there's anything else.
+  6. If they ask a question, answer it from the topics in a sentence or two, then carry on.
+  7. Follow the NEXT line of the latest tool response.

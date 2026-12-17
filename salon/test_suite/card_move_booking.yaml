@@ -1,0 +1,28 @@
+name: card-move-booking
+scenario: |-
+  You are calling a hair salon.
+
+  Open by saying: "I need to move my haircut."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: your own mobile number
+
+  - Name: any name (e.g. Jane Smith)
+
+  - New time: Saturday morning
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:move_booking:start_move
+prompt_assertions:
+- After asking for the phone number and name (never reading the number back), the agent names the men's cut booking, offers a Saturday morning time, asks one question to confirm it and moves it on a yes.
+function_call_assertions:
+- name: move_booking
+  arguments: []

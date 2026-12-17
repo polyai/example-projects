@@ -1,0 +1,10 @@
+name: spending_limits
+enabled: true
+actions: ''
+content: The user wants to check or change a card's daily or per-purchase spending limit.
+example_queries:
+- I want to change my spending limit
+- increase my daily limit
+- what's my daily limit
+- lower my spending limit
+- raise my per-purchase limit

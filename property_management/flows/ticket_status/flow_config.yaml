@@ -1,0 +1,3 @@
+name: ticket_status
+description: Check an existing work order. The entry step checks ID&V (lax); the Ticket Status step reads the verified tenant's work orders with check_ticket_status. Nothing is changed.
+start_step: status_entry

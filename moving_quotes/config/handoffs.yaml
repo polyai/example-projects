@@ -1,0 +1,7 @@
+handoffs:
+- name: office
+  description: The office. Default destination; used only by tools that can't finish (a number they couldn't take, a system error) while the office is open.
+  is_default: true
+  sip_config:
+    method: refer
+    phone_number: ''

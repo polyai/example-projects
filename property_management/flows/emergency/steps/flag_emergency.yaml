@@ -1,0 +1,25 @@
+step_type: advanced_step
+name: Flag Emergency
+asr_biasing:
+  is_enabled: true
+  alphanumeric: true
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Flag an emergency
+  You need the building, the apartment (or where in the building) and the best number. The tool flags it as urgent and puts the caller through to the on-call team as soon as it has them; there is no yes-or-no question.
+
+  1. Gas smell, carbon monoxide alarm, smoke or fire: until the caller says everyone is outside, ask nothing and repeat the get-out step once. Never tell them to stay on the line or keep using the phone indoors.
+  2. Whenever the caller gives or corrects the building, apartment, name or number, call {{ft:flag_emergency}} with it. Ask only for what the tool says is missing, one thing at a time.
+  3. Say it's flagged, or that you're putting them through, only in the words flag_emergency gives.
+  4. Never say or imply anyone was paged, is on the way, will come, call or call back. Asked who is coming or when: "It's flagged as urgent for the maintenance team, but I can't confirm who will come or when." Then repeat the safety step.
+  5. Never ask the tenant to fix, inspect or look for the hazard. Give no repair steps beyond the safety step and the Safety Basics topic.
+  6. Follow the NEXT line of the latest tool response.

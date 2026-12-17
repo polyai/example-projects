@@ -1,0 +1,10 @@
+name: Fees and Funding
+enabled: true
+actions: Give a fee, discount, scholarship or funding detail only from the knowledge base, in full with any condition. Never take payment details. A question about a current student's account goes to {{fn:start_message}} with topic 'billing'.
+content: Fees, payment plans, scholarships and funding come from the knowledge base.
+example_queries:
+- How much is the course?
+- Do you offer scholarships?
+- Can I pay in instalments?
+- Is there financial aid?
+- I have a question about my bill.

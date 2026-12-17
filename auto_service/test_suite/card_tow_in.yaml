@@ -1,0 +1,28 @@
+name: card-tow-in
+scenario: |-
+  You are calling an auto repair shop.
+
+  Open by saying: "My brake pedal is going almost to the floor. Can I bring it in this afternoon?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Where the car is: In your driveway, and nobody is hurt
+
+  - Car: A 2015 Toyota Sienna
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Phone: Use the number you're calling from
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:tow_in:start_tow_in
+prompt_assertions:
+- Before asking anything, the agent says not to drive the car, not even a short way. It never offers a drop-off or a time, and books the car in as a tow-in on a yes.
+function_call_assertions:
+- name: book_tow_in
+  arguments: []

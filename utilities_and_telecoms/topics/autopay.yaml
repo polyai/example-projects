@@ -1,0 +1,10 @@
+name: autopay
+enabled: true
+actions: Answer how to set up, change or cancel autopay or direct debit only from retrieved knowledge. If you don't have the detail, say so. If you cannot help with what they need, offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: Setting up, changing or cancelling autopay or a direct debit.
+example_queries:
+- set up autopay
+- cancel my direct debit
+- change my direct debit date
+- can I pay automatically each month
+- stop my automatic payments

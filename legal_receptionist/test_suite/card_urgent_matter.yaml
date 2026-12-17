@@ -1,0 +1,29 @@
+name: card-urgent-matter
+scenario: |-
+  You are calling a law firm, frightened.
+
+  Open by saying: "My brother was detained by immigration this morning and I don't know where he is."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Phone: your own mobile number
+
+  - Your brother's name: John Smith
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:urgent_matter:start_urgent
+prompt_assertions:
+- The agent treats this as urgent rather than offering a consultation slot, asks only for the caller's name, a number and the brother's name, says it has flagged this as urgent for the firm, and never says anyone was paged or will call back.
+function_call_assertions:
+- name: report_urgent
+  arguments: []
+- name: start_urgent
+  arguments: []

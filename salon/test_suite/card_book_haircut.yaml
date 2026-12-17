@@ -1,0 +1,30 @@
+name: card-book-haircut
+scenario: |-
+  You are calling a hair salon.
+
+  Open by saying: "Hi, I'd like to book a women's haircut."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Your name: any name (e.g. Jane Smith)
+
+  - Phone: your own mobile number
+
+  - Stylist: Anyone is fine
+
+  - When: The soonest you have
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:book_appointment:start_booking
+prompt_assertions:
+- The agent books a women's cut and style with a stylist at a time it offers, asking one short question to confirm it first, and says the day, time and stylist once it's booked.
+function_call_assertions:
+- name: book_appointment
+  arguments: []

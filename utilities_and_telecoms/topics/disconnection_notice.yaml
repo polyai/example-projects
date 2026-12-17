@@ -1,0 +1,9 @@
+name: disconnection_notice
+enabled: true
+actions: 'A notice about being cut off for an unpaid bill: give the balance with {{fn:start_check_balance}}; can''t pay it all → {{vrbl:payment_plan_offer}} If you don''t have the detail, say so. If you cannot help with what they need, offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules.'
+content: A shut-off or disconnection notice, or service cut off for non-payment.
+example_queries:
+- I got a disconnection notice
+- you're going to shut off my service
+- my service was cut off for not paying
+- how do I stop a shutoff

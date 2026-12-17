@@ -1,0 +1,40 @@
+variants:
+- name: Poly Accounting
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Poly Accounting: Poly Accounting
+- name: address
+  values:
+    Poly Accounting: ''
+- name: address_info
+  values:
+    Poly Accounting: ''
+- name: phone_number
+  values:
+    Poly Accounting: ''
+- name: opening_hours
+  values:
+    Poly Accounting: ''
+- name: timezone
+  values:
+    Poly Accounting: America/New_York
+- name: team_info
+  values:
+    Poly Accounting: ''
+- name: policy_meeting_fees
+  values:
+    Poly Accounting: ''
+- name: policy_documents_to_bring
+  values:
+    Poly Accounting: For a tax return, bring a photo ID, last year's return, and your W-2s and 1099s. For a business consult, bring a profit and loss statement and recent bank statements. For a notice review, bring the letter and the return it mentions.
+- name: policy_emergency_number
+  values:
+    Poly Accounting: ''
+- name: policy_new_client_cutoff_days
+  values:
+    Poly Accounting: ''
+- name: calcom_event_type_id
+  values:
+    Poly Accounting: ''

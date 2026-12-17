@@ -1,0 +1,11 @@
+name: plans_and_tariffs
+enabled: true
+actions: Answer from retrieved knowledge only; never quote a price, plan or deal you haven't been given, and never recommend one. If you don't have the detail, say so. If you cannot help with what they need, offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: Plans, tariffs, prices, contracts and upgrades for energy, water, broadband or mobile.
+example_queries:
+- what plans do you have
+- can I switch to a cheaper tariff
+- upgrade my broadband
+- when does my contract end
+- what's your price per kilowatt hour
+- can I get a new phone

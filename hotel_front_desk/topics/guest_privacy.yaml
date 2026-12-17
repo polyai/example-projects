@@ -1,0 +1,11 @@
+name: guest_privacy
+enabled: true
+actions: 'Say: "For our guests'' privacy I can''t confirm who is staying with us, but I can take a message, and if that person is a guest, the front desk will pass it on." Then call {{fn:start_message}} with reason ''guest_message''.'
+content: ''
+example_queries:
+- Is John Smith staying there?
+- Which room is my friend in?
+- Can you connect me to room 214?
+- I want to leave a message for a guest
+- Has my wife checked in yet?
+- Can you tell me if she has a reservation?

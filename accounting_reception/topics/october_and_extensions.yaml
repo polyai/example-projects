@@ -1,0 +1,12 @@
+name: October and Extensions
+enabled: true
+actions: 'Answer only what was asked, with no view on penalties. Booking: {{fn:start_appointment}}; the tool applies the October rule.'
+content: |-
+  {{vrbl:october_rule_spoken}} An extension gave more time to file, not to pay.
+  Existing extension clients with new documents: take an urgent message for whoever handles extensions.
+example_queries:
+- I'm on extension, when can I come in?
+- Can you file my return before the October deadline?
+- I have new documents for my extended return
+- I'm a new client and my return is due tomorrow
+- Did my extension give me more time to pay?

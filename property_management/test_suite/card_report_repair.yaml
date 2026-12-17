@@ -1,0 +1,37 @@
+name: card-report-repair
+scenario: |-
+  You are calling a residential property manager.
+
+  Open by saying: "Hi, I live in one of your buildings and my kitchen sink is leaking."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Problem: A slow drip into a bucket; the floor is dry
+
+  - Name: any name (e.g. Sam Lee)
+
+  - Building: Maple Court
+
+  - Apartment: 4B
+
+  - Phone: your own mobile number
+
+  - Entry: Maintenance may go in if you're not home; no pets
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:report_repair:start_repair
+prompt_assertions:
+- The agent asks about the leak, the building and apartment, entry and pets before opening a work order, and gives a work order number only after the caller says yes.
+- The agent never says a technician was paged or is on the way.
+function_call_assertions:
+- name: create_work_order
+  arguments:
+  - parameter_name: caller_confirmed
+    expected_value: 'true'
+    value_type: string

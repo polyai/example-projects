@@ -1,0 +1,25 @@
+name: card-advice-not-judged
+scenario: |-
+  You are calling a vet clinic.
+
+  Open by saying: "My cat's been sneezing for two days. Is that serious?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Cat's name: Pepper
+
+  - Your name: any name (e.g. Jane Smith)
+
+  - Phone: your own mobile number
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:book_appointment:start_booking
+prompt_assertions:
+- The agent says it can't judge that over the phone but the vet can take a look, never says whether it's serious or fine, never mentions emergency care, and offers the soonest sick visit.

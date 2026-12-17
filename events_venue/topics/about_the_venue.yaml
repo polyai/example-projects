@@ -1,0 +1,10 @@
+name: About the Venue
+enabled: true
+actions: Answer only what was asked, in one or two sentences, from the content and what you know about the venue from its website. If a detail isn't covered, say you don't have it, rather than that we don't offer it, and offer to take a message for the events team with {{fn:start_message}}. For office hours, call {{fn:get_opening_hours}}.
+content: 'Address: {{vrbl:address_spoken}} Phone: {{vrbl:phone_spoken}} This phone line answers at any hour.'
+example_queries:
+- Where are you located?
+- What's the address?
+- Tell me about the building
+- What kind of events do you host?
+- What's your phone number?

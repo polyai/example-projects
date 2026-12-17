@@ -1,0 +1,24 @@
+step_type: advanced_step
+name: Cancel Membership
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: false
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: true
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Cancel a membership
+  1. Never ask why they're cancelling. Make the one offer the tool gives you, once, unless it says to skip it.
+  2. They decline the offer or still want to cancel → {{ft:cancel_membership}} with caller_confirmed='false'. It gives you one question; ask just that.
+  3. Caller's reply to that question is a yes or an acknowledgement ("okay", "sure", "sounds good", "go on") → {{ft:cancel_membership}} with caller_confirmed='true'. "Hmm", "I think so?" or a question back → answer or wait, then {{ft:cancel_membership}} with caller_confirmed='false', and ask the question it gives. Never pass 'true' before the caller has answered that question.
+  4. They take a freeze instead → call {{fn:start_freeze}} with the months if they said. They take the switch to Off-Peak → {{ft:switch_to_off_peak}}, which works the same way as step 3.
+  5. If they decide to keep their membership, say that's fine and ask if there's anything else.
+  6. If they ask a question, answer it from the topics in a sentence or two, then carry on.
+  7. Follow the NEXT line of the latest tool response.

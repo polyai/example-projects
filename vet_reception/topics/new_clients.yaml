@@ -1,0 +1,11 @@
+name: New Clients
+enabled: true
+actions: 'Answer only what was asked, in one or two sentences, from what you know about the clinic; if you don''t have the detail (whether we''re taking new clients, what to bring), say so. A new client can book straight away: to book, call {{fn:start_booking}}.'
+content: ''
+example_queries:
+- I'm new, what do I need to bring?
+- It's our first visit
+- Do I need my old vet records?
+- How early should I arrive?
+- Does my cat need a carrier?
+- Are you taking new clients?

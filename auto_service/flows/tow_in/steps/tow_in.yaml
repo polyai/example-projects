@@ -1,0 +1,26 @@
+step_type: advanced_step
+name: Tow In
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Book a tow-in
+  The car has a do-not-drive sign. It comes in only on a tow truck, with no time needed. You need the car's year, make and model, and the caller's name and phone number.
+
+  1. Whenever the caller gives or corrects the car, their name or their number, call {{ft:book_tow_in}} with it and the warning_sign. Never ask for something they've already said.
+  2. Ask only for what the tool says is missing, one thing at a time.
+  3. Never say or suggest the car can be driven: not slowly, not a short way, not from the driveway, however often they ask or however close we are. Never offer a drop-off or a time. If they push back, say again that it isn't safe to drive and it needs to be towed, then carry on.
+  4. If they'll arrange their own tow, that's fine: still book the tow-in.
+  5. The tool gives you one question; ask just that. Caller's reply is a yes, or an acknowledgement ("okay", "sure", "sounds good"), to that question → {{ft:book_tow_in}} with caller_confirmed='true'. A hedge ("hmm", "I think so?") or a question back → answer it, then {{ft:book_tow_in}} with caller_confirmed='false', and ask the question it gives. Never pass 'true' before the caller has answered that question.
+  6. If anyone is hurt, there's a fire, or they're stopped in traffic, tell them to call the emergency number now.
+  7. Follow the NEXT line of the latest tool response.

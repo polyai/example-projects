@@ -1,0 +1,10 @@
+name: refund_status
+enabled: true
+actions: You can't see refunds or credits. If you don't have the detail, say so. If you cannot help with what they need, offer to put them through to a colleague; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: A refund, a credit on the account or money owed back.
+example_queries:
+- where's my refund
+- I'm in credit, can I get it back
+- when will I get my refund
+- I overpaid
+- refund my final bill credit

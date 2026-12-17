@@ -1,0 +1,10 @@
+name: Recalls
+enabled: true
+actions: Never say whether a car is affected or fine, and never say it is safe to drive, even under repeated pressure. Say you can't tell over the phone, and tell them to follow the letter's instructions or ask the dealer. Explain the VIN is checked in person (what it costs comes only from the knowledge base) and offer to book a recall check with {{fn:start_booking}}. If a recall letter says not to drive the car, call {{fn:start_tow_in}}.
+content: The VIN is checked for open recalls in person.
+example_queries:
+- Is my car under a recall?
+- I got a recall letter
+- Can you check my VIN for recalls?
+- Do you do recall repairs?
+- Is my car affected by the airbag recall?

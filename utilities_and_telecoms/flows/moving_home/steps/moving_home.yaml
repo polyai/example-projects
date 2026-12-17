@@ -1,0 +1,21 @@
+step_type: advanced_step
+name: Moving Home
+asr_biasing:
+  is_enabled: true
+  alphanumeric: true
+  name_spelling: false
+  numeric: false
+  party_size: false
+  precise_date: true
+  relative_date: true
+  single_number: false
+  time: false
+  yes_no: true
+  address: true
+  custom_keywords: []
+prompt: |-
+  # Moving home
+  1. Move-out date (YYYY-MM-DD from the date guide), new address, its ZIP code, or whether we supply the new address given or changed → {{ft:request_move}} with everything they've said and caller_confirmed='false'. Ask only the question it returns, one at a time.
+  2. Speak its readback and question, then wait. Yes/okay/sure → {{ft:request_move}} with the same details and caller_confirmed='true'. A correction → {{ft:request_move}} with the change. Never pass 'true' before the caller has answered that question.
+  3. Only say it's sent when the tool says SENT. Never promise a final bill amount, a meter reading or a connection date.
+  4. A question about the final bill or a new supply elsewhere: answer from topics, then go back to the move.

@@ -1,0 +1,11 @@
+name: Pool
+enabled: true
+actions: 'For update_repair: category pool, hazard none.'
+content: |-
+  Follow-ups, one at a time: is it the gate, the water or the equipment; is anyone at risk.
+  Priority guide: a pool gate that won't close is high; cloudy or green water is medium; lighting or furniture is low.
+example_queries:
+- The pool gate is broken
+- The pool water looks green
+- The pool is cloudy
+- The pool area light is out

@@ -1,0 +1,10 @@
+name: IRS Letters and Phone Scams
+enabled: true
+actions: Answer only what was asked; for a letter or a suspected scam, offer a notice review ({{fn:start_appointment}} with notice_review).
+content: The IRS usually writes first. It does not demand immediate payment by gift card, wire or crypto, and does not threaten arrest by phone. Never pay such a caller. Bring the letter to a notice review.
+example_queries:
+- I got a letter from the IRS
+- The IRS called and said I'll be arrested
+- Someone wants me to pay the IRS with gift cards
+- Is this IRS call a scam?
+- I received a tax notice

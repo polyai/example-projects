@@ -1,0 +1,79 @@
+variants:
+- name: Poly Dental
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Poly Dental: Poly Dental
+- name: address
+  values:
+    Poly Dental: ''
+- name: address_info
+  values:
+    Poly Dental: ''
+- name: phone_number
+  values:
+    Poly Dental: ''
+- name: opening_hours
+  values:
+    Poly Dental: ''
+- name: timezone
+  values:
+    Poly Dental: America/New_York
+- name: website_url
+  values:
+    Poly Dental: ''
+- name: providers
+  values:
+    Poly Dental: ''
+- name: policy_booking_horizon_days
+  values:
+    Poly Dental: '21'
+- name: policy_same_day_appointments
+  values:
+    Poly Dental: ''
+- name: policy_appointment_types
+  values:
+    Poly Dental: ''
+- name: policy_new_customers_accepted
+  values:
+    Poly Dental: Yes, we're taking new patients.
+- name: policy_documents_to_bring
+  values:
+    Poly Dental: |-
+      a photo ID
+      your dental insurance card
+      a list of any medicines you take
+- name: policy_arrive_early
+  values:
+    Poly Dental: 15 minutes
+- name: policy_adult_present_required
+  values:
+    Poly Dental: a parent or guardian
+- name: policy_cancellation_notice
+  values:
+    Poly Dental: 24 hours
+- name: policy_cancellation_fee
+  values:
+    Poly Dental: $25
+- name: policy_late_arrival_grace
+  values:
+    Poly Dental: 15 minutes
+- name: policy_emergency_number
+  values:
+    Poly Dental: ''
+- name: policy_crisis_number
+  values:
+    Poly Dental: ''
+- name: policy_insurance_accepted
+  values:
+    Poly Dental: ''
+- name: policy_holiday_closures
+  values:
+    Poly Dental: |-
+      New Year's Day
+      Memorial Day
+      Independence Day
+      Labor Day
+      Thanksgiving Day
+      Christmas Day

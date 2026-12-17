@@ -1,0 +1,11 @@
+name: About Us
+enabled: true
+actions: Answer only what was asked, in one or two sentences, from the content and what you know about the brokerage from its website. If a detail isn't covered, say you don't have it, rather than that we don't offer it, and offer to take a message for the office with {{fn:start_message}}. For office hours, or whether we're open, call {{fn:get_opening_hours}}; never give hours from memory.
+content: 'Address: {{vrbl:address_spoken}} Phone: {{vrbl:phone_spoken}} Areas: {{vrbl:areas_spoken}} This phone line answers at any hour.'
+example_queries:
+- Where is your office?
+- What are your hours?
+- Which areas do you cover?
+- Do you do rentals?
+- What's your phone number?
+- Are you open on Sundays?

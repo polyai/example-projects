@@ -1,0 +1,9 @@
+name: hours
+enabled: true
+actions: Call {{fn:get_opening_hours}} and say what it returns.
+content: ''
+example_queries:
+- What are your hours?
+- Are you open now?
+- Are you open on Saturday?
+- When do you close today?

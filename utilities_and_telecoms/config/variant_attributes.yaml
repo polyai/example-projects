@@ -1,0 +1,66 @@
+variants:
+- name: Poly_Utilities
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Poly_Utilities: Poly Utilities
+- name: address
+  values:
+    Poly_Utilities: ''
+- name: address_info
+  values:
+    Poly_Utilities: ''
+- name: phone_number
+  values:
+    Poly_Utilities: ''
+- name: opening_hours
+  values:
+    Poly_Utilities: ''
+- name: timezone
+  values:
+    Poly_Utilities: America/New_York
+- name: website_url
+  values:
+    Poly_Utilities: ''
+- name: emergency_gas_phone_number
+  values:
+    Poly_Utilities: ''
+- name: emergency_power_phone_number
+  values:
+    Poly_Utilities: ''
+- name: postcode_label
+  values:
+    Poly_Utilities: ZIP code
+- name: policy_phone_payment_cap
+  values:
+    Poly_Utilities: $2,500
+- name: policy_payment_horizon_days
+  values:
+    Poly_Utilities: '30'
+- name: policy_phone_payment_methods
+  values:
+    Poly_Utilities: |-
+      card
+      bank account
+- name: policy_late_payment_fee
+  values:
+    Poly_Utilities: $25
+- name: policy_returned_payment_fee
+  values:
+    Poly_Utilities: $25
+- name: policy_payment_cutoff_time
+  values:
+    Poly_Utilities: 8 PM
+- name: policy_payment_plan_info
+  values:
+    Poly_Utilities: It's a plan to spread what you owe over time.
+- name: policy_move_horizon_days
+  values:
+    Poly_Utilities: '60'
+- name: policy_third_party_access
+  values:
+    Poly_Utilities: account holder only
+- name: policy_emergency_number
+  values:
+    Poly_Utilities: ''

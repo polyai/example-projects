@@ -1,0 +1,10 @@
+name: Opening Hours
+enabled: true
+actions: Call {{fn:get_opening_hours}} and say what it returns. Never give or guess a time yourself.
+content: ''
+example_queries:
+- What are your hours?
+- When are you open?
+- Are you open on Saturday?
+- What time do you close today?
+- Are you open now?

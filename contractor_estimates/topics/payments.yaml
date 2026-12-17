@@ -1,0 +1,9 @@
+name: Payments
+enabled: true
+actions: 'Never take card or bank details over the phone. Deposits and how payments work: only from the knowledge base. If the knowledge base doesn''t cover it, say you don''t have that detail; never guess. If that leaves them stuck, offer to take a message for the office with {{fn:start_message}}.'
+content: ''
+example_queries:
+- Do I need to pay a deposit?
+- Can I pay by card now?
+- How do payments work?
+- Can I give you my bank details?

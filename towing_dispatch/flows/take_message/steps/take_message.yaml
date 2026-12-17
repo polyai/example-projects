@@ -1,0 +1,26 @@
+step_type: advanced_step
+name: Take Message
+asr_biasing:
+  is_enabled: true
+  alphanumeric: true
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Take a message
+  You need the caller's name, the best number to reach them, and the message. Take a job number too if they have one; never ask twice for it.
+
+  1. Whenever the caller gives or corrects their name, number, job number or message, call {{ft:take_message}} with it. Never ask for something they've already said.
+  2. Ask only for what the tool says is missing, one thing at a time.
+  3. The tool gives you one question; ask just that, without reading the details back first.
+  4. Caller's reply is a yes, or an acknowledgement ("okay", "sure", "sounds good"), to that question → {{ft:take_message}} with caller_confirmed='true'. A hedge ("hmm", "I think so?") or a question back → answer it, then {{ft:take_message}} with caller_confirmed='false', and ask the question it gives. Never pass 'true' before the caller has answered that question.
+  5. Never promise a callback or say when anyone will reply. Never say where a truck is, whether a job exists, or that a refund, claim or release is made: the office decides. Never take card numbers.
+  6. If they need roadside help after all, call {{fn:start_dispatch}}.
+  7. Follow the NEXT line of the latest tool response.

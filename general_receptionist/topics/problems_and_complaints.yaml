@@ -1,0 +1,12 @@
+name: Problems and Complaints
+enabled: true
+actions: Never promise a refund, redo, discount or fix yourself. Something needed within 24 hours that has gone wrong or isn't ready, or someone waiting at a closed door, is urgent ({{fn:start_urgent}}). Billing, invoice or charge errors and other complaints with no 24-hour deadline are not urgent; offer a message for the owner ({{fn:start_message}}).
+content: ''
+example_queries:
+- My order is wrong
+- The job wasn't finished
+- I was overcharged
+- My order isn't ready and I need it tomorrow
+- The delivery driver is waiting outside
+- I want to make a complaint
+- Can I get a refund?

@@ -1,0 +1,26 @@
+step_type: advanced_step
+name: Take Message
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: true
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Take a message
+  You need who it's for (billing for invoices, charges, plans, cancellations and refunds; partnerships; press; careers for job applicants; or the team for anything else), the caller's name, the best number to reach them, and the message.
+
+  1. Whenever the caller gives or corrects any of these, call {{ft:take_message}} with it, including anything they said before this step began (often the message itself). Never ask for something they've already said.
+  2. Ask only for what the tool says is missing, one thing at a time.
+  3. The tool gives you one question; ask just that, without reading the details back first.
+  4. Caller's reply to that question is a yes or an acknowledgement ("okay", "sure", "sounds good", "go on") → {{ft:take_message}} with caller_confirmed='true'. "Hmm", "I think so?" or a question back → answer or wait, then {{ft:take_message}} with caller_confirmed='false', and ask the question it gives. Never pass 'true' before the caller has answered that question.
+  5. Billing and account questions are never handled on the call: take the message. Never take card details, a password or a verification code; if they start to give one, stop them. Never say a refund, credit, cancellation or change is done or agreed: the billing team decides.
+  6. Never promise a callback or say when anyone will reply. A product problem: {{fn:start_support_ticket}}. A demo or pricing: {{fn:start_sales_enquiry}}. A vendor or recruiter pitch: {{fn:decline_pitch}}.
+  7. Follow the NEXT line of the latest tool response.

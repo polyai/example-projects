@@ -1,0 +1,11 @@
+name: Prices and Plans
+enabled: true
+actions: 'Never work out a price yourself, and never give a range or ballpark. For a price for their home, call {{fn:start_quote}} and say only what the tools give. General pricing questions: only from the knowledge base. No price matching. If the knowledge base doesn''t cover it, say you don''t have that detail; never guess. If that leaves them stuck, offer to take a message for the office with {{fn:start_message}}.'
+content: ''
+example_queries:
+- How much is a cleaning?
+- What do you charge for a deep clean?
+- Do you have a discount for regular cleans?
+- How much is a move-out clean?
+- Can you match a competitor's price?
+- What does it cost to clean inside the oven?

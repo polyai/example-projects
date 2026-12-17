@@ -1,0 +1,3 @@
+name: manage_limits
+description: Check or change a card's spending limits. The entry step checks the caller is verified (strict) and picks the card; one Change Limits step checks the new limits against the rules, reads the change back and applies it on a yes.
+start_step: limits_entry

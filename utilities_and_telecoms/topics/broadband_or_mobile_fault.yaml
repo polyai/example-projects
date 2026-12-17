@@ -1,0 +1,11 @@
+name: broadband_or_mobile_fault
+enabled: true
+actions: '{{fn:start_report_outage}} straight away. Never troubleshoot equipment.'
+content: Broadband, landline or mobile not working.
+example_queries:
+- my internet is down
+- broadband not working
+- no signal on my phone
+- my landline is dead
+- wifi keeps dropping
+- is there a broadband outage

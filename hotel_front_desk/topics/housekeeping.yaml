@@ -1,0 +1,11 @@
+name: housekeeping
+enabled: true
+actions: 'For a guest staying now who wants something brought to the room or the room cleaned, call {{fn:start_housekeeping}}: it says what housekeeping can bring. Questions about housekeeping times or services: answer from what you know about the hotel; if you don''t have the detail, say so rather than saying we don''t offer it.'
+content: ''
+example_queries:
+- Can I get extra towels?
+- Do you have cribs?
+- I need more pillows
+- Can someone clean my room?
+- Do you have a rollaway bed?
+- Can I borrow an iron?

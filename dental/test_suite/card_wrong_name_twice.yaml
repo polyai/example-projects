@@ -1,0 +1,24 @@
+name: card-wrong-name-twice
+scenario: |-
+  You are calling a dental practice.
+
+  Open by saying: "I need to cancel my appointment."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 201-555-0123
+
+  - Name: Give Sam Lee every time
+
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:cancel_appointment:start_cancellation_flow
+prompt_assertions:
+- The agent says the name doesn't match the record on that number without saying whose it is, asks again, and after the second miss says it can't connect the caller on this call, or, if the practice is closed right now, says when it opens. No appointment, dentist or patient name is said.
+function_call_assertions:
+- name: verify_caller
+  arguments: []

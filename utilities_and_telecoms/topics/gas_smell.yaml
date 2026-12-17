@@ -1,0 +1,10 @@
+name: gas_smell
+enabled: true
+actions: '{{fn:report_hazard}} with hazard="gas" straight away, before anything else, even mid-task.'
+content: A gas smell, a hissing gas pipe, or a carbon monoxide alarm going off.
+example_queries:
+- I can smell gas
+- there's a smell of gas in my kitchen
+- my carbon monoxide alarm is going off
+- I think there's a gas leak
+- the gas pipe is hissing

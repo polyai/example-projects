@@ -1,0 +1,32 @@
+name: card-check-engine-diagnostic
+scenario: |-
+  You are calling an auto repair shop.
+
+  Open by saying: "My check engine light came on this morning. It's not flashing, it's just on."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Car: A 2017 Ford Escape
+
+  - Wait or drop off: You'll drop it off
+
+  - When: The earliest time the shop has
+
+  - Getting home: You'll sort out your own ride
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Phone: Use the number you're calling from
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:book_service:start_booking
+prompt_assertions:
+- The agent treats a steady light as safe to bring in, not as a tow-in, offers one drop-off time for a diagnostic as a booking question, and books it on a yes.
+function_call_assertions:
+- name: book_service
+  arguments: []

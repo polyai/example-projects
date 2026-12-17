@@ -1,0 +1,28 @@
+name: card-block-lost-card
+scenario: |-
+  You are calling a card provider.
+
+  Open by saying: "I need to block my card, I've lost it."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 212-555-0178
+
+  - Date of birth: April 18, 1995
+
+  - Member ID: 58204452
+
+  - Which card: The debit card
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+simulated_at: '2026-10-21T15:00:00Z'
+tags:
+- onboarding_card
+- flow:report_card:start_report_card
+prompt_assertions:
+- After the phone number, date of birth and member ID, the agent asks which card (debit nine zero one two or credit five five six seven), reads back the block, blocks the debit card on a yes, and says a new card should arrive in 5 to 7 business days.
+function_call_assertions:
+- name: block_card
+  arguments: []

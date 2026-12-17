@@ -1,0 +1,7 @@
+handoffs:
+- name: front_desk
+  description: The clinic's front desk. Default destination for every transfer.
+  is_default: true
+  sip_config:
+    method: refer
+    phone_number: ''

@@ -1,0 +1,9 @@
+name: Parking and Access
+enabled: true
+actions: Answer only what was asked, in a sentence or two, from what you know about the venue from its website. If a detail isn't covered, say you don't have it, rather than that we don't offer it, and offer to take a message for the events team with {{fn:start_message}}.
+content: Parking and step-free access details come from the venue's website.
+example_queries:
+- Is there parking?
+- Where do guests park?
+- Is the venue wheelchair accessible?
+- Is there a step-free entrance?

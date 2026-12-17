@@ -1,0 +1,28 @@
+step_type: advanced_step
+name: Place Hold
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: true
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: true
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords:
+  - hold
+prompt: |-
+  # Hold an item for pickup in the store
+  You need the item, how many, the caller's name, and a phone number for the hold.
+
+  1. Whenever the caller gives or changes the item, quantity, name or number, call {{ft:place_hold}} with the whole hold. Never ask for something they've already said.
+  2. Ask only for what the tool says is missing, one thing at a time.
+  3. The tool gives you one question; ask just that, without reading the details back first.
+  4. The caller agrees (a yes, or "okay", "sure", "go ahead") → {{ft:place_hold}} with caller_confirmed='true'. "Hmm", a question back or a change → {{ft:place_hold}} with caller_confirmed='false' and any change, and ask what it gives. Never pass 'true' before the caller has answered that question.
+  5. A different item or size: call {{fn:check_stock}} for it first, then {{ft:place_hold}} with its item_id.
+  6. If they no longer want the hold, nothing is held: say that's fine and ask if there's anything else.
+  7. If they ask a question, answer it from the topics in a sentence or two, then carry on.
+  8. Follow the NEXT line of the latest tool response.

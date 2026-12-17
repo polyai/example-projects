@@ -1,0 +1,34 @@
+variants:
+- name: Poly Realty
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Poly Realty: Poly Realty
+- name: address
+  values:
+    Poly Realty: ''
+- name: address_info
+  values:
+    Poly Realty: ''
+- name: phone_number
+  values:
+    Poly Realty: ''
+- name: opening_hours
+  values:
+    Poly Realty: ''
+- name: timezone
+  values:
+    Poly Realty: America/Denver
+- name: areas_served
+  values:
+    Poly Realty: ''
+- name: policy_booking_horizon_days
+  values:
+    Poly Realty: '14'
+- name: policy_valuation_visit_free
+  values:
+    Poly Realty: 'yes'
+- name: policy_emergency_number
+  values:
+    Poly Realty: ''

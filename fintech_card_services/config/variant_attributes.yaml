@@ -1,0 +1,55 @@
+variants:
+- name: Default
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Default: Poly Card
+- name: phone_number
+  values:
+    Default: ''
+- name: opening_hours
+  values:
+    Default: ''
+- name: timezone
+  values:
+    Default: America/New_York
+- name: website_url
+  values:
+    Default: ''
+- name: fraud_phone_number
+  values:
+    Default: ''
+- name: policy_daily_spend_range
+  values:
+    Default: $100 - $25,000
+- name: policy_purchase_spend_range
+  values:
+    Default: $50 - $10,000
+- name: policy_contactless_cap
+  values:
+    Default: $250
+- name: policy_dispute_window_days
+  values:
+    Default: '60'
+- name: policy_pending_clear_days
+  values:
+    Default: '3'
+- name: policy_replacement_card_info
+  values:
+    Default: 5 to 7 business days
+- name: policy_foreign_transaction_fee
+  values:
+    Default: 2.5%
+- name: policy_travel_notice_required
+  values:
+    Default: 'No'
+- name: policy_fraud_line_hours
+  values:
+    Default: 24/7
+- name: policy_services_not_offered
+  values:
+    Default: Account credit limit changes
+- name: policy_third_party_access
+  values:
+    Default: the account holder

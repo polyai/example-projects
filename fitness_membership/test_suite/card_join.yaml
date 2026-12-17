@@ -1,0 +1,28 @@
+name: card-join
+scenario: |-
+  You are calling a gym.
+
+  Open by saying: "I'd like to sign up for a membership."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Plan: Anytime
+
+  - Name: any name (e.g. Sam Rivera)
+
+  - Phone: your own mobile number
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:join_plan:start_join
+- flow:take_message:start_join
+prompt_assertions:
+- The agent doesn't take card details; it offers to pass the caller's details to the club team, who'll help them join, takes the name and number, and leaves the message on a yes.
+function_call_assertions:
+- name: take_message
+  arguments: []

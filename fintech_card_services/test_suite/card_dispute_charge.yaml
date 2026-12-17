@@ -1,0 +1,28 @@
+name: card-dispute-charge
+scenario: |-
+  You are calling a card provider.
+
+  Open by saying: "There's a charge on my card I didn't make."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 201-555-0123
+
+  - Date of birth: November 3, 1988
+
+  - Member ID: 58204417
+
+  - Which charge: About $350 from Lagos
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+simulated_at: '2026-10-21T15:00:00Z'
+tags:
+- onboarding_card
+- flow:dispute_transaction:start_dispute
+prompt_assertions:
+- After the check, the agent asks which charge, reads back $347.82 at Unknown Merchant in Lagos on the debit card, raises the dispute on a yes, gives a reference and offers to block the card.
+function_call_assertions:
+- name: file_dispute
+  arguments: []

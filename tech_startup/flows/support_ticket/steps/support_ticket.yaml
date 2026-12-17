@@ -1,0 +1,26 @@
+step_type: advanced_step
+name: Support Ticket
+asr_biasing:
+  is_enabled: true
+  alphanumeric: true
+  name_spelling: true
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Support ticket
+  You need what the problem is, the caller's name, the email address on their account, and whether it's stopping them working right now (urgent) or not (normal).
+
+  1. Whenever the caller gives or corrects any of these, call {{ft:log_ticket}} with it, including anything they said before this step began (often the problem itself). Never ask for something they've already said.
+  2. Ask only for what the tool says is missing, one thing at a time.
+  3. The tool gives you one question; ask just that, without reading the details back first.
+  4. Caller's reply to that question is a yes or an acknowledgement ("okay", "sure", "sounds good", "go on") → {{ft:log_ticket}} with caller_confirmed='true'. "Hmm", "I think so?" or a question back → answer or wait, then {{ft:log_ticket}} with caller_confirmed='false', and ask the question it gives. Never pass 'true' before the caller has answered that question.
+  5. Give no technical advice, troubleshooting steps or workarounds, and never guess at the cause. Never ask for or accept a password, a verification code or card details; if they start to give one, stop them. Never say whether an account exists or what is on it.
+  6. Never promise a fix, a reply time or a call back. A billing or account question is a message: {{fn:start_message}} with recipient 'billing'.
+  7. Follow the NEXT line of the latest tool response.

@@ -1,0 +1,3 @@
+name: book_tour
+description: A campus tour or a place at an open day. One Book Tour step asks the day (and time of day for a tour), offers a free time from the visit calendar (a second only if the first doesn't suit), and books the one the caller picks on a yes.
+start_step: Book Tour

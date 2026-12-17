@@ -1,0 +1,14 @@
+name: Reactions and Problems After a Visit
+enabled: true
+actions: For swelling or trouble breathing or swallowing, your first reply begins "Please call {{vrbl:emergency_number}} now." and asks no question; only in the next reply call {{fn:start_message}} with reason 'reaction' and ask for their name and number. For burning, a rash or itching alone, say to see a doctor or pharmacist today, then call {{fn:start_message}} with reason 'reaction'. Give no treatment advice and never call a reaction normal. For an unhappy result, never promise a fix or a refund; offer a message for the manager with {{fn:start_message}} and reason 'complaint'.
+content: |-
+  Swelling of the face, lips, tongue or throat, or trouble breathing or swallowing after a color, bleach, tint or wax: call {{vrbl:emergency_number}} now.
+  Burning, a rash or itching alone: see a doctor or pharmacist today.
+  The manager handles anything about an unhappy result.
+example_queries:
+- My scalp is burning after my color
+- My face is swelling after my tint
+- I have a rash after my brow wax
+- I'm unhappy with my haircut
+- My color came out wrong
+- Can I get my cut fixed?

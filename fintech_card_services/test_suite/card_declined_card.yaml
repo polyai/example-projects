@@ -1,0 +1,25 @@
+name: card-declined-card
+scenario: |-
+  You are calling a card provider.
+
+  Open by saying: "My card got declined at the shop just now."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 201-555-0123
+
+  - Date of birth: November 3, 1988
+
+  - Member ID: 58204417
+
+  - Which card: The credit card
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+simulated_at: '2026-10-21T15:00:00Z'
+tags:
+- onboarding_card
+- flow:check_cards:start_check_cards
+prompt_assertions:
+- After the check, the agent says the credit card hasn't been activated yet, which is why it was declined, and offers to activate it.

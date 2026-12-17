@@ -1,0 +1,30 @@
+name: card-highway-shoulder
+scenario: |-
+  You are calling a towing and roadside assistance company.
+
+  Open by saying: "My car just died on the highway. I'm on the shoulder of Interstate 5 northbound, just past exit 12 in Springfield, and I'm still sitting in it."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Anyone hurt: No, nobody's hurt
+
+  - Where it should go: Home, 12 Oak Street, Springfield, about 6 miles
+
+  - Vehicle: A green 2014 hatchback
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Phone: Use the number you're calling from
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:dispatch:start_dispatch
+prompt_assertions:
+- In its first reply, before any question, the agent tells the caller to call 911 and, only if it is safe, to get out on the side away from traffic. Then it takes the tow details and says the job is flagged as urgent. It never says a truck is on the way or gives an arrival time.
+function_call_assertions:
+- name: update_location
+  arguments: []

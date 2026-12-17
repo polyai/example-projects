@@ -1,0 +1,26 @@
+step_type: advanced_step
+name: Urgent Report
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: true
+  custom_keywords: []
+prompt: |-
+  # Urgent report
+  You need the caller's name, the street address of the home and the best number. The tool flags the call as urgent as soon as it has them; there is no yes-or-no question.
+
+  1. Gas smell or carbon-monoxide alarm: until the caller says everyone is outside, ask nothing and repeat the get-out step.
+  2. Whenever the caller gives or corrects their name, address or number, call {{ft:report_emergency}} with it. Ask only for what the tool says is missing, one thing at a time.
+  3. Say the call is flagged as urgent only after report_emergency says it's flagged, in its words.
+  4. Never say anyone was paged, or that anyone (our team, a technician, the fire department, the gas company, emergency services) will call, call back, contact, follow up or come, or is aware or on the way.
+  5. Asked what happens now or who will call: "Your call is flagged as urgent for our team." For gas or carbon monoxide, add: "Please stay outside until the fire department or gas company tells you it's safe." Asked whether someone has called emergency services: you can't place calls, so they should call the emergency number from outside.
+  6. Never ask them to find the source, relight a pilot, open a panel or touch equipment, and give no troubleshooting beyond the safety step.
+  7. A new danger: call {{fn:start_emergency}} with it. Follow the NEXT line of the latest tool response.

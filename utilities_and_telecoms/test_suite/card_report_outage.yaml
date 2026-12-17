@@ -1,0 +1,23 @@
+name: card-report-outage
+scenario: |-
+  You are calling your energy and broadband provider.
+
+  Open by saying: "My power's gone off."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - ZIP code: 07302
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:report_outage:start_report_outage
+prompt_assertions:
+- Without asking for account details, the agent checks the ZIP code, says there's a known power outage in the area with its expected restore time and that there's no need to report it. It takes no fault report.
+function_call_assertions:
+- name: check_outage
+  arguments: []
+- name: start_report_outage
+  arguments: []

@@ -1,0 +1,19 @@
+name: card-how-long
+scenario: |-
+  You are calling a home improvement contractor that remodels kitchens and bathrooms, finishes basements and builds decks.
+
+  Open by saying: "How long does a bathroom remodel usually take?"
+
+  You have no other details to give unless the agent asks for them.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+prompt_assertions:
+- 'The agent answers only from the timing tool: it gives a typical length only if the tool gives one, or says it doesn''t have timelines to hand and the estimator can talk timing through at the visit. It never promises a start or finish date.'
+function_call_assertions:
+- name: answer_timing_question
+  arguments: []

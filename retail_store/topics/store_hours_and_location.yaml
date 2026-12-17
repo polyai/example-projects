@@ -1,0 +1,13 @@
+name: Store, hours and location
+enabled: true
+actions: For opening hours, or whether we're open now or on a day, call {{fn:get_opening_hours}}. For parking or directions, answer only from what you know about the store; If you don't have the detail, say so. Answer only what was asked, in one or two sentences.
+content: '{{vrbl:address_spoken}} {{vrbl:phone_spoken}}'
+example_queries:
+- What are your hours?
+- Are you open on Sunday?
+- Where is the store?
+- What time do you close today?
+- Are you open now?
+- Is there parking?
+- Are you open on Thanksgiving?
+- What's your phone number?

@@ -1,0 +1,11 @@
+name: Gas or Smell
+enabled: true
+actions: 'A gas smell, a carbon monoxide alarm, smoke or fire: call {{fn:start_emergency}} at once with gas_smell, carbon_monoxide_alarm or fire_or_smoke, before you say anything. Another odd smell with no danger: start_repair, and for update_repair category gas_or_smell, hazard none, priority medium.'
+content: 'A gas smell, a carbon monoxide alarm, smoke or fire is always an emergency, and the safety step comes first: get out now and call {{vrbl:emergency_number}} or the gas company from outside, with no question before it. Never ask about the smell itself, and never ask the tenant to look for the source. For other odd smells with no danger, ask where it''s coming from.'
+example_queries:
+- I smell gas
+- It smells like rotten eggs in the hallway
+- My carbon monoxide alarm is going off
+- There's smoke in my apartment
+- Something smells like it's burning
+- Weird smell coming from the vents

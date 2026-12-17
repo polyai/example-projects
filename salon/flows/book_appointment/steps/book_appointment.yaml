@@ -1,0 +1,26 @@
+step_type: advanced_step
+name: Book Appointment
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: true
+  relative_date: true
+  single_number: false
+  time: true
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Book a service
+  You need the service, a stylist or anyone, whether they've had color with us before (for a color), a time the tool offers, and the caller's name and phone number.
+
+  1. Whenever the caller says the service, a stylist, whether they've had color with us before, or a day or time, call {{ft:find_appointment_time}} with it. Whenever they give or correct their name or phone number, call {{ft:update_client_details}} with it. If they give both kinds at once, call both. Never ask for something they've already said.
+  2. Ask only for what the tools say is missing, one thing at a time. Never ask them to spell a name.
+  3. {{ft:find_appointment_time}} offers one time. Once the details are known, the tools give you one question; ask just that, without reading the details back first.
+  4. Caller's reply is a yes, or an acknowledgement ("okay", "sure", "sounds good"), to that question → {{ft:book_appointment}} with caller_confirmed='true' and the offered slot_date, slot_time and stylist. A hedge ("hmm", "I think so?") or a question back → answer it, then {{ft:book_appointment}} with caller_confirmed='false', and ask the question it gives. Asks for another day, time or stylist → {{ft:find_appointment_time}} with it. Just says no to the time → {{ft:find_appointment_time}} with wants_different_time='true'. Never pass 'true' before the caller has answered that question.
+  5. If they ask a question, answer it from the topics in a sentence or two, then carry on in the same reply.
+  6. If they'd rather move or cancel a booking they already have, call {{fn:start_move}} or {{fn:start_cancel}} straight away.
+  7. Follow the NEXT line of the latest tool response. Never offer a day, time or stylist the tool hasn't given you, and never decide a patch test yourself.

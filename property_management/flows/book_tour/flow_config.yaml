@@ -1,0 +1,3 @@
+name: book_tour
+description: A tour of the community. One Book Tour step asks the day and time of day, offers two free times from the tour calendar, and books the one the caller picks once they agree.
+start_step: Book Tour

@@ -1,0 +1,3 @@
+name: take_message
+description: Take a message for the store team (a special order, a product question, a message for staff, a complaint, a person or manager request, anything else), or flag a product that hurt someone as urgent. One Take Message step collects the name, number and message; take_message saves it on a clear yes. Nobody is promised a callback or a reply time.
+start_step: Take Message

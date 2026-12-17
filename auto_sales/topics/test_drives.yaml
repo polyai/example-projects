@@ -1,0 +1,10 @@
+name: Test Drives
+enabled: true
+actions: Answer only what was asked. To book, call {{fn:start_appointment}} with appointment_type=test_drive and the stock number; offer only times the tools return.
+content: '**Test drives:** {{vrbl:test_drive_spoken}}'
+example_queries:
+- Can I test drive it?
+- How long is a test drive?
+- What do I need for a test drive?
+- When can I come in to drive it?
+- Do I need a license?

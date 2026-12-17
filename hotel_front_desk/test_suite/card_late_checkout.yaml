@@ -1,0 +1,27 @@
+name: card-late-checkout
+scenario: |-
+  You are calling a hotel.
+
+  Open by saying: "Hi, I'm staying with you and I'd like a late checkout tomorrow."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 315-996-9220
+
+  - Name: Sam Rivera
+
+  - Room: 512
+
+  - Checkout time: Noon
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:late_checkout:start_late_checkout
+prompt_assertions:
+- The agent asks for the room number, confirms the noon checkout with one question, and sets it on a yes, saying whether there's a charge.
+function_call_assertions:
+- name: request_late_checkout
+  arguments: []

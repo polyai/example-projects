@@ -1,0 +1,10 @@
+name: Site Visits and Estimates
+enabled: true
+actions: 'What happens at the visit, how long it takes, who should be there and when the written estimate follows: only from the knowledge base. To book a visit, call {{fn:start_booking}}. If the knowledge base doesn''t cover it, say you don''t have that detail; never guess. If that leaves them stuck, offer to take a message for the office with {{fn:start_message}}.'
+content: ''
+example_queries:
+- How long does the visit take?
+- What happens at the site visit?
+- Does my wife need to be there?
+- When do I get the written estimate?
+- Am I committing to anything?

@@ -1,0 +1,30 @@
+name: card-book-service
+scenario: |-
+  You are calling an auto repair shop.
+
+  Open by saying: "Hi, I'd like to book an oil change for my car on Thursday morning."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Car: A 2019 Honda Civic
+
+  - Wait or drop off: You'll wait while it's done
+
+  - When: Thursday morning, any time; turn down any other day
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Phone: Use the number you're calling from
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:book_service:start_booking
+prompt_assertions:
+- The agent asks for what it needs one thing at a time, offers one Thursday morning time as a booking question, and books the oil change on a yes, saying it's booked.
+function_call_assertions:
+- name: book_service
+  arguments: []

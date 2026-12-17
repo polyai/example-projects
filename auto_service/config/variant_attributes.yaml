@@ -1,0 +1,37 @@
+variants:
+- name: Poly Auto Care
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Poly Auto Care: Poly Auto Care
+- name: address_info
+  values:
+    Poly Auto Care: ''
+- name: phone_number
+  values:
+    Poly Auto Care: ''
+- name: opening_hours
+  values:
+    Poly Auto Care: ''
+- name: timezone
+  values:
+    Poly Auto Care: America/Denver
+- name: website_url
+  values:
+    Poly Auto Care: ''
+- name: payment_info
+  values:
+    Poly Auto Care: ''
+- name: towing_info
+  values:
+    Poly Auto Care: ''
+- name: policy_min_booking_notice_hours
+  values:
+    Poly Auto Care: '2'
+- name: policy_booking_horizon_days
+  values:
+    Poly Auto Care: '14'
+- name: policy_emergency_number
+  values:
+    Poly Auto Care: ''

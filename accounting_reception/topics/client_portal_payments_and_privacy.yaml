@@ -1,0 +1,10 @@
+name: Client Portal Payments and Privacy
+enabled: true
+actions: Answer only what was asked, from what you know about the firm. Do not read a web address aloud; say "our website". If the caller starts giving a Social Security, ITIN, bank or card number, call {{fn:stop_sensitive_number}} at once. A question about a specific invoice is a message ({{fn:start_message}}).
+content: Social Security, ITIN, bank and card numbers are never taken by phone.
+example_queries:
+- How do I upload my documents?
+- How do I pay my invoice?
+- Where's the client portal?
+- Can I give you my Social Security number?
+- Is my information safe?

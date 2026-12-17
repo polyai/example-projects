@@ -1,0 +1,11 @@
+name: About Us
+enabled: true
+actions: Answer only what was asked, from what you know about the business. If you don't have the detail, say so; for someone thinking of buying, offer to pass their details to the sales team ({{fn:start_sales_enquiry}}), otherwise offer a message ({{fn:start_message}}). Never give out a team member's cell number or email, or say whether anyone is in.
+content: This line is a virtual assistant, not a person.
+example_queries:
+- What does your company do?
+- What does your product do?
+- Who are your customers?
+- Who's the founder?
+- Is the CEO in today?
+- Who am I talking to?

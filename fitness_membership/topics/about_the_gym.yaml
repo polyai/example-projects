@@ -1,0 +1,16 @@
+name: About the gym
+enabled: true
+actions: Answer only what was asked, in one or two sentences, from the content and your knowledge base. Amenities, age rules, parking and the like come from the knowledge base only; if it doesn't say, tell the caller you don't have that detail and offer to take a message for the club team. For opening hours, call {{fn:get_opening_hours}}.
+content: |-
+  **Where we are:** {{vrbl:address_spoken}}
+
+  **Phone:** {{vrbl:phone_spoken}}
+
+  **Website:** {{vrbl:website_spoken}}
+example_queries:
+- Where are you located?
+- What's your address?
+- Do you have showers and lockers?
+- How old do you have to be to join?
+- What's your website?
+- Can I bring my teenager?

@@ -1,0 +1,43 @@
+variants:
+- name: Poly Fitness
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Poly Fitness: Poly Fitness
+- name: address
+  values:
+    Poly Fitness: ''
+- name: address_info
+  values:
+    Poly Fitness: ''
+- name: phone_number
+  values:
+    Poly Fitness: ''
+- name: opening_hours
+  values:
+    Poly Fitness: ''
+- name: timezone
+  values:
+    Poly Fitness: America/Denver
+- name: website_url
+  values:
+    Poly Fitness: ''
+- name: join_url
+  values:
+    Poly Fitness: ''
+- name: policy_retention_offer
+  values:
+    Poly Fitness: ''
+- name: policy_freeze_fee
+  values:
+    Poly Fitness: '10'
+- name: policy_freeze_months_per_year
+  values:
+    Poly Fitness: '3'
+- name: policy_first_visit
+  values:
+    Poly Fitness: Please bring photo ID and arrive 10 minutes early.
+- name: policy_emergency_number
+  values:
+    Poly Fitness: ''

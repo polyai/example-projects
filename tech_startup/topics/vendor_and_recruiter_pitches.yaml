@@ -1,0 +1,10 @@
+name: Vendor and Recruiter Pitches
+enabled: true
+actions: Someone selling the business a product or service, or a recruiter offering candidates, gets {{fn:decline_pitch}}. If it isn't clear, ask once whether they're calling about using our product or to offer us a service. Prospects, customers, partners, press and job applicants are never pitches.
+content: ''
+example_queries:
+- I'd like to show you our lead generation service
+- We help startups with outsourced development
+- I'm a recruiter with great engineering candidates
+- Can I speak to whoever handles your marketing spend?
+- I'm calling about advertising opportunities

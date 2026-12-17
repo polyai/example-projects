@@ -1,0 +1,3 @@
+name: urgent_report
+description: Flag an urgent report - a gas smell, an injury, a crash with the truck, or a crew that's late or hasn't arrived today. A danger gets the safety step and is flagged at once by start_urgent, with no questions; a late crew is flagged by report_urgent once there's a name and number. There is no yes-or-no question. Alerts are not connected, so nobody is promised a call.
+start_step: Urgent Report

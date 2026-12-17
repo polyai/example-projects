@@ -1,0 +1,12 @@
+name: replacement_card
+enabled: true
+actions: 'Damaged or expired → the team orders it: say "Of course." and hand the call off. If they haven''t said why, ask whether it''s lost or stolen, or damaged or expired.'
+content: |-
+  {{vrbl:replacement_note}}
+  A replacement always goes to the address on file; changing the address is the team's job.
+example_queries:
+- I need a new card
+- order a replacement card
+- my card is damaged
+- my card expired
+- can I get a new card

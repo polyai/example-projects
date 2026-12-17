@@ -1,0 +1,12 @@
+name: Services and Prices
+enabled: true
+actions: Give a price or guarantee only if your knowledge base states it; never a ballpark figure, an estimate or a discount. If it isn't covered, say you don't have that price and offer to book a diagnostic or take a message. If the caller wants to book, call {{fn:start_booking}}.
+content: 'Waiting is only for jobs under an hour: oil change, tire rotation, brake inspection, battery test and recall check. Everything else is a drop-off.'
+example_queries:
+- How much is an oil change?
+- What does a tire rotation cost?
+- How much for an alignment?
+- Can I wait while you do it?
+- What's your warranty?
+- How much to fix my transmission?
+- Do you charge for diagnostics?

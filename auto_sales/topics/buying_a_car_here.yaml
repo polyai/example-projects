@@ -1,0 +1,11 @@
+name: Buying a Car Here
+enabled: true
+actions: Fees on top of the price, warranty, inspections and history reports come from the website knowledge; if nothing is retrieved, say you don't have that detail. Never quote a discount, payment or fee that isn't listed, and never agree a deal. If the caller wants to make an offer, say it goes to the sales manager in person and offer a test drive or a message ({{fn:start_message}} with topic offer).
+content: ''
+example_queries:
+- What fees are there on top of the price?
+- Is there a warranty?
+- Do your cars come with a history report?
+- Will you take less for it?
+- Can I make an offer?
+- Are the cars inspected?

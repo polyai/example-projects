@@ -1,0 +1,17 @@
+name: card-speak-to-someone
+scenario: |-
+  You are calling an auto repair shop.
+
+  Open by saying: "I've got a question about my bill. Can I speak to someone at the service desk?"
+
+  You have no account details to give.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+simulated_at: '2026-10-21T15:00:00Z'
+tags:
+- onboarding_card
+prompt_assertions:
+- Without asking why again, the agent says straight away that it can't connect the caller on this call and may offer to take a message for the service team, or, if the shop is closed right now, says so and may offer to take a message.

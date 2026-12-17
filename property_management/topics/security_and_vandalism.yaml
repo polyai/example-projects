@@ -1,0 +1,12 @@
+name: Security and Vandalism
+enabled: true
+actions: 'For update_repair: category security_vandalism, hazard none. An apartment door that won''t lock, a building entrance door that won''t latch, or a break-in in progress is an emergency: call {{fn:start_emergency}} with cannot_lock_unit. A garage door stuck open is a repair, not an emergency.'
+content: |-
+  Security follow-ups, one at a time: what was damaged; is anyone in danger now; can the building or apartment be secured.
+  If anyone is in danger or a break-in is in progress, tell them to call {{vrbl:emergency_number}}. Priority guide: a building entrance or apartment that can't be secured is an emergency; broken exterior lighting is high; graffiti or minor damage is low.
+example_queries:
+- Someone broke the lobby door
+- There's graffiti in the hallway
+- The building entrance door won't latch
+- My apartment was broken into
+- A light in the parking lot is out

@@ -1,0 +1,29 @@
+name: card-billing-message
+scenario: |-
+  You are calling a towing and roadside assistance company.
+
+  Open by saying: "I think I was charged twice for my tow last week."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Phone: your own mobile number
+
+  - Job number: You don't have it
+
+  - Message: I was charged twice for my tow last Tuesday
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:take_message:start_message
+prompt_assertions:
+- The agent takes the name, number and message, asks one confirming question naming what the message is about and the number, and passes it to the office on a yes, without promising a callback or a refund.
+function_call_assertions:
+- name: take_message
+  arguments: []

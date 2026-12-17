@@ -1,0 +1,3 @@
+name: urgent
+description: An urgent flag for the owner - danger at or near the premises, something needed within 24 hours that has gone wrong or isn't ready, or someone waiting at a closed door. One Flag Urgent step collects the name, number and what's wrong. Danger is flagged at once after the safety line; anything else is flagged on a yes. Alerts are not connected, so nobody is promised a call or a fix.
+start_step: Flag Urgent

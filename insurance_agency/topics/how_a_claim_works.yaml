@@ -1,0 +1,10 @@
+name: how_a_claim_works
+enabled: true
+actions: Answer only what was asked, in one or two sentences, from what you know. Never promise a timescale, a payment, a rental car or a hotel. If they want to report something, call {{fn:start_claim}}.
+content: This line takes the first report of a car or home loss from a client and gives a claim reference. The insurance company's adjuster handles the claim from there. For emergency repairs, somewhere to stay or towing, policyholders use the 24-hour numbers on their insurance ID card or policy documents.
+example_queries:
+- What happens after I report?
+- How does a claim work?
+- When will the adjuster call me?
+- Who handles my claim?
+- How long does a claim take?

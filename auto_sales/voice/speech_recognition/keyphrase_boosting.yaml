@@ -1,0 +1,19 @@
+keyphrases:
+- keyphrase: 'yes'
+  level: maximum
+- keyphrase: 'no'
+  level: maximum
+- keyphrase: test drive
+  level: boosted
+- keyphrase: trade-in
+  level: boosted
+- keyphrase: appraisal
+  level: boosted
+- keyphrase: stock number
+  level: boosted
+- keyphrase: deposit
+  level: boosted
+- keyphrase: minivan
+  level: boosted
+- keyphrase: pickup
+  level: boosted

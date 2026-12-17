@@ -1,0 +1,12 @@
+name: Prices and Catering
+enabled: true
+actions: Answer only what was asked, from what you know about the venue from its website, with any "from", "up to" or condition that goes with a price. Never estimate, quote or work out a price yourself, and never offer a discount, package or deal. Every time the caller asks for a discount or lower price, call {{fn:record_discount_request}} first and say only what it allows. If a price or detail isn't covered, say you don't have it and offer to take a message for the events team with {{fn:start_message}}.
+content: Rental rates, packages, catering and bar prices come only from the venue's website or the events team.
+example_queries:
+- How much does it cost?
+- What's the rental fee on a Saturday?
+- Do you do catering?
+- How much is the bar per person?
+- Can I bring my own caterer?
+- Can I get a discount?
+- Do you have packages?

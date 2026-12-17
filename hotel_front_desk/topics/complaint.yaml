@@ -1,0 +1,9 @@
+name: complaint
+enabled: true
+actions: Say you're sorry to hear it, once. Offer to take a message for the front desk manager ({{fn:start_message}} with reason 'other') or to put them through, whichever they prefer; if they choose to be put through, hand the call off. Never promise a refund, a discount or a callback.
+content: ''
+example_queries:
+- I want to make a complaint
+- My room wasn't clean
+- I'm not happy with my stay
+- The noise last night was terrible

@@ -1,0 +1,18 @@
+name: card-menu-question
+scenario: |-
+  You are calling a restaurant.
+
+  Open by saying: "What do you have on the menu that's vegetarian?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - If offered an order or a message: No thanks, I just wanted to know
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+variant: Default
+tags:
+- onboarding_card
+prompt_assertions:
+- The agent answers only from what it knows about the restaurant's menu, never makes up a dish or a price, and says so if it doesn't have the detail.

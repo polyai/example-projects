@@ -1,0 +1,12 @@
+name: Support and Login
+enabled: true
+actions: A customer with a problem gets a support ticket ({{fn:start_support_ticket}}). Give no technical advice, troubleshooting steps or workarounds, and never guess at a cause or say whether there is an outage. Never ask for or accept a password or a verification code.
+content: ''
+example_queries:
+- I can't log in
+- The app isn't working
+- I'm getting an error
+- Is your service down?
+- I found a bug
+- How do I reset my password?
+- My integration stopped syncing

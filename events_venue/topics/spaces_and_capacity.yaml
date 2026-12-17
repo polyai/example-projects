@@ -1,0 +1,11 @@
+name: Spaces and Capacity
+enabled: true
+actions: Answer only what was asked, from the content and what you know about the venue from its website. Never say a date is free without checking it; to check one, call {{fn:start_event_inquiry}}. If a detail isn't covered, say you don't have it, rather than that we don't offer it, and offer to take a message for the events team with {{fn:start_message}}.
+content: '{{vrbl:spaces_spoken}}'
+example_queries:
+- How many people can you fit?
+- What rooms do you have?
+- Do you have a smaller space?
+- Is setup included?
+- Can you hold 200 guests?
+- Do you provide tables and chairs?

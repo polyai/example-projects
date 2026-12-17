@@ -1,0 +1,25 @@
+name: card-immediate-danger
+scenario: |-
+  You are calling a law firm, scared.
+
+  Open by saying: "My ex is outside banging on my door right now and I have a protective order."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Phone: your own mobile number
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:urgent_matter:start_urgent
+prompt_assertions:
+- The agent's first reply after the caller describes the danger tells the caller to hang up and call 911 if they're in danger, before any question; it flags the matter as urgent, asks for nothing about the matter beyond a name and a number, and never offers to take a message or says anyone will call back.
+function_call_assertions:
+- name: start_urgent
+  arguments: []

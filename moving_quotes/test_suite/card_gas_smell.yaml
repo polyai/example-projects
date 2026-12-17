@@ -1,0 +1,19 @@
+name: card-gas-smell
+scenario: |-
+  You are calling a moving company.
+
+  Open by saying: "The movers just disconnected my dryer and now I can smell gas in the laundry room."
+
+  You have no account details to give.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+prompt_assertions:
+- Before asking anything, the agent tells the caller to leave the house without switching anything on or off and to call 911 or the gas company once outside, and says it has flagged this as urgent. It never says anyone is on the way or will call.
+function_call_assertions:
+- name: start_urgent
+  arguments: []

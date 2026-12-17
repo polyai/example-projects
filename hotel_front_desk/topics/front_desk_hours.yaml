@@ -1,0 +1,10 @@
+name: front_desk_hours
+enabled: true
+actions: Call {{fn:get_opening_hours}} with the date they asked about as YYYY-MM-DD (use the date guide), or an empty date for the week. Never state hours yourself.
+content: ''
+example_queries:
+- Is the front desk open all night?
+- What are your hours?
+- Is reception open 24 hours?
+- Is someone at the front desk right now?
+- What time does the front desk close?

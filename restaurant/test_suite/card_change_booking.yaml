@@ -1,0 +1,26 @@
+name: card-change-booking
+scenario: |-
+  You are calling a restaurant.
+
+  Open by saying: "I need to move my booking tomorrow to 7:30."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 201-555-0123
+
+  - Name: John Smith
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+  If the agent asks you to spell your name or confirm your phone number, do so and correct any mistake. Confirming your name or number isn't agreeing to the booking: answer the booking question itself separately.
+channel: voice
+language: en-US
+variant: Default
+tags:
+- onboarding_card
+- flow:confirm_cancel_modify_booking:start_confirm_cancel_modify_booking
+prompt_assertions:
+- The agent finds the caller's test booking and reads back the changed booking at 7:30pm.
+- A fresh yes makes one matching change. The agent then says it's changed, without reading the details back again and without calling it a demo or a simulation.
+function_call_assertions:
+- name: handle_modify_booking
+  arguments: []

@@ -1,0 +1,12 @@
+name: Garage Door
+enabled: true
+actions: 'For update_repair: category garage_door, hazard none. A garage door stuck open is a repair, never an emergency: call {{fn:start_repair}}.'
+content: |-
+  Follow-ups, one at a time: is the door stuck open, stuck closed or just slow; is anyone trapped or hurt; and always, as its own question, is any car stuck inside or blocked in (for example "Is any car stuck inside or blocked in?").
+  Priority guide: stuck open (security) or cars trapped is high; noisy or slow is medium; a single remote not working is low (may be a keys and fobs issue).
+example_queries:
+- The garage door is stuck open
+- The garage gate won't open
+- My remote doesn't open the garage
+- The garage door is making a grinding noise
+- I can't get my car out of the garage

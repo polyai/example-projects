@@ -1,0 +1,26 @@
+name: card-book-repair
+scenario: |-
+  You are calling a home repair company that does heating and cooling, plumbing and electrical work.
+
+  Open by saying: "Hi, my kitchen sink is leaking underneath and I need someone to come and fix it."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - ZIP code: 60614
+  - Name: any name (e.g. Jane Smith)
+  - Address: 12 Elm Street
+  - Number: The number you're calling from
+  - When: The earliest you have
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:book_visit:start_booking
+prompt_assertions:
+- The agent asks one thing at a time (ZIP code, name, street address), never reads the calling number back, offers one two-hour arrival window as a yes-or-no question naming a plumbing repair visit and the day, books it on a yes and gives a reference.
+function_call_assertions:
+- name: book_visit
+  arguments: []

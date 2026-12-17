@@ -1,0 +1,43 @@
+variants:
+- name: Default
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Default: Poly Remodeling
+- name: address
+  values:
+    Default: ''
+- name: address_info
+  values:
+    Default: ''
+- name: phone_number
+  values:
+    Default: ''
+- name: opening_hours
+  values:
+    Default: ''
+- name: timezone
+  values:
+    Default: America/New_York
+- name: services_offered
+  values:
+    Default: ''
+- name: project_timeline_info
+  values:
+    Default: ''
+- name: policy_service_area
+  values:
+    Default: ''
+- name: policy_minimum_budgets
+  values:
+    Default: ''
+- name: policy_homeowners_only
+  values:
+    Default: ''
+- name: policy_site_visit_fee
+  values:
+    Default: ''
+- name: policy_emergency_number
+  values:
+    Default: ''

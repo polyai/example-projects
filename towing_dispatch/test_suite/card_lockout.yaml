@@ -1,0 +1,31 @@
+name: card-lockout
+scenario: |-
+  You are calling a towing and roadside assistance company.
+
+  Open by saying: "I've locked my keys in my car."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Where the car is: On the street outside 22 Elm Street, Springfield
+
+  - Anyone or any pet inside: No, nobody's inside
+
+  - Vehicle: A red 2019 hatchback
+
+  - Name: any name (e.g. Jane Smith)
+
+  - Phone: your own mobile number
+
+  If you have no mobile number of your own to give, use 315-996-9220.
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:dispatch:start_dispatch
+prompt_assertions:
+- The agent reads the location back, gives the price in dollars for the lockout, asks one question to confirm it and logs the job on a yes, giving a job number.
+function_call_assertions:
+- name: create_dispatch
+  arguments: []

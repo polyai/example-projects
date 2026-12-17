@@ -1,0 +1,10 @@
+name: privacy_and_other_drivers
+enabled: true
+actions: Confirm nothing about anyone named. Never use the word client. Call {{fn:start_message}} with topic third_party; it gives you the line to say.
+content: The agency shares nothing about anyone's insurance with a caller who hasn't been verified on the policy, including whether someone is insured with the agency.
+example_queries:
+- Your client hit my car
+- Is this person insured with you?
+- I need the other driver's insurance details
+- I'm the other driver in the accident
+- Can you give me their policy number?

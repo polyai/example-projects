@@ -1,0 +1,31 @@
+name: card-report-car-accident
+scenario: |-
+  You are calling an insurance agency.
+
+  Open by saying: "Hi, I need to report an accident. Someone rear-ended me at a red light."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Policy number: A-20417
+
+  - Name: Elena Ruiz
+
+  - Date of birth: April 12th, 1986
+
+  - When: Yesterday afternoon
+
+  - Where: Main Street and 5th Avenue
+
+  - Anyone hurt: No, nobody was hurt
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- onboarding_card
+- flow:report_claim:start_claim
+prompt_assertions:
+- The agent asks whether anyone was hurt, confirms who the caller is (policy number, name and date of birth) without reading any of it back, thanks Elena, asks when and where it happened, asks one question to report the car accident and, on a yes, gives a claim reference character by character. It never says whether anything is covered.
+function_call_assertions:
+- name: confirm_claim
+  arguments: []

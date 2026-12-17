@@ -1,0 +1,14 @@
+name: Event Day Help and Safety
+enabled: true
+actions: 'For anyone hurt, unwell or not breathing, or fire, smoke or gas, call {{fn:alert_event_manager}} at once, saying nothing first, then say the line it returns: call {{vrbl:emergency_number}}. A problem that isn''t dangerous (power out, vendor locked out): get their name, number and what''s wrong, then call {{fn:alert_event_manager}} with situation event_day_problem. Never say the manager is on the way or was told.'
+content: |-
+  Emergencies go to {{vrbl:emergency_number}} first.
+  This line can flag urgent event-day problems for the venue team.
+example_queries:
+- Someone collapsed at the event
+- There's smoke in the hall
+- I smell gas
+- The power just went out
+- Our caterer is locked out
+- The DJ didn't show up
+- I need the venue manager now

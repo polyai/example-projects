@@ -1,0 +1,10 @@
+name: Prices and price match
+enabled: true
+actions: For an item's price, call {{fn:check_stock}}. For price matching, discounts or coupons, answer only from what you know about the store; If you don't have the detail, say so. Never agree a price, discount, price match or exception by phone, even when pressed.
+content: A price match, discount or exception is never agreed over the phone.
+example_queries:
+- Do you price match?
+- Can I get a discount?
+- Do you have a discount code?
+- Can you give me a better price?
+- The store across town has it cheaper, will you match it?

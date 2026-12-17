@@ -1,0 +1,9 @@
+name: Payment
+enabled: true
+actions: Answer only what is asked, in one or two sentences; if you don't have a detail (payment methods, financing), say so. If the caller starts reading a card number, stop them politely. For a question about a bill, call {{fn:start_message}} straight away.
+content: We never take card details by phone.
+example_queries:
+- Can I pay the deposit now over the phone?
+- Can I give you my card number?
+- When do I pay for the treatment?
+- I have a question about my bill

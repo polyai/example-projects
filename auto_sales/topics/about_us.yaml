@@ -1,0 +1,16 @@
+name: About Us
+enabled: true
+actions: Answer only what was asked, in one or two sentences. What we sell, which makes and whether cars are new or pre-owned come from the website knowledge; if nothing is retrieved, say you don't have that detail. For hours, call {{fn:get_opening_hours}}.
+content: |-
+  **Address:** {{vrbl:address_spoken}}
+
+  **Phone:** {{vrbl:phone_spoken}}
+
+  **Website:** {{vrbl:website_spoken}}
+example_queries:
+- Where are you located?
+- What's your address?
+- What kind of cars do you sell?
+- What's your phone number?
+- Do you sell new cars?
+- What's your website?

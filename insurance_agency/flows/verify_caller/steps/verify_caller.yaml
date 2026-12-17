@@ -1,0 +1,33 @@
+step_type: advanced_step
+name: Verify Caller
+asr_biasing:
+  is_enabled: true
+  alphanumeric: true
+  name_spelling: true
+  numeric: true
+  party_size: false
+  precise_date: true
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+dtmf_config:
+  is_enabled: true
+  inter_digit_timeout: 4
+  max_digits: 12
+  end_key: '#'
+  collect_while_agent_speaking: false
+  is_pii: true
+prompt: |-
+  # Confirm who the caller is
+  You need their policy number (or the phone number on the policy), the policyholder's full name and their date of birth.
+
+  1. Call {{ft:verify_caller}} as soon as the caller gives any of these, including anything they said earlier in the call. Pass everything you have. Pass a phone number as they said it; whenever they say any digits, call it with them, even if the number sounds incomplete: the tool decides what happens next.
+  2. Ask only for what the tool says is missing, one thing at a time. If they start ("the number is...") and stop, say "Go ahead" and wait.
+  3. A yes or an acknowledgement ("okay", "sure", "yeah") to whether their policy is under the number they're calling from is caller_answer='yes', with no phone number. Never pass 'yes' before the caller has answered that question.
+  4. Never read the policy number, phone number or date of birth back, and never say their name until the tool says they're verified: they're only used to find the record.
+  5. Every answer goes to {{ft:verify_caller}}, a no or a "hmm" included: never re-ask in your own words. While a response says "attempt N of M", ask what it says and call it again. The tool owns every check and retry: never offer a transfer yourself.
+  6. They don't have the details or won't give them: {{ft:verify_caller}} with caller_answer='no_details'. "Hang on": {{fn:user_needs_time}}.
+  7. Never say whether a policy exists, whose it is, or which detail didn't match. Someone hurt or in danger: {{fn:safety_first}} at once.

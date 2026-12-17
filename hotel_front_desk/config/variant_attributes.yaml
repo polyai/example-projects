@@ -1,0 +1,55 @@
+variants:
+- name: Poly Hotel
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Poly Hotel: Poly Hotel
+- name: address
+  values:
+    Poly Hotel: ''
+- name: address_info
+  values:
+    Poly Hotel: ''
+- name: phone_number
+  values:
+    Poly Hotel: ''
+- name: website_url
+  values:
+    Poly Hotel: ''
+- name: booking_url
+  values:
+    Poly Hotel: ''
+- name: opening_hours
+  values:
+    Poly Hotel: ''
+- name: timezone
+  values:
+    Poly Hotel: America/New_York
+- name: policy_check_in_time
+  values:
+    Poly Hotel: '16:00'
+- name: policy_checkout_time
+  values:
+    Poly Hotel: '11:00'
+- name: policy_late_checkout_free_until
+  values:
+    Poly Hotel: '12:00'
+- name: policy_late_checkout_latest
+  values:
+    Poly Hotel: '14:00'
+- name: policy_late_checkout_fee
+  values:
+    Poly Hotel: $40
+- name: policy_cancellation_notice_hours
+  values:
+    Poly Hotel: '48'
+- name: policy_emergency_number
+  values:
+    Poly Hotel: ''
+- name: policy_late_cancellation_fee
+  values:
+    Poly Hotel: ''
+- name: policy_weekend_late_checkout_latest
+  values:
+    Poly Hotel: ''

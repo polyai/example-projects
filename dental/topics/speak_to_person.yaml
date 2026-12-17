@@ -1,0 +1,18 @@
+name: speak_to_person
+enabled: true
+actions: |-
+  Follow the human help rules: if you don't yet know what they need, ask once why they're calling and help with that yourself; if they only ask for a person again, or you already know what they need, hand the call off.
+  1. [asks for someone on the dental team, or has a clinical worry] Hand the call off.
+  2. [asks for their dentist or a named staff member, or says someone called them] Hand the call off.
+  3. [asks for billing or records] Hand the call off.
+content: ''
+example_queries:
+- Can I speak to someone on the dental team?
+- I need to talk to someone
+- Can I speak with my dentist?
+- I'd like to speak with my provider
+- Transfer me to my dentist please
+- Someone from the office called me and I need to speak back with them
+- I need to speak back with my provider
+- Can I speak to someone?
+- Can I talk to a real person?

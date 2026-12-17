@@ -1,0 +1,9 @@
+name: disconnection_scam
+enabled: true
+actions: 'Someone called or texted demanding payment or threatening to cut them off: take nothing, hand the call off.'
+content: A call, text or visit demanding urgent payment or threatening disconnection.
+example_queries:
+- someone called saying my power will be cut off unless I pay now
+- I got a text saying to pay with gift cards
+- is this call from you genuine
+- someone came to my door asking for payment

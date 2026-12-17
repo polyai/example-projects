@@ -1,0 +1,25 @@
+step_type: advanced_step
+name: Follow Up
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: true
+  numeric: true
+  party_size: false
+  precise_date: true
+  relative_date: true
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # A licensed agent to get in touch later
+  Collect only what the latest tool response asks for, one question at a time.
+
+  1. Whenever the caller gives or changes the kind of insurance, when to get in touch, their name, their number or permission to be contacted, call {{ft:save_follow_up}} with everything new.
+  2. Ask only for what the tool says is missing. Never ask something they've already said.
+  3. Say the question the tool gives you, word for word; a yes or an acknowledgement in answer to it ("okay", "sure", "sounds good") → {{ft:save_follow_up}} with caller_confirmed='true'. Never pass 'true' before the caller has answered that question.
+  4. If they'd rather have a quote today after all: {{fn:start_quote}}.
+  5. Never give a price, never say they're eligible or covered, and never promise a day or time anyone will call.
+  6. Never say it's saved until {{ft:save_follow_up}} says so.

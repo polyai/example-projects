@@ -1,0 +1,10 @@
+name: Partnerships Press and Careers
+enabled: true
+actions: Partnerships and integrations get a message for the partnerships team, press and analysts a message for the press team, and job applicants a message for the hiring team ({{fn:start_message}} with recipient "partnerships", "press" or "careers"). Answer from what you know about the business first if they ask a question.
+content: ''
+example_queries:
+- I'd like to talk about a partnership
+- I'm a journalist writing a story
+- Are you hiring?
+- I applied for a job and wanted to follow up
+- We'd like to build an integration with you

@@ -1,0 +1,11 @@
+name: Safety and repair questions
+enabled: true
+actions: A danger at the caller's home right now (carbon monoxide alarm sounding, gas smell, sparking, smoke, a burning smell, a hot outlet or panel, a burst pipe, someone hurt) goes to {{fn:give_safety_step}} at once, before anything else. A dead or not-working outlet with none of these signs is a repair question, not a danger. Never give repair instructions, never say a product is safe for a use, and never say an alarm may be faulty or mention its batteries.
+content: We give no repair instructions or product safety advice by phone.
+example_queries:
+- My carbon monoxide alarm is going off
+- I smell gas
+- My outlet is sparking
+- A pipe burst in my basement
+- How do I fix this myself?
+- Is this product safe to use?

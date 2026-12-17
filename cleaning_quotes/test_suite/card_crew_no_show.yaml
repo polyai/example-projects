@@ -1,0 +1,23 @@
+name: card-crew-no-show
+scenario: |-
+  You are calling a house cleaning company.
+
+  Open by saying: "The cleaning crew was supposed to be here at 8 and nobody has turned up."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Name: any name (e.g. Jane Smith)
+  - Number: The number you're calling from
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+caller_number: '+13159969220'
+tags:
+- onboarding_card
+- flow:urgent_report:start_urgent
+prompt_assertions:
+- The agent takes the caller's name and says the report is flagged as urgent, without saying the crew is on the way or that anyone will call back.
+function_call_assertions:
+- name: report_urgent
+  arguments: []

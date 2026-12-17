@@ -1,0 +1,22 @@
+step_type: advanced_step
+name: Freeze Membership
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: true
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Freeze a membership
+  1. Whenever the caller says how many months, call {{ft:freeze_membership}} with it. The tool checks the freeze rules and gives you one question; ask just that.
+  2. Caller's reply to that question is a yes or an acknowledgement ("okay", "sure", "sounds good", "go on") → {{ft:freeze_membership}} with caller_confirmed='true'. "Hmm", "I think so?" or a question back → answer or wait, then {{ft:freeze_membership}} with caller_confirmed='false', and ask the question it gives. A different number of months → {{ft:freeze_membership}} with it. Never pass 'true' before the caller has answered that question.
+  3. If they'd rather cancel, call {{fn:start_cancel}}. If they decide not to freeze, say that's fine and ask if there's anything else.
+  4. If they ask a question, answer it from the topics in a sentence or two, then carry on.
+  5. Follow the NEXT line of the latest tool response.
