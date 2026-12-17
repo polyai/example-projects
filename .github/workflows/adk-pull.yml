@@ -13,10 +13,6 @@ on:
         description: "Project folder to sync (blank or * for all)"
         required: false
         default: "*"
-      branch:
-        description: "Branch to sync"
-        required: false
-        default: "main"
 
 permissions:
   contents: write
@@ -30,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.branch || 'main' }}
+          ref: main
 
       - name: Find projects
         id: find
@@ -66,6 +62,10 @@ jobs:
     needs: find-projects
     if: needs.find-projects.outputs.has_projects == 'true'
     runs-on: ubuntu-latest
+    # The keys live only in this environment, which only main can use.
+    environment:
+      name: adk-keys
+      deployment: false
     strategy:
       fail-fast: false
       matrix:
@@ -73,7 +73,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.branch || 'main' }}
+          ref: main
           fetch-depth: 0
 
       - uses: actions/setup-python@v5
@@ -90,19 +90,19 @@ jobs:
 
       - name: Pull from Agent Studio
         env:
-          POLY_ADK_KEY: ${{ secrets.POLY_ADK_KEY }}
           POLY_ADK_KEY_US: ${{ secrets.POLY_ADK_KEY_US }}
+          PROJECT_PATH: ${{ matrix.project }}
         run: |
           set -euo pipefail
-          echo "Pulling ${{ matrix.project }} from Agent Studio..."
-          (cd "${{ matrix.project }}" && poly pull --force --format)
+          echo "Pulling $PROJECT_PATH from Agent Studio..."
+          (cd "$PROJECT_PATH" && poly pull --force --format)
 
       - name: Commit and push
         env:
-          TARGET_BRANCH: ${{ inputs.branch || 'main' }}
+          TARGET_BRANCH: main
+          PROJECT_PATH: ${{ matrix.project }}
         run: |
           set -euo pipefail
-          PROJECT_PATH="${{ matrix.project }}"
 
           if [ -z "$(git status --porcelain "$PROJECT_PATH")" ]; then
             echo "No changes detected for $PROJECT_PATH"
