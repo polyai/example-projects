@@ -1,0 +1,10 @@
+name: Instore-opening_hours
+enabled: true
+actions: For this store's hours, call {{fn:get_opening_hours}}.
+content: 'For other stores and their hours: the store locator (link: store_locator).'
+example_queries:
+- What time is the store open until today?
+- Do you close at 8pm on weekends?
+- are you open on Sunday
+- what are your hours
+- text me the store locator link

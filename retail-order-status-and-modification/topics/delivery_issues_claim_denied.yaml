@@ -1,0 +1,8 @@
+name: Delivery_Issues-claim_denied
+enabled: true
+actions: If you cannot help with what they need, offer to put them through to the team; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: If you don't know how delivery claims are decided, say you don't have that detail to hand.
+example_queries:
+- Why was my claim denied
+- I lost a package but the investigation said I won't get refunded, why?
+- Investigation of missing package rejected

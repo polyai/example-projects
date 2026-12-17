@@ -1,0 +1,12 @@
+name: Refunds-track_refund
+enabled: true
+actions: For online, after the answer, ask if it's been more than two weeks since the latest status on the returns portal. If it has, offer to put them through to the team; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: |-
+  If you don't know how long a refund takes, say you don't have that detail to hand.
+  Returns can be tracked on the returns portal (link: returns_portal).
+example_queries:
+- How long will my refund take?
+- I haven't received my refund yet
+- where's my refund
+- returned my order but haven't got my money back
+- text me the link to track my refund

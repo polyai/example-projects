@@ -1,0 +1,15 @@
+name: Complaints
+enabled: true
+actions: Say you're sorry to hear that. If you cannot help with what they need, offer to put them through to the team; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- want to report an employee
+- complaint
+- feedback
+- want to make a complaint about staff
+- dissatisfied with service
+- unhappy want to complain
+- nobody has helped me and it's ridiculous
+- I've been waiting two weeks and I'm fed up
+- this is the worst service
+- I'm really unhappy with how I've been treated

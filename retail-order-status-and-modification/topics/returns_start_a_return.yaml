@@ -1,0 +1,12 @@
+name: Returns-start_a_return
+enabled: true
+actions: Call {{fn:get_store_policies}}, then say how they can return it, in a sentence or two. Never proactively offer a text. For an explicit text request, use {{fn:start_send_sms}} and follow what it returns.
+content: |-
+  Where and how long to return an item: from {{fn:get_store_policies}}. For the rest of the policy, if you don't know, say you don't have that detail to hand.
+  Bought online: a return or exchange can also be started online (link: returns_portal).
+example_queries:
+- How do I return or exchange my order?
+- I need a returns label
+- I want to make a return
+- it doesn't fit, can I return it
+- can I return a defective item

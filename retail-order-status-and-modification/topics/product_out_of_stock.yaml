@@ -1,0 +1,7 @@
+name: Product-out_of_stock
+enabled: true
+actions: ''
+content: 'You can''t see restock dates on this call, so never say when an item will be back. Link: website.'
+example_queries:
+- When will this item be restocked?
+- The item I want is out of stock, when will it be back?

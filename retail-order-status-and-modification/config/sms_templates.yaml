@@ -1,1 +1,7 @@
-sms_templates: []
+sms_templates:
+- name: store_link
+  text: Hi from {{vrbl:site_name}}. {{vrbl:sms_body}}
+  env_phone_numbers:
+    sandbox: ''
+    pre_release: ''
+    live: ''

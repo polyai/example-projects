@@ -1,0 +1,9 @@
+name: Customer_service-contact
+enabled: true
+actions: Call {{fn:get_store_contact}} and give only what they asked for.
+content: ''
+example_queries:
+- what's your email address
+- can I email you
+- how do I contact customer service
+- what's your phone number

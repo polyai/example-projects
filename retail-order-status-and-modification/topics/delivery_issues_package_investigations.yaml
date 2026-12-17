@@ -1,0 +1,9 @@
+name: Delivery_Issues-package_investigations
+enabled: true
+actions: If they've been waiting longer than that, offer to put them through to the team; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: If you don't know how long a claim update takes, say you don't have that detail to hand.
+example_queries:
+- Status update on a package investigation
+- I need an update on an open investigation
+- I have a claim open for a missing package
+- When will I hear back about my claim

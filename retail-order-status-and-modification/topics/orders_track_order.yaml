@@ -1,0 +1,18 @@
+name: Orders-track_order
+enabled: true
+actions: ''
+content: We can look up where an order is and when it will ship or arrive.
+example_queries:
+- Where's my order?
+- can you give me an update on my order?
+- when will my order be shipping
+- how long until I get my order
+- track my order
+- My package still hasn't arrived
+- where is my stuff
+- can you text me a tracking link?
+- When will my order be ready for pickup?
+- is my pickup order ready
+- My tracking number doesn't work
+- I can't track my order
+- tracking hasn't updated

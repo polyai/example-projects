@@ -1,0 +1,14 @@
+name: Returns-return_policy
+enabled: true
+actions: Call {{fn:get_store_policies}}. Give only the part of the policy they asked about, in a sentence or two. Never proactively offer a text. For an explicit text request, use {{fn:start_send_sms}} and follow what it returns.
+content: |-
+  The return window and where items can be returned: from {{fn:get_store_policies}}. For the rest of the policy, if you don't know, say you don't have that detail to hand.
+  Returns portal (link: returns_portal).
+example_queries:
+- What's your return policy?
+- how much is return shipping?
+- refund policy
+- lost receipt and want to return
+- can I return in store?
+- if I bought in store can I return online?
+- text me the returns link

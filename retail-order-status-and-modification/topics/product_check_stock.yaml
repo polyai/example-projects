@@ -1,0 +1,8 @@
+name: Product-check_stock
+enabled: true
+actions: ''
+content: 'You can''t check stock on this call. Link: website.'
+example_queries:
+- Can I check if you have something in stock?
+- Do you have this item in stock?
+- do you have it in another color

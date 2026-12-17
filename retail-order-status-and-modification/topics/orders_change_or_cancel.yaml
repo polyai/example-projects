@@ -1,0 +1,11 @@
+name: Orders-change_or_cancel
+enabled: true
+actions: 'Asked when an order can still change: {{fn:get_store_policies}}. For items, sizes, colors or payment: if they still need help after that answer, offer to put them through to the team; if they accept, hand the call off. If they ask for a person, follow the human help rules.'
+content: We can cancel an order, or change its delivery address, within the window {{fn:get_store_policies}} gives.
+example_queries:
+- I want to cancel my order
+- How can I cancel my order?
+- Change my order
+- change my shipping address
+- I need to update my delivery address
+- can I change the size on my order

@@ -1,2 +1,67 @@
-variants: []
-attributes: []
+variants:
+- name: Poly Store
+  is_default: true
+attributes:
+- name: returns_url
+  values:
+    Poly Store: ''
+- name: site_name
+  values:
+    Poly Store: Poly Store
+- name: address
+  values:
+    Poly Store: ''
+- name: address_info
+  values:
+    Poly Store: ''
+- name: phone_number
+  values:
+    Poly Store: ''
+- name: opening_hours
+  values:
+    Poly Store: ''
+- name: timezone
+  values:
+    Poly Store: America/New_York
+- name: website_url
+  values:
+    Poly Store: ''
+- name: store_locator_url
+  values:
+    Poly Store: ''
+- name: email
+  values:
+    Poly Store: ''
+- name: promotions_url
+  values:
+    Poly Store: ''
+- name: policy_order_change_cutoff
+  values:
+    Poly Store: until shipped
+- name: policy_partial_cancellation
+  values:
+    Poly Store: 'no'
+- name: policy_instore_returns
+  values:
+    Poly Store: 'yes'
+- name: policy_return_window_days
+  values:
+    Poly Store: '30'
+- name: policy_pending_charge_release_days
+  values:
+    Poly Store: 5 to 7 business days
+- name: policy_late_order_grace_days
+  values:
+    Poly Store: '3'
+- name: policy_missing_parcel_wait_days
+  values:
+    Poly Store: '2'
+- name: policy_pickup_hold_days
+  values:
+    Poly Store: '7'
+- name: policy_id_required
+  values:
+    Poly Store: a photo ID and your order confirmation email
+- name: policy_uncollected_pickup_cancelled
+  values:
+    Poly Store: 'yes'

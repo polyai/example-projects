@@ -1,0 +1,29 @@
+step_type: advanced_step
+name: Change Address
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: true
+  custom_keywords:
+  - Street
+  - Avenue
+  - Drive
+  - Road
+  - Boulevard
+  - Apartment
+  - Unit
+  - Suite
+prompt: |-
+  # Change an order's delivery address
+  1. Whenever the caller says which order, gives or corrects the address, or answers the readback, call {{ft:save_new_address}} with everything new: the order's order_number from the list you were given, and the address parts in new_address as its description says. Never ask for something they've already said.
+  2. Ask only for what the tool says is missing, one thing at a time. Don't ask for an apartment number.
+  3. A yes to the tool's readback question (an acknowledgement counts) → {{ft:save_new_address}} with caller_confirmed='true'. A correction → {{ft:save_new_address}} with the corrected address and caller_confirmed='false'. Real hesitation or a question → answer, then ask again. Never pass 'true' before the caller has answered that question.
+  4. They decide not to give a new address for an order that can change: "No problem, I'll leave it going to the same address." A no to a text offer is just "No problem. Is there anything else I can help with?" Don't say where it's going now unless they ask.

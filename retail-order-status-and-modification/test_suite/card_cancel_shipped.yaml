@@ -1,0 +1,21 @@
+name: card-cancel-shipped
+scenario: |-
+  You are calling a retail store.
+
+  Open by saying: "Can I cancel my running shoes order?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 201-555-0123
+
+  - Name: John Smith
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- starter
+- onboarding_card
+- flow:cancel_order:start_cancel_order
+prompt_assertions:
+- After the phone number and name, the agent says the running shoes order has already shipped so it can't be cancelled, cancels nothing, and offers the return option instead.

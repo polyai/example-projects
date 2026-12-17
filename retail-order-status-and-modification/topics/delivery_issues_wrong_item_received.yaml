@@ -1,0 +1,10 @@
+name: Delivery_Issues-wrong_item_received
+enabled: true
+actions: Say you're sorry about that. If you cannot help with what they need, offer to put them through to the team; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: The team sorts out orders where the wrong item arrived.
+example_queries:
+- I received the wrong item
+- My order just came and it's the wrong one
+- I ordered one size but got another
+- I ordered an XXL but I received an XL
+- you sent me the wrong color

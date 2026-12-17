@@ -1,0 +1,10 @@
+name: Delivery_Issues-missing_item
+enabled: true
+actions: ''
+content: We can check what was shipped in the order and when. If the missing item hasn't shipped yet, it's coming separately. If everything shows delivered, the team looks into it.
+example_queries:
+- Some of my order is missing
+- I just received my order and some of the things are missing
+- My order is missing items
+- i ordered 7 items and only received 6
+- i didn't get all of my order

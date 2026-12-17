@@ -1,0 +1,10 @@
+name: Instore-location
+enabled: true
+actions: For this store's address or phone number, call {{fn:get_store_contact}}.
+content: 'For other stores: the store locator (link: store_locator).'
+example_queries:
+- where is the store
+- what's your address
+- where are you located
+- is there a store near me
+- how do I get to the store

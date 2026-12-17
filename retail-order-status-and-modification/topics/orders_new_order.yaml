@@ -1,0 +1,9 @@
+name: Orders-new_order
+enabled: true
+actions: Answer in your own words. Only if they're having trouble ordering online and that doesn't sort it, offer to put them through to the team; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: 'Orders can''t be placed on this call. Link: website.'
+example_queries:
+- I want to place an order
+- new order
+- I wanna buy something
+- can I order over the phone

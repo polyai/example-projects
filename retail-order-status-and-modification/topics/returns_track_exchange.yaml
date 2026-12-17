@@ -1,0 +1,12 @@
+name: Returns-track_exchange
+enabled: true
+actions: Never proactively offer a text. For an explicit text request, use {{fn:start_send_sms}} and follow what it returns. If you cannot help with what they need, offer to put them through to the team; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: |-
+  If you don't know how exchanges work, say you don't have that detail to hand.
+  Returns and exchanges can be tracked on the returns portal (link: returns_portal).
+example_queries:
+- My exchange hasn't arrived
+- Where's my exchange?
+- I got a refund instead of my exchange
+- status of my return
+- text me the exchange tracking link

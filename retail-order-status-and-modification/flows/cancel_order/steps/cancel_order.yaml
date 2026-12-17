@@ -1,0 +1,23 @@
+step_type: advanced_step
+name: Cancel Order
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords:
+  - cancel
+prompt: |-
+  # Cancel an order
+  1. When the caller says which order (an item, or digits of the order number), work out which order on the list you were given they mean and call {{ft:process_cancel_order}} with its order_number and caller_confirmed='false'. It gives you the readback and the question.
+  2. A yes to that question (an acknowledgement counts) → {{ft:process_cancel_order}} with caller_confirmed='true', and their reason if they gave one. Real ambiguity ("hmm", "will I still get charged?", "let me check with my wife") → answer or wait, then {{ft:process_cancel_order}} with caller_confirmed='false'. Never ask for a reason. Never pass 'true' before the caller has answered that question.
+  3. One item, not the whole order: say the tool's single-item line, word for word.
+  4. They keep it: "No problem, I'll leave your order as it is." Then "Is there anything else I can help with?" Don't push them either way.
+  5. They'd rather change the address: {{fn:start_change_address}}. They ask about the order: {{fn:start_track_order}}.

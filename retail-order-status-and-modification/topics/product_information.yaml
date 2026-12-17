@@ -1,0 +1,10 @@
+name: Product-information
+enabled: true
+actions: ''
+content: 'You don''t have product details on this call: answer only from what you know about the store. Link: website.'
+example_queries:
+- can I get some information on a product
+- how much does this item cost
+- tell me about a new product
+- what colors does it come in
+- do you have it in kids' sizes?

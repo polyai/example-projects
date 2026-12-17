@@ -1,0 +1,10 @@
+name: Technical_Issues-update_info
+enabled: true
+actions: Don't troubleshoot. If you cannot help with what they need, offer to put them through to the team; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: If you don't know where to update account details online, say you don't have that detail to hand. Changes there don't affect orders already placed.
+example_queries:
+- I can't update my phone number on my account
+- How do I update my account information
+- how do I update my billing address?
+- update my credit card
+- I forgot my password

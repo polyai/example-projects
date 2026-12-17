@@ -1,0 +1,10 @@
+name: Returns-shipping_time
+enabled: true
+actions: Never proactively offer a text. For an explicit text request, use {{fn:start_send_sms}} and follow what it returns. If you cannot help with what they need, offer to put them through to the team; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: |-
+  If you don't know how long a return takes to arrive and be processed, say you don't have that detail to hand.
+  Returns can be tracked on the returns portal (link: returns_portal).
+example_queries:
+- How long does return shipping take?
+- when will my return arrive
+- text me the return tracking link

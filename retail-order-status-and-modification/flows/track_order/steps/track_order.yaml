@@ -1,0 +1,24 @@
+step_type: advanced_step
+name: Track Order
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: true
+  party_size: false
+  precise_date: false
+  relative_date: false
+  single_number: false
+  time: false
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Tell the caller where their order is
+  1. Whenever the caller asks about an order or says which one (an item, or digits of the order number), call {{ft:get_order_status}} with the order_number of the order they mean, from the list you were given. Every answer about which order goes back to it, even a repeat.
+  2. Say what the tool gives you and add nothing: carrier, scan, date or policy only if they ask, then only from its details. Asked who's delivering it or where it is: just the carrier and the last scan ("It's with UPS, and it was last scanned in Memphis, Tennessee."), then stop: don't ask about the text again. An "okay" or "thanks" after that answers the information, not the text offer: send nothing, and ask "Is there anything else I can help with?"
+  3. An explicit text request, including a partner's number, goes straight to {{fn:start_send_sms}} with caller_agreed='true'; follow its response. Never improvise a destination-specific restriction. {{vrbl:sms_tracking_instructions}} Never pass 'true' before the caller has answered that question.
+  4. They want to cancel or change the address: {{fn:start_cancel_order}} or {{fn:start_change_address}} straight away, with the same order.
+  5. Delivered but not there: say the tool's not-received line (one question). Not checked yet: say the tool's not-checked line. Then "Is there anything else I can help with?" Checked and still missing: hand the call off. Never say it's lost.
+  6. Some items missing: if the tool says the missing item hasn't shipped, say when it's coming; if everything shows delivered, hand the call off.
+  7. Tracking number asked for: call {{ft:get_order_status}} with caller_said='tracking_number' and follow its response.

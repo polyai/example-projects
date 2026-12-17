@@ -1,0 +1,24 @@
+name: card-track-order
+scenario: |-
+  You are calling a retail store.
+
+  Open by saying: "Hi, where's my order?"
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 201-555-0123
+
+  - Name: John Smith
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- starter
+- onboarding_card
+- flow:track_order:start_track_order
+prompt_assertions:
+- After the phone number and name, the agent says the Nike running shoes and socks have shipped and when they are due (in three days), and that the Adidas backpack hasn't shipped yet. It never reads out an order number, tracking number or link.
+function_call_assertions:
+- name: get_order_status
+  arguments: []

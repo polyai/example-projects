@@ -1,0 +1,11 @@
+name: Delivery_Issues-damaged_parcel
+enabled: true
+actions: Say you're sorry about that. If you cannot help with what they need, offer to put them through to the team; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+content: The team handles damaged or defective items from online orders.
+example_queries:
+- My order arrived but the box is ripped open
+- My package arrived damaged
+- I just got my parcel and it's damaged
+- order came with a sensor tag
+- defective item received
+- my order is defective
