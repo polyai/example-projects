@@ -1,9 +1,12 @@
 # PolyAI ADK Example Projects
 
-Working example voice agent projects for the [PolyAI Agent Development Kit (ADK)](https://pypi.org/project/polyai-adk/). Each folder is a complete Agent Studio project you can pull, run, and edit locally with the `poly` CLI — no live account needed, since every template runs against a mock backend API by default.
+Working example voice agent projects for the [PolyAI Agent Development Kit (ADK)](https://pypi.org/project/polyai-adk/), one folder per template in the `poly template` catalogue. Each folder is a complete Agent Studio project you can read, run, and edit locally with the `poly` CLI — no live account needed, since every template runs against a mock backend API by default.
 
 ## Templates
 
+The folders are refreshed every day from the catalogue.
+
+<!-- templates:start -->
 | Template | What it does |
 |---|---|
 | [`field-service-scheduling`](field-service-scheduling) | Schedules, reschedules, and cancels technician visits. ANI lookup, identity verification, emergency and out-of-hours routing. |
@@ -11,6 +14,7 @@ Working example voice agent projects for the [PolyAI Agent Development Kit (ADK)
 | [`healthcare-appointment-scheduling`](healthcare-appointment-scheduling) | Books, cancels, and reschedules clinic appointments for a verified patient. |
 | [`restaurant-table-booking`](restaurant-table-booking) | Takes, confirms, modifies, and cancels restaurant table reservations. |
 | [`retail-order-status-and-modification`](retail-order-status-and-modification) | Verifies a customer, looks up orders, gives shipping updates, and handles cancellations/modifications. |
+<!-- templates:end -->
 
 ## Prerequisites
 
@@ -20,7 +24,7 @@ Then sign in to your own Agent Studio account — `poly start` for self-serve, o
 
 ## Quick start
 
-These folders are pulled directly from Agent Studio, so cloning this repo alone won't let you run them — you'd need access to the source account. Instead, load a template into your own project:
+Each folder's `project.yaml` points at the template's own project, which you can't pull or push. Instead, load a template into your own project:
 
 ```bash
 poly init                              # or `poly start`, if you don't have a project yet
