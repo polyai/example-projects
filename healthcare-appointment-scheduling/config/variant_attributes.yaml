@@ -1,2 +1,85 @@
-variants: []
-attributes: []
+variants:
+- name: Poly Clinic
+  is_default: true
+attributes:
+- name: site_name
+  values:
+    Poly Clinic: Poly Clinic
+- name: address
+  values:
+    Poly Clinic: ''
+- name: address_info
+  values:
+    Poly Clinic: ''
+- name: phone_number
+  values:
+    Poly Clinic: ''
+- name: opening_hours
+  values:
+    Poly Clinic: ''
+- name: timezone
+  values:
+    Poly Clinic: America/New_York
+- name: website_url
+  values:
+    Poly Clinic: ''
+- name: providers
+  values:
+    Poly Clinic: ''
+- name: policy_booking_horizon_days
+  values:
+    Poly Clinic: '21'
+- name: policy_same_day_appointments
+  values:
+    Poly Clinic: ''
+- name: policy_appointment_types
+  values:
+    Poly Clinic: ''
+- name: policy_new_customers_accepted
+  values:
+    Poly Clinic: Yes, we're taking new patients.
+- name: policy_documents_to_bring
+  values:
+    Poly Clinic: |-
+      a photo ID
+      your insurance card
+      a list of any medicines you take
+- name: policy_arrive_early
+  values:
+    Poly Clinic: 15 minutes
+- name: policy_adult_present_required
+  values:
+    Poly Clinic: a parent or guardian
+- name: policy_cancellation_notice
+  values:
+    Poly Clinic: 24 hours
+- name: policy_cancellation_fee
+  values:
+    Poly Clinic: $25
+- name: policy_late_arrival_grace
+  values:
+    Poly Clinic: 15 minutes
+- name: policy_emergency_number
+  values:
+    Poly Clinic: ''
+- name: policy_crisis_number
+  values:
+    Poly Clinic: '988'
+- name: policy_telehealth_offered
+  values:
+    Poly Clinic: ''
+- name: policy_insurance_accepted
+  values:
+    Poly Clinic: ''
+- name: policy_results_policy
+  values:
+    Poly Clinic: ''
+- name: policy_holiday_closures
+  values:
+    Poly Clinic: |-
+      New Year's Day
+      Memorial Day
+      Independence Day
+      Labor Day
+      Thanksgiving Day
+      Christmas Day

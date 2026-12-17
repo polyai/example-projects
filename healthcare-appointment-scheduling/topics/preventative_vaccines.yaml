@@ -1,0 +1,13 @@
+name: preventative_vaccines
+enabled: true
+actions: |-
+  Never recommend vaccines.
+
+  1. [asks which vaccines they need, or about getting one] Explain that their provider can advise what is right for them; don't say we give a vaccine unless you know we do. If they want more help, offer to put them through to our immunization team; if they accept, hand the call off.
+
+  If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- What vaccines do I need as an adult?
+- I think I need some vaccines, but I don't know all that I need, can you tell me?
+- What are the recommended vaccines?

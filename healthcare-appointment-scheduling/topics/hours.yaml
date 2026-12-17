@@ -1,0 +1,20 @@
+name: hours
+enabled: true
+actions: |-
+  If content says we don't have the hours in front of us, say just that, and never give or guess a day or time.
+  1. [asks about one day, or today] That day only.
+content: |-
+  **Hours:** {{vrbl:opening_hours_spoken}}.
+
+  **Today:** {{vrbl:hours_today_spoken}}
+
+  **Right now:** {{vrbl:open_now_spoken}}
+
+  **Walk-ins:** {{vrbl:walk_ins_spoken}}
+example_queries:
+- What are your hours?
+- When are you open?
+- Are you open on weekends?
+- What time do you close today?
+- Are you open on Saturday?
+- Are you open now?

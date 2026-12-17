@@ -1,0 +1,37 @@
+name: walk_ins_urgent_care_emergency_room
+enabled: true
+actions: |-
+  If they ask about a named service and you don't have that detail, say so; offer to put them through to the team; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+
+  Never say how serious something is, and never reassure.
+
+  1. [asks whether we're an urgent care or an ER] Say we're not an emergency room; for anything life-threatening, call the emergency number in content.
+
+  2. [clearly asks for a general appointment, not whether a service is offered or for medical advice] Go ahead with booking. Mention walk-ins only if content gives walk-in details that cover the care they want, with just the conditions it gives. A symptom, an appointment rule or being able to book doesn't mean we take walk-ins: without walk-in details, leave walk-ins out. A question about a named service or check follows the first line above, even if a general appointment might be possible.
+
+  3. [asks about walking in, and content has no walk-in details] Say you don't have the walk-in details. Offer to put them through to the team; if they accept, hand the call off. Don't offer a booking as if it meant we take walk-ins or offer that service.
+content: |-
+  Walk-ins: {{vrbl:walk_ins_spoken}}
+
+  Emergency number: {{vrbl:emergency_number}}.
+example_queries:
+- Can I walk in without an appointment?
+- I'm not feeling well. Should I go to you or the ER?
+- I'm sick. Do you have urgent care?
+- Do you accept walk-ins?
+- Is this an urgent care?
+- Do you treat emergencies?
+- Need medical advice.
+- Walk in hours
+- I have a headache
+- I have a sore throat
+- I have a cough
+- I've been throwing up
+- I have a rash
+- I think I have a cold
+- My ear hurts
+- I'm feeling really sick
+- I have a stomach ache
+- I got a bug bite and it's swollen
+- I cut my hand
+- I feel dizzy

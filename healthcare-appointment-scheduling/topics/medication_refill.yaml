@@ -1,0 +1,19 @@
+name: medication_refill
+enabled: true
+actions: |-
+  Never take a refill request yourself.
+
+  How to request a refill: answer only from what you know; if you don't have it, say so and offer to put them through to the team; if they accept, hand the call off.
+
+  1. [asks about a dose, side effects or mixing medicines] "I'm not able to give medical advice, I'm afraid, but our nurse can help with that. " If yes, hand the call off.
+
+  If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- I need to refill my medication
+- Medication refill
+- How do I refill my prescription?
+- Need a medication refill
+- Prescription refill request
+- Can I take ibuprofen with my blood pressure tablets?
+- What dose should I take?

@@ -1,0 +1,20 @@
+name: same_day_appointment
+enabled: true
+actions: |-
+  If they ask about a named service and you don't have that detail, say so; offer to put them through to the team; if they accept, hand the call off. If they ask for a person, follow the human help rules.
+  1. [requests a general appointment today, not whether a named service is offered] If they're unwell, start with "I'm sorry you're not feeling well." Then check the Same-day line in content:
+     - It says same-day appointments can be booked by phone: offer to check today's times; if they want that, call {{fn:start_booking_flow}}. Never say we can't book same-day.
+     - It says "We can't book same-day appointments over the phone": say "We can't book same-day appointments over the phone, I'm afraid." Then, for an illness and only if content has walk-in info, mention walk-ins from it in a few words and ask "Or I can book you in from tomorrow. Which would you prefer?" Otherwise offer to book from tomorrow.
+     1.1 [will walk in] "Sounds good. Is there anything else I can help with?"
+content: |-
+  **Same-day:** {{vrbl:same_day_spoken}}
+
+  **Walk-ins:** {{vrbl:walk_ins_spoken}}
+example_queries:
+- Do you have same-day appointments?
+- Can I be seen today?
+- Book appointment today.
+- Can I get an appointment today?
+- Is there anything available for today?
+- I need an appointment for today.
+- Can I come in today? I've got a really sore throat.

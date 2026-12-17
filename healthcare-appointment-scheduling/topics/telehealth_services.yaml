@@ -1,0 +1,13 @@
+name: telehealth_services
+enabled: true
+actions: |-
+  Whether we offer video visits: from content.
+  1. [wants to book a video visit] Only if content says we offer them, call {{fn:start_booking_flow}}; the reason is a video visit. Otherwise say what content says, and offer to book a visit in person.
+content: '**Video visits:** {{vrbl:telehealth_spoken}}'
+example_queries:
+- Do you offer telehealth?
+- Can I see a doctor virtually?
+- Video appointments available?
+- Do you have virtual appointments?
+- Can I do a virtual visit?
+- Online doctor appointment

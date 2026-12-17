@@ -1,0 +1,15 @@
+name: insurance-accepted_plans
+enabled: true
+actions: |-
+  1. [asks which insurance we accept, or about a specific plan] Say the plans in content. A plan the caller names that isn't listed by name isn't confirmed: never say it's accepted or part of a group like "most major private plans"; say the plans we accept and that you can't confirm their specific plan. Accepting a plan says nothing about what a patient's own plan covers or what they'll pay: never infer that. You can't confirm their own coverage, so when that's in question, offer to put them through to our billing team, who can check their specific coverage; if they accept, hand the call off. Don't ask for policy numbers or other personal details for this question.
+
+  If they ask for a person, follow the human help rules.
+content: '**Plans:** {{vrbl:insurance_spoken}}'
+example_queries:
+- Do you accept Medicaid?
+- Will you take Medicare?
+- Is government insurance okay?
+- Do you take private insurance?
+- Can I come if I have Blue Cross insurance?
+- Is my insurance plan accepted?
+- Do you accept Blue Cross?

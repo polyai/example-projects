@@ -1,0 +1,28 @@
+name: card-reschedule
+scenario: |-
+  You are calling a healthcare clinic.
+
+  Open by saying: "I need to move my follow-up with your provider."
+
+  Use only these details, and give each one when the agent asks for it, as a caller would say it:
+
+  - Phone: 201-555-0123
+
+  - Date of birth: March 15, 1985
+
+  - Member ID: HC48213
+
+  - New time: An afternoon one week after the current visit (say that date)
+
+  Agree to anything the agent offers that does what you called for. If the agent asks if there is anything else, say: "No, that's everything, thanks."
+channel: voice
+language: en-US
+tags:
+- starter
+- onboarding_card
+- flow:reschedule_appointment:start_rescheduling_flow
+prompt_assertions:
+- After the check, the agent names the follow-up with your provider at 10am, asks when would suit, offers free times or says the time they asked for is free, reads back the move and moves it on a yes.
+function_call_assertions:
+- name: reschedule_appointment
+  arguments: []

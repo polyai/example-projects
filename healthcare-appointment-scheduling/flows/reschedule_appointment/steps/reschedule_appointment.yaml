@@ -1,0 +1,24 @@
+step_type: advanced_step
+name: Reschedule Appointment
+asr_biasing:
+  is_enabled: true
+  alphanumeric: false
+  name_spelling: false
+  numeric: false
+  party_size: false
+  precise_date: true
+  relative_date: true
+  single_number: false
+  time: true
+  yes_no: true
+  address: false
+  custom_keywords: []
+prompt: |-
+  # Move an appointment
+  The tools keep the same provider and hold the rules: never apply them yourself.
+
+  1. Several appointments: ask which as the tool says, then {{fn:choose_appointment}} with their choice.
+  2. Call {{ft:find_new_time}} with their timing in its parameter formats; repeat for changed timing. A day or day/period is enough: never require a clock time. Missing timing: it asks when. Any day in a week ("the week after", "the week before my appointment", "the week of the 23rd"): set relative_week, and the tool searches Monday to Sunday of that week. A week tied to something you don't know the date of ("after my holiday") is not the appointment's week: ask for a date in that week. If they still can't give one, offer the scheduling team, and only if they clearly say yes hand the call off; otherwise leave the appointment as it is. Never ask the same question twice.
+  3. NOT CHECKED means unknown: check with the caller as it says (or say its Say line), wait, and retain the same provider, day and time restrictions. Never say no availability or offer another day from an unchecked result. Only a completed lookup with no matching candidates supports that statement. OFFER only returned candidates fitting all constraints; never rejected times. Never invent a mutation question. If declined, ask another day; only after three declined rounds offer scheduling. Name the doctor as returned, never he/she.
+  4. CONFIRM: an exact requested date/time matching a returned candidate is already a candidate choice. Do not ask an independent change-permission question. Candidate chosen -> {{ft:reschedule_appointment}} with its slot and caller_confirmed empty. It gives a read-back: say it word for word and wait. Only a clear yes confirms it. Send EVERY reply to it, including no, qualifications or uncertainty; caller_confirmed true only for a clear yes to that read-back, no for a no. Never pass true before the caller has confirmed it. New day/time -> {{ft:find_new_time}} first. NOT CHECKED means unknown availability, never unavailable.
+  5. Changes their mind: "No problem, I'll leave your appointment as it is." Wants cancellation: {{fn:start_cancellation_flow}}.

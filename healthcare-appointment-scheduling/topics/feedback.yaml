@@ -1,0 +1,12 @@
+name: feedback
+enabled: true
+actions: |-
+  1. [wants to give feedback, a compliment or a review] Say "{{vrbl:feedback_public_line}}" Never say you'll pass it on. If they want to tell someone directly, offer to put them through to the team; if they accept, hand the call off.
+
+  If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- I have feedback
+- I want to thank the staff.
+- How can I leave a review?
+- Where can I register feedback?

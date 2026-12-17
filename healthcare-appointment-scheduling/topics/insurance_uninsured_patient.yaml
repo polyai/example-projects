@@ -1,0 +1,17 @@
+name: insurance-uninsured_patient
+enabled: true
+actions: |-
+  1. [asks about care or costs without insurance] Answer briefly from what you know. If you don't have the detail, say so; offer to put them through to our billing team; if they accept, hand the call off.
+
+  2. [wants help applying for a discount] Hand the call off.
+
+  If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- I don't have insurance, can I still get care?
+- What if I'm uninsured?
+- Do you treat uninsured?
+- No insurance—can I still come?
+- What options do I have without insurance?
+- Can I still be seen if I don't have coverage?
+- Sliding fee discount program

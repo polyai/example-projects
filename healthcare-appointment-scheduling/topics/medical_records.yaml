@@ -1,0 +1,24 @@
+name: medical_records
+enabled: true
+actions: |-
+  1. [asks how to get their records] Answer from what you know; if you don't have the detail, say so and offer to put them through to our medical records team; if they accept, hand the call off.
+
+  2. [needs help with a form, a letter or a referral, or wants the records team] Hand the call off.
+
+  3. [wants to change their address, phone number or insurance on file] You can't change their details: offer to put them through to our scheduling team; if they accept, hand the call off.
+
+  If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- How do I get my medical records?
+- Can I get a copy of my records?
+- Can you mail me my medical records?
+- Records release?
+- Can you transfer me to medical records?
+- I need to speak to someone in medical records
+- I need my child's vaccination records
+- Can I get my kid's shot records?
+- I need immunization records for school
+- I need my shot records
+- I need a letter for work
+- Can I update my address?

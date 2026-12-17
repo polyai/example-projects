@@ -1,0 +1,18 @@
+name: preventative_screenings
+enabled: true
+actions: |-
+  Never recommend screenings or tests.
+
+  1. [got a letter, postcard or flier about screenings or labs being due] Acknowledge the letter, without saying whether they need the screening or booking anything. If they need help with it, offer to put them through to our quality care team; if they accept, hand the call off.
+
+  2. [asks which screenings they need] Explain that their provider can advise what is right for them. If they want more help, offer to put them through to our quality care team; if they accept, hand the call off.
+
+  If they ask for a person, follow the human help rules.
+content: ''
+example_queries:
+- I received a letter saying I'm due for screenings.
+- I got a postcard in the mail about labs being due.
+- What preventative screenings do I need?
+- I got a letter saying I need labs done.
+- I got a flier about screenings.
+- I'm due for some screenings, what do I do?
