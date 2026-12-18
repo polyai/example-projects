@@ -1,12 +1,3 @@
-from _gen import *  # <AUTO GENERATED>
-
-# Not referenced by the agent's prompts while the project uses handoff reasons: the agent hands
-# off through the platform's handoff tool, and other functions still call this file in code. It
-# holds the template's routing to OFFICE, LEASING and ON_CALL, which reasons don't do in V1:
-# platform reasons send every handoff to the default destination until per-department reasons are
-# added. Its opening-hours and transfer checks only apply when it is used. To restore the routing,
-# reference {{fn:handoff}} in rules.txt (the person-request and misunderstanding lines) and set
-# the reasons it replaces to not offered on calls, so the agent doesn't get two ways to transfer.
 """Transfers to the management office, the leasing team and the on-call maintenance team.
 
 One model-callable tool, `handoff`, with a reason; `agent_settings/rules.txt` `## Human help`
@@ -21,8 +12,16 @@ system errors go through at any hour. A destination with no number configured sa
 agent keeps helping.
 """
 
+# Not referenced by the agent's prompts while the project uses handoff reasons: the agent hands
+# off through the platform's handoff tool, and other functions still call this file in code. It
+# holds the template's routing to OFFICE, LEASING and ON_CALL, which reasons don't do in V1:
+# platform reasons send every handoff to the default destination until per-department reasons are
+# added. Its opening-hours and transfer checks only apply when it is used. To restore the routing,
+# reference {{fn:handoff}} in rules.txt (the person-request and misunderstanding lines) and set
+# the reasons it replaces to not offered on calls, so the agent doesn't get two ways to transfer.
 import re
 
+from _gen import *  # <AUTO GENERATED>
 from functions import connector_flows, dates, hours, policy
 
 OFFICE, LEASING, ON_CALL = "OFFICE", "LEASING", "ON_CALL"
@@ -101,7 +100,6 @@ def no_number_reply(conv) -> str:
 def _route(conv, reason: str, utterance: str):
     reason = (reason or "").strip().upper() or "SPEAK_TO_HUMAN"
     conv.state.handoff_reason = reason
-    conv.write_metric("HANDOFF_REASON", reason)
     if reason not in ALWAYS_TRANSFER and not open_now(conv):
         conv.write_metric("OUT_OF_HOURS_HANDOFF_REASON", reason)
         return _closed(conv, utterance)
@@ -118,7 +116,6 @@ def _route(conv, reason: str, utterance: str):
             }
         return {"content": no_number_reply(conv)}
     utterance = (utterance or "").strip() or LINES[where]
-    conv.write_metric("HANDOFF_TO", where)
     if (conv.env or "").lower() not in MOCK_ENVS_EXCLUDED:
         conv.log.info("Mock handoff", handoff_reason=reason, handoff_to=where)
         return {"utterance": utterance, "hangup": True}

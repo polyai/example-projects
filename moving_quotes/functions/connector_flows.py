@@ -33,7 +33,7 @@ CONNECTOR_FLOWS_JSON = """
   "quote_and_survey": {
     "ready_with": [],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your moving software (e.g. SmartMoving, Supermove): find open estimator survey slots, book an in-home or video survey, and save the lead with the move details and the phone range given.",
     "switch": "quote_and_survey_flow_enabled"
@@ -43,8 +43,7 @@ CONNECTOR_FLOWS_JSON = """
       "slack"
     ],
     "suggest": [
-      "slack",
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your moving software or office inbox (e.g. SmartMoving, Supermove, a shared email inbox): save a message with the caller's name, number and what it's about.",
     "switch": "take_message_flow_enabled"

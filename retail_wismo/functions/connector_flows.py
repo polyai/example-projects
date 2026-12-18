@@ -29,19 +29,25 @@ CONNECTOR_FLOWS_JSON = """
 {
   "track_order": {
     "ready_with": [],
-    "suggest": [],
+    "suggest": [
+      "shopify"
+    ],
     "custom_integration": "Your order system: find the customer's orders and where each shipment is.",
     "switch": "track_order_flow_enabled"
   },
   "change_address": {
     "ready_with": [],
-    "suggest": [],
+    "suggest": [
+      "shopify"
+    ],
     "custom_integration": "Your order system: change the delivery address on an order that hasn't shipped.",
     "switch": "change_address_flow_enabled"
   },
   "cancel_order": {
     "ready_with": [],
-    "suggest": [],
+    "suggest": [
+      "shopify"
+    ],
     "custom_integration": "Your order system: cancel an order that hasn't shipped.",
     "switch": "cancel_order_flow_enabled"
   }

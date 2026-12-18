@@ -37,8 +37,7 @@ CONNECTOR_FLOWS_JSON = """
       "slack"
     ],
     "suggest": [
-      "slack",
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your inbox, CRM or team chat (e.g. Gmail, HubSpot, Slack): save the caller's message with who it's for, their name and their number.",
     "switch": "take_message_flow_enabled"
@@ -48,8 +47,7 @@ CONNECTOR_FLOWS_JSON = """
       "slack"
     ],
     "suggest": [
-      "slack",
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your alerts (e.g. a text to the owner's phone, Slack, PagerDuty): send an urgent flag with the caller's name, number and what's wrong, and add any message they leave to it.",
     "switch": "urgent_flow_enabled"

@@ -32,16 +32,14 @@ CONNECTOR_FLOWS_JSON = """
 {
   "dispatch": {
     "ready_with": [],
-    "suggest": [
-      "zapierApp"
-    ],
+    "suggest": [],
     "custom_integration": "Your towing dispatch software (e.g. Towbook): create a roadside job with the service, location, vehicle, destination, agreed price and the caller's name and number, flagged urgent when the caller is on a highway or in danger.",
     "switch": "dispatch_flow_enabled"
   },
   "take_message": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your towing dispatch software or office inbox (e.g. Towbook, a shared email inbox): save a message with the caller's name, number, any job number and what it's about.",
     "switch": "take_message_flow_enabled"

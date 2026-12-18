@@ -1,16 +1,15 @@
-from _gen import *  # <AUTO GENERATED>
-
-# Not referenced by the agent's prompts while the project uses handoff reasons: the agent hands
-# off through the platform's handoff tool, and other functions still call this file in code.
-# Its opening-hours and transfer checks only apply when it is used. To switch to code handoffs,
-# reference {{fn:handoff}} in rules.txt (the person-request and misunderstanding lines) and set
-# the reasons it replaces to not offered on calls, so the agent doesn't get two ways to transfer.
 """One transfer tool. When to call it is prompting (rules.txt ## Human help); this just transfers.
 
 Task tools that must hand the call over (a number that can't be caught, a system error, a task
 switched off) call required_handoff with their own reason and line.
 """
 
+# Not referenced by the agent's prompts while the project uses handoff reasons: the agent hands
+# off through the platform's handoff tool, and other functions still call this file in code.
+# Its opening-hours and transfer checks only apply when it is used. To switch to code handoffs,
+# reference {{fn:handoff}} in rules.txt (the person-request and misunderstanding lines) and set
+# the reasons it replaces to not offered on calls, so the agent doesn't get two ways to transfer.
+from _gen import *  # <AUTO GENERATED>
 from functions import connector_flows, dates, hours
 
 DESTINATION = "store_team"  # config/handoffs.yaml
@@ -78,7 +77,6 @@ def required_handoff(conv: Conversation, reason: str, utterance: str):
     reason = (reason or "").strip().upper() or "SPEAK_TO_HUMAN"
     utterance = (utterance or "").strip() or DEFAULT_HANDOFF_UTTERANCE
     conv.state.handoff_reason = reason
-    conv.write_metric("HANDOFF_REASON", reason)
     if not open_now(conv) and reason not in ALWAYS_TRANSFER:
         conv.write_metric("OUT_OF_HOURS_HANDOFF_REASON", reason)
         if conv.current_flow:
@@ -89,7 +87,6 @@ def required_handoff(conv: Conversation, reason: str, utterance: str):
             "No transfer number configured", handoff_to=DESTINATION, reason=reason
         )
         return no_number_reply(conv)
-    conv.write_metric("HANDOFF_TO", DESTINATION)
     if (conv.env or "").lower() not in LIVE_ENVS:
         conv.log.info("Mock handoff", handoff_reason=reason, handoff_to=DESTINATION)
         return {"utterance": utterance, "hangup": True}

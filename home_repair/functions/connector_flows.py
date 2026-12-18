@@ -41,7 +41,7 @@ CONNECTOR_FLOWS_JSON = """
       "calcom"
     ],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your field-service or job-management system (e.g. ServiceTitan, Housecall Pro, Jobber): search open arrival windows and book a repair visit or estimate for a new customer, with the trade, the problem, the address and the caller's number.",
     "switch": "book_visit_flow_enabled"
@@ -49,7 +49,7 @@ CONNECTOR_FLOWS_JSON = """
   "urgent_report": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your field-service or job-management system (e.g. ServiceTitan, Housecall Pro, Jobber), or your on-call alerting: create an urgent job or alert for the on-call technician with the hazard, the address and the caller's number.",
     "switch": "urgent_report_flow_enabled"
@@ -57,7 +57,7 @@ CONNECTOR_FLOWS_JSON = """
   "take_message": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your field-service or job-management system (e.g. ServiceTitan, Housecall Pro, Jobber), CRM or office inbox: log a message or lead with the caller's name, number and message.",
     "switch": "take_message_flow_enabled"

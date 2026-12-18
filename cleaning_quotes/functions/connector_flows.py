@@ -37,7 +37,7 @@ CONNECTOR_FLOWS_JSON = """
   "quote_and_book": {
     "ready_with": [],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your cleaning booking system (e.g. Jobber, ZenMaid, Launch27): search open crew arrival windows and book a clean with its type, the home's size, any plan and add-ons, the price quoted, the address, access and the caller's number.",
     "switch": "quote_and_book_flow_enabled"
@@ -45,7 +45,7 @@ CONNECTOR_FLOWS_JSON = """
   "urgent_report": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your cleaning booking system (e.g. Jobber, ZenMaid, Launch27) or the owner's alert line: create an urgent alert with what happened and the caller's name and number.",
     "switch": "urgent_report_flow_enabled"
@@ -53,7 +53,7 @@ CONNECTOR_FLOWS_JSON = """
   "take_message": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your cleaning booking system (e.g. Jobber, ZenMaid, Launch27), CRM or office inbox: log a message with the caller's name, number and message.",
     "switch": "take_message_flow_enabled"

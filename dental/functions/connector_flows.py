@@ -30,7 +30,7 @@ CONNECTOR_FLOWS_JSON = """
   "book_appointment": {
     "ready_with": [],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your dental practice management system (e.g. Dentrix, Open Dental, Eaglesoft): find the patient, search open slots, and book, confirm, move or cancel appointments.",
     "switch": "book_appointment_flow_enabled"
@@ -38,7 +38,7 @@ CONNECTOR_FLOWS_JSON = """
   "confirm_appointment": {
     "ready_with": [],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your dental practice management system (e.g. Dentrix, Open Dental, Eaglesoft): find the patient, search open slots, and book, confirm, move or cancel appointments.",
     "switch": "confirm_appointment_flow_enabled"
@@ -46,7 +46,7 @@ CONNECTOR_FLOWS_JSON = """
   "reschedule_appointment": {
     "ready_with": [],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your dental practice management system (e.g. Dentrix, Open Dental, Eaglesoft): find the patient, search open slots, and book, confirm, move or cancel appointments.",
     "switch": "reschedule_appointment_flow_enabled"
@@ -54,7 +54,7 @@ CONNECTOR_FLOWS_JSON = """
   "cancel_appointment": {
     "ready_with": [],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your dental practice management system (e.g. Dentrix, Open Dental, Eaglesoft): find the patient, search open slots, and book, confirm, move or cancel appointments.",
     "switch": "cancel_appointment_flow_enabled"

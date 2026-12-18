@@ -31,16 +31,14 @@ CONNECTOR_FLOWS_JSON = """
   "book_class": {
     "ready_with": [],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your membership and class booking system (e.g. Mindbody, Glofox, ABC Fitness): find the member by phone number and their plan, list the class timetable with free spaces, and book a class for a member or a first-time visitor.",
     "switch": "book_class_flow_enabled"
   },
   "join_plan": {
     "ready_with": [],
-    "suggest": [
-      "zapierApp"
-    ],
+    "suggest": [],
     "custom_integration": "Your membership system or CRM (e.g. Mindbody, Glofox, ABC Fitness): record a new-member lead with the caller's name, number and the plan they want, or send them the online join link.",
     "switch": "join_plan_flow_enabled"
   },
@@ -59,7 +57,7 @@ CONNECTOR_FLOWS_JSON = """
   "take_message": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your CRM, help desk or team inbox (e.g. the messaging in Mindbody, Glofox or ABC Fitness): save a message with the caller's name, number, topic and an urgent flag for injuries.",
     "switch": "take_message_flow_enabled"

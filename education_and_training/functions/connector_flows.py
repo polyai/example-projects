@@ -33,9 +33,7 @@ CONNECTOR_FLOWS_JSON = """
 {
   "course_enquiry": {
     "ready_with": [],
-    "suggest": [
-      "zapierApp"
-    ],
+    "suggest": [],
     "custom_integration": "Your student information system or CRM (e.g. PowerSchool, Ellucian, Salesforce Education Cloud): create an enquiry or lead with the caller's name, number, the course they're interested in and when they'd like to start.",
     "switch": "course_enquiry_flow_enabled"
   },
@@ -44,23 +42,21 @@ CONNECTOR_FLOWS_JSON = """
       "calcom"
     ],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your admissions calendar or CRM (e.g. PowerSchool, Ellucian, Salesforce Education Cloud): list free campus tour and open-day times, and book one with the caller's name and number.",
     "switch": "book_tour_flow_enabled"
   },
   "report_absence": {
     "ready_with": [],
-    "suggest": [
-      "zapierApp"
-    ],
+    "suggest": [],
     "custom_integration": "Your student information system (e.g. PowerSchool, Ellucian, Salesforce Education Cloud): find the student by the contact number on their record, and record an absence with the days and a reason category.",
     "switch": "report_absence_flow_enabled"
   },
   "take_message": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your CRM, help desk or the office inbox (e.g. PowerSchool, Ellucian, Salesforce Education Cloud): save a message with the caller's name, number, topic and what it's about.",
     "switch": "take_message_flow_enabled"

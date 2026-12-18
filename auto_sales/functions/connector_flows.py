@@ -41,7 +41,7 @@ CONNECTOR_FLOWS_JSON = """
   "book_appointment": {
     "ready_with": [],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your CRM's sales calendar (e.g. VinSolutions, DealerSocket, or a calendar fed by your inventory feed): find free test-drive and trade-in appraisal times and book one as a lead appointment.",
     "switch": "book_appointment_flow_enabled"
@@ -57,8 +57,7 @@ CONNECTOR_FLOWS_JSON = """
       "slack"
     ],
     "suggest": [
-      "slack",
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your CRM's lead inbox (e.g. VinSolutions, DealerSocket, or a lead email your inventory feed provider routes): create a lead with the caller's name, number, topic and message for the sales team.",
     "switch": "take_message_flow_enabled"

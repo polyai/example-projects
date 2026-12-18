@@ -42,24 +42,20 @@ CONNECTOR_FLOWS_JSON = """
   },
   "report_outage": {
     "ready_with": [],
-    "suggest": [
-      "zapierApp"
-    ],
+    "suggest": [],
     "custom_integration": "Your billing and CRM system (e.g. SAP IS-U, Oracle Utilities, Salesforce), or your outage management system: list known outages by ZIP code or postcode with an estimated restore time, and log a fault report with a reference.",
     "switch": "report_outage_flow_enabled"
   },
   "moving_home": {
     "ready_with": [],
-    "suggest": [
-      "zapierApp"
-    ],
+    "suggest": [],
     "custom_integration": "Your billing and CRM system (e.g. SAP IS-U, Oracle Utilities, Salesforce): record a move-out date and new address on the account and return a reference.",
     "switch": "moving_home_flow_enabled"
   },
   "take_message": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your billing and CRM system (e.g. SAP IS-U, Oracle Utilities, Salesforce): create a callback task or case with the caller's name, number and message, and return a reference.",
     "switch": "take_message_flow_enabled"

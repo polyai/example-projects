@@ -1,4 +1,8 @@
-from _gen import *  # <AUTO GENERATED>
+"""One transfer tool. When to call it is prompting (rules.txt # Human help); this just transfers.
+
+Task tools that must hand the call over (hazards, API failures, new customers) call
+required_handoff with their own reason, line and queue.
+"""
 
 # Not referenced by the agent's prompts while the project uses handoff reasons: the agent hands
 # off through the platform's handoff tool, and other functions still call this file in code. It
@@ -8,14 +12,9 @@ from _gen import *  # <AUTO GENERATED>
 # the routing, reference {{fn:handoff}} in rules.txt (the person-request and misunderstanding
 # lines) and set the reasons it replaces to not offered on calls, so the agent doesn't get two
 # ways to transfer.
-"""One transfer tool. When to call it is prompting (rules.txt # Human help); this just transfers.
-
-Task tools that must hand the call over (hazards, API failures, new customers) call
-required_handoff with their own reason, line and queue.
-"""
-
 import re
 
+from _gen import *  # <AUTO GENERATED>
 from functions.utils import next_opening, variant_attr
 
 DEFAULT_DESTINATION = "CUSTOMER_CARE"
@@ -167,8 +166,6 @@ def required_handoff(
 
     conv.state.handoff_reason = reason
     conv.state.handoff_destination = destination
-    conv.write_metric("HANDOFF_REASON", reason)
-    conv.write_metric("HANDOFF_TO", destination)
 
     if (
         conv.state.is_ooh and not emergency

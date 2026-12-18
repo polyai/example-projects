@@ -1,10 +1,3 @@
-from _gen import *  # <AUTO GENERATED>
-
-# Not referenced by the agent's prompts while the project uses handoff reasons: the agent hands
-# off through the platform's handoff tool, and other functions still call this file in code.
-# Its opening-hours and transfer checks only apply when it is used. To switch to code handoffs,
-# reference {{fn:handoff}} in rules.txt (the person-request and misunderstanding lines) and set
-# the reasons it replaces to not offered on calls, so the agent doesn't get two ways to transfer.
 """One transfer tool, `handoff`, the "call us" line, and the fallbacks tools use when they can't
 finish.
 
@@ -24,6 +17,12 @@ Task tools call `required_handoff` (a task switched off in functions/connector_f
 matters never transfer: they are flagged (flows/urgent_matter) after the safety line.
 """
 
+# Not referenced by the agent's prompts while the project uses handoff reasons: the agent hands
+# off through the platform's handoff tool, and other functions still call this file in code.
+# Its opening-hours and transfer checks only apply when it is used. To switch to code handoffs,
+# reference {{fn:handoff}} in rules.txt (the person-request and misunderstanding lines) and set
+# the reasons it replaces to not offered on calls, so the agent doesn't get two ways to transfer.
+from _gen import *  # <AUTO GENERATED>
 from functions import connector_flows, dates, hours
 
 DESTINATION = "front_desk"  # config/handoffs.yaml
@@ -117,7 +116,6 @@ def office_status(conv) -> str:
 
 def _put_through(conv, reason: str, utterance: str):
     to = destination(conv)
-    conv.write_metric("HANDOFF_TO", to)
     if (conv.env or "").lower() not in LIVE_ENVS:
         conv.log.info("Mock handoff", handoff_reason=reason, handoff_to=to)
         return {"utterance": utterance, "hangup": True}
@@ -132,7 +130,6 @@ def transfer(conv, reason: str, utterance: str = ""):
     """Put the caller through to the front desk, or say why not: no number, or closed."""
     reason = _reason(reason)
     conv.state.handoff_reason = reason
-    conv.write_metric("HANDOFF_REASON", reason)
     if not transfers_enabled(conv):
         return _not_connected(offer(conv))
     if not open_now(conv):
@@ -158,7 +155,6 @@ def cant_finish(conv, reason: str, what: str):
         )
     reason = _reason(reason)
     conv.state.handoff_reason = reason
-    conv.write_metric("HANDOFF_REASON", reason)
     if conv.current_flow:
         conv.exit_flow()
     return (

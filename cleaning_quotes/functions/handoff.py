@@ -1,10 +1,3 @@
-from _gen import *  # <AUTO GENERATED>
-
-# Not referenced by the agent's prompts while the project uses handoff reasons: the agent hands
-# off through the platform's handoff tool, and other functions still call this file in code.
-# Its opening-hours and transfer checks only apply when it is used. To switch to code handoffs,
-# reference {{fn:handoff}} in rules.txt (the person-request and misunderstanding lines) and set
-# the reasons it replaces to not offered on calls, so the agent doesn't get two ways to transfer.
 """One transfer tool. When to call it is prompting (rules.txt ## Human help); this just transfers.
 
 Task tools that must hand the call over (a number they couldn't take, a system error, a
@@ -17,6 +10,12 @@ unreadable hours count as open. A system error still transfers. Urgent reports n
 transfer: they are flagged at once (flows/urgent_report).
 """
 
+# Not referenced by the agent's prompts while the project uses handoff reasons: the agent hands
+# off through the platform's handoff tool, and other functions still call this file in code.
+# Its opening-hours and transfer checks only apply when it is used. To switch to code handoffs,
+# reference {{fn:handoff}} in rules.txt (the person-request and misunderstanding lines) and set
+# the reasons it replaces to not offered on calls, so the agent doesn't get two ways to transfer.
+from _gen import *  # <AUTO GENERATED>
 from functions import connector_flows, dates, hours
 
 DESTINATION = "OFFICE"  # config/handoffs.yaml, the default
@@ -71,7 +70,6 @@ def required_handoff(conv, reason: str, utterance: str = ""):
     """Put the caller through to the office, or say why not when it's closed or has no number."""
     reason = (reason or "").strip().upper() or "UNSPECIFIED"
     conv.state.handoff_reason = reason
-    conv.write_metric("HANDOFF_REASON", reason)
     if not open_now(conv) and reason not in ALWAYS_TRANSFER:
         conv.write_metric("OUT_OF_HOURS_HANDOFF_REASON", reason)
         if conv.current_flow:
@@ -97,7 +95,6 @@ def required_handoff(conv, reason: str, utterance: str = ""):
             if connector_flows.flow_enabled(conv, "take_message")
             else NO_NUMBER_NO_MESSAGE
         )
-    conv.write_metric("HANDOFF_TO", DESTINATION)
     line = utterance or DEFAULT_HANDOFF_UTTERANCE
     if (conv.env or "").lower() not in MOCK_ENVS_EXCLUDED:
         conv.log.info("Mock handoff", handoff_reason=reason, handoff_to=DESTINATION)

@@ -1,10 +1,3 @@
-from _gen import *  # <AUTO GENERATED>
-
-# Not referenced by the agent's prompts while the project uses handoff reasons: the agent hands
-# off through the platform's handoff tool, and other functions still call this file in code.
-# Its opening-hours and transfer checks only apply when it is used. To switch to code handoffs,
-# reference {{fn:handoff}} in rules.txt (the person-request and misunderstanding lines) and set
-# the reasons it replaces to not offered on calls, so the agent doesn't get two ways to transfer.
 """Transfers to the office.
 
 Two ways in, one route:
@@ -22,6 +15,12 @@ hours are never closed. A destination with no number configured gets a plain "ca
 you on this call" and the agent keeps helping. Urgent reports never wait on a transfer.
 """
 
+# Not referenced by the agent's prompts while the project uses handoff reasons: the agent hands
+# off through the platform's handoff tool, and other functions still call this file in code.
+# Its opening-hours and transfer checks only apply when it is used. To switch to code handoffs,
+# reference {{fn:handoff}} in rules.txt (the person-request and misunderstanding lines) and set
+# the reasons it replaces to not offered on calls, so the agent doesn't get two ways to transfer.
+from _gen import *  # <AUTO GENERATED>
 from functions import connector_flows, dates, hours
 
 DESTINATION = "office"  # config/handoffs.yaml
@@ -63,7 +62,6 @@ def transfer(conv, reason: str, utterance: str):
     reason = (reason or "").strip().upper() or "UNSPECIFIED"
     utterance = (utterance or "").strip() or DEFAULT_LINE
     conv.state.handoff_reason = reason
-    conv.write_metric("HANDOFF_REASON", reason)
     if not open_now(conv) and reason not in ALWAYS_TRANSFER:
         conv.write_metric("OUT_OF_HOURS_HANDOFF_REASON", reason)
         if conv.current_flow:
@@ -87,7 +85,6 @@ def transfer(conv, reason: str, utterance: str):
             if connector_flows.flow_enabled(conv, "take_message")
             else NO_NUMBER_NO_MESSAGE
         )
-    conv.write_metric("HANDOFF_TO", DESTINATION)
     if (conv.env or "").lower() not in MOCK_ENVS_EXCLUDED:
         conv.log.info("Mock handoff", handoff_reason=reason, handoff_to=DESTINATION)
         return {"utterance": utterance, "hangup": True}

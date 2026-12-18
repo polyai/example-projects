@@ -31,8 +31,7 @@ CONNECTOR_FLOWS_JSON = """
   "buyer_appointment": {
     "ready_with": [],
     "suggest": [
-      "calcom",
-      "zapierApp"
+      "googleCalendar"
     ],
     "custom_integration": "Your listings feed and real estate CRM (e.g. an MLS or IDX feed, Follow Up Boss, kvCORE): look up a listing by address or number, search active listings, find an agent's free times, book the showing or buyer call, and create the buyer lead.",
     "switch": "buyer_appointment_flow_enabled"
@@ -40,8 +39,7 @@ CONNECTOR_FLOWS_JSON = """
   "seller_valuation": {
     "ready_with": [],
     "suggest": [
-      "calcom",
-      "zapierApp"
+      "googleCalendar"
     ],
     "custom_integration": "Your real estate CRM and agents' calendars (e.g. Follow Up Boss, kvCORE): find an agent's free times, book the valuation visit, and create the seller lead.",
     "switch": "seller_valuation_flow_enabled"
@@ -49,7 +47,7 @@ CONNECTOR_FLOWS_JSON = """
   "urgent_report": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your real estate CRM or alerting (e.g. Follow Up Boss, kvCORE, a paging service): flag the urgent report and alert the managing broker straight away.",
     "switch": "urgent_report_flow_enabled"
@@ -57,7 +55,7 @@ CONNECTOR_FLOWS_JSON = """
   "take_message": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your real estate CRM or office inbox (e.g. Follow Up Boss, kvCORE): save the caller's message with their name and number for the office.",
     "switch": "take_message_flow_enabled"

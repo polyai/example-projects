@@ -175,8 +175,6 @@ def transfer(conv, reason: str, utterance: str = ""):
     destination = REASON_TO_TARGET.get(reason, "DEFAULT")
 
     conv.state.handoff_reason = reason
-    conv.write_metric("HANDOFF_REASON", reason)
-    conv.write_metric("HANDOFF_TO", destination)
 
     if transfer_closed(conv, reason):
         conv.write_metric("OUT_OF_HOURS_HANDOFF_REASON", reason)

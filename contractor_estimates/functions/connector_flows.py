@@ -37,8 +37,7 @@ CONNECTOR_FLOWS_JSON = """
   "book_site_visit": {
     "ready_with": [],
     "suggest": [
-      "calcom",
-      "zapierApp"
+      "googleCalendar"
     ],
     "custom_integration": "Your CRM or project-management system (e.g. JobNimbus, Buildertrend): search open estimator slots, then create the lead and book the site visit with the project type, scope, budget, timing, address and the caller's number.",
     "switch": "book_site_visit_flow_enabled"
@@ -46,7 +45,7 @@ CONNECTOR_FLOWS_JSON = """
   "job_site_issue": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your CRM or project-management system (e.g. JobNimbus, Buildertrend), or the project manager's alert line: flag an urgent issue on the job with what happened, the address and the caller's number.",
     "switch": "job_site_issue_flow_enabled"
@@ -54,7 +53,7 @@ CONNECTOR_FLOWS_JSON = """
   "take_message": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your CRM or project-management system (e.g. JobNimbus, Buildertrend) or office inbox: log a message or lead with the caller's name, number and message.",
     "switch": "take_message_flow_enabled"

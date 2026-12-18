@@ -40,16 +40,14 @@ CONNECTOR_FLOWS_JSON = """
   "book_tour": {
     "ready_with": [],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your property management or leasing system (e.g. Entrata, Yardi, AppFolio, Buildium): find free tour times and book a tour with the prospect's name, number and the size of home.",
     "switch": "book_tour_flow_enabled"
   },
   "report_repair": {
     "ready_with": [],
-    "suggest": [
-      "zapierApp"
-    ],
+    "suggest": [],
     "custom_integration": "Your property management system (e.g. AppFolio, Buildium, Yardi, Entrata): check the building and apartment, and create a work order with the problem, priority, entry permission, pets and contact number.",
     "switch": "report_repair_flow_enabled"
   },
@@ -62,7 +60,7 @@ CONNECTOR_FLOWS_JSON = """
   "take_message": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your office inbox, CRM or property management system (e.g. AppFolio, Buildium, Yardi, Entrata): save the message with the caller's name, number, apartment and topic.",
     "switch": "take_message_flow_enabled"

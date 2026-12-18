@@ -30,16 +30,14 @@ CONNECTOR_FLOWS_JSON = """
 {
   "report_claim": {
     "ready_with": [],
-    "suggest": [
-      "zapierApp"
-    ],
+    "suggest": [],
     "custom_integration": "Your agency management system (e.g. Applied Epic, HawkSoft, EZLynx): find the client and their policies by policy number or phone, and record a first notice of loss on the policy.",
     "switch": "report_claim_flow_enabled"
   },
   "take_message": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your agency management system (e.g. Applied Epic, HawkSoft, EZLynx) or CRM: add a message or activity for the team, with the caller's name, number and what it's about.",
     "switch": "take_message_flow_enabled"
@@ -47,17 +45,14 @@ CONNECTOR_FLOWS_JSON = """
   "quote_request": {
     "ready_with": [],
     "suggest": [
-      "calcom",
-      "zapierApp"
+      "googleCalendar"
     ],
     "custom_integration": "Your agency management system (e.g. Applied Epic, HawkSoft, EZLynx) or CRM: create the new-business lead with its summary, read the licensed agents' free callback times, and book a callback.",
     "switch": "quote_request_flow_enabled"
   },
   "follow_up": {
     "ready_with": [],
-    "suggest": [
-      "zapierApp"
-    ],
+    "suggest": [],
     "custom_integration": "Your agency management system (e.g. Applied Epic, HawkSoft, EZLynx) or CRM: create a follow-up task on the prospect for the month they asked to be contacted.",
     "switch": "follow_up_flow_enabled"
   }

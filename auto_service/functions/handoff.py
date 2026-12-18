@@ -1,10 +1,3 @@
-from _gen import *  # <AUTO GENERATED>
-
-# Not referenced by the agent's prompts while the project uses handoff reasons: the agent hands
-# off through the platform's handoff tool, and other functions still call this file in code.
-# Its opening-hours and transfer checks only apply when it is used. To switch to code handoffs,
-# reference {{fn:handoff}} in rules.txt (the person-request and misunderstanding lines) and set
-# the reasons it replaces to not offered on calls, so the agent doesn't get two ways to transfer.
 """Transfers to the service desk.
 
 Two ways in, one route:
@@ -21,6 +14,12 @@ hours never count as closed. A destination with no number configured gets a plai
 you on this call" and the agent keeps helping.
 """
 
+# Not referenced by the agent's prompts while the project uses handoff reasons: the agent hands
+# off through the platform's handoff tool, and other functions still call this file in code.
+# Its opening-hours and transfer checks only apply when it is used. To switch to code handoffs,
+# reference {{fn:handoff}} in rules.txt (the person-request and misunderstanding lines) and set
+# the reasons it replaces to not offered on calls, so the agent doesn't get two ways to transfer.
+from _gen import *  # <AUTO GENERATED>
 from functions import connector_flows, dates, hours
 
 DESTINATION = "service_desk"  # config/handoffs.yaml
@@ -80,7 +79,6 @@ def transfer(conv, reason: str, utterance: str):
     reason = (reason or "").strip().upper() or "UNSPECIFIED"
     utterance = (utterance or "").strip() or DEFAULT_UTTERANCE
     conv.state.handoff_reason = reason
-    conv.write_metric("HANDOFF_REASON", reason)
 
     if out_of_hours(conv) and reason not in ALWAYS_TRANSFER:
         conv.write_metric("OUT_OF_HOURS_HANDOFF_REASON", reason)
@@ -96,7 +94,6 @@ def transfer(conv, reason: str, utterance: str):
             else NO_NUMBER_NO_MESSAGE
         )
 
-    conv.write_metric("HANDOFF_TO", DESTINATION)
     if (conv.env or "").lower() not in MOCK_ENVS_EXCLUDED:
         conv.log.info("Mock handoff", handoff_reason=reason, handoff_to=DESTINATION)
         return {"utterance": utterance, "hangup": True}

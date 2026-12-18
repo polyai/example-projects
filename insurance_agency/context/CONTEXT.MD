@@ -18,10 +18,10 @@ For independent and captive insurance agencies. Existing clients can report a ne
 
 | Flow            | Suggest          | Custom integration                                                                         |
 | --------------- | ---------------- | ------------------------------------------------------------------------------------------ |
-| `report_claim`  | `zapierApp`         | Agency management system (Applied Epic, HawkSoft, EZLynx): find the client, record the FNOL |
-| `take_message`  | `zapierApp`         | AMS or CRM: add a message or activity                                                       |
-| `quote_request` | `calcom`, `zapierApp` | AMS or CRM: create the lead, read free callback times, book a callback                    |
-| `follow_up`     | `zapierApp`         | AMS or CRM: a follow-up task for the month asked                                            |
+| `report_claim`  | none             | Agency management system (Applied Epic, HawkSoft, EZLynx): find the client, record the FNOL |
+| `take_message`  | `slack`          | AMS or CRM: add a message or activity                                                       |
+| `quote_request` | `googleCalendar` | AMS or CRM: create the lead, read free callback times, book a callback                    |
+| `follow_up`     | none             | AMS or CRM: a follow-up task for the month asked                                            |
 
 ## Defaults to confirm
 

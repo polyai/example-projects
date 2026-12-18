@@ -54,16 +54,14 @@ CONNECTOR_FLOWS_JSON = """
   },
   "housekeeping": {
     "ready_with": [],
-    "suggest": [
-      "zapierApp"
-    ],
+    "suggest": [],
     "custom_integration": "Your property management system or housekeeping app (e.g. Cloudbeds, Mews, Opera): find the guest's current stay and room, and create a housekeeping task for it.",
     "switch": "housekeeping_flow_enabled"
   },
   "take_message": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Where the front desk picks up messages (e.g. the Cloudbeds, Mews or Opera guest messaging inbox, or an email inbox): save a message with the caller's name, number and what it's about.",
     "switch": "take_message_flow_enabled"

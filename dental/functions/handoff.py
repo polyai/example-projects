@@ -328,8 +328,6 @@ def _route(conv: Conversation, reason: str, utterance: str):
 
     if conv.env in ("sandbox", "draft"):
         conv.log.info("Mock handoff", handoff_reason=reason, handoff_to=handoff_to)
-        conv.write_metric("HANDOFF_REASON", reason)
-        conv.write_metric("HANDOFF_TO", handoff_to)
         return {"utterance": utterance, "hangup": True}
     return conv.call_handoff(destination=handoff_to, reason=reason, utterance=utterance)
 

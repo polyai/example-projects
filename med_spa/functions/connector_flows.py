@@ -31,7 +31,7 @@ CONNECTOR_FLOWS_JSON = """
   "book_consultation": {
     "ready_with": [],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your med spa booking software (e.g. Boulevard, Zenoti, Mangomint): find the client, search open consultation slots, book, move or cancel consultations, and send the deposit payment link.",
     "switch": "book_consultation_flow_enabled"
@@ -39,7 +39,7 @@ CONNECTOR_FLOWS_JSON = """
   "reschedule_consultation": {
     "ready_with": [],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your med spa booking software (e.g. Boulevard, Zenoti, Mangomint): find the client, search open consultation slots, book, move or cancel consultations, and send the deposit payment link.",
     "switch": "reschedule_consultation_flow_enabled"
@@ -47,7 +47,7 @@ CONNECTOR_FLOWS_JSON = """
   "cancel_consultation": {
     "ready_with": [],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your med spa booking software (e.g. Boulevard, Zenoti, Mangomint): find the client, search open consultation slots, book, move or cancel consultations, and send the deposit payment link.",
     "switch": "cancel_consultation_flow_enabled"
@@ -57,8 +57,7 @@ CONNECTOR_FLOWS_JSON = """
       "slack"
     ],
     "suggest": [
-      "slack",
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your med spa booking software or team inbox (e.g. Boulevard, Zenoti, Mangomint): create a message or task for the team with the caller's name, number and message, flagged when urgent.",
     "switch": "take_message_flow_enabled"

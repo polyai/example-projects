@@ -31,16 +31,14 @@ CONNECTOR_FLOWS_JSON = """
   "book_service": {
     "ready_with": [],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your shop management system (e.g. Tekmetric, Shopmonkey, Mitchell 1): find open service slots, and book an appointment with the customer, the car and the work needed.",
     "switch": "book_service_flow_enabled"
   },
   "tow_in": {
     "ready_with": [],
-    "suggest": [
-      "zapierApp"
-    ],
+    "suggest": [],
     "custom_integration": "Your shop management system (e.g. Tekmetric, Shopmonkey, Mitchell 1): create a tow-in job with the customer, the car and the warning sign, and alert the service desk.",
     "switch": "tow_in_flow_enabled"
   },
@@ -53,7 +51,7 @@ CONNECTOR_FLOWS_JSON = """
   "take_message": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your shop management system or inbox (e.g. Tekmetric, Shopmonkey, Mitchell 1, a shared email inbox): save a message with the caller's name, number and what it's about.",
     "switch": "take_message_flow_enabled"

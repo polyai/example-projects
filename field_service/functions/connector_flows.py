@@ -30,7 +30,7 @@ CONNECTOR_FLOWS_JSON = """
   "schedule_appointment": {
     "ready_with": [],
     "suggest": [
-      "calcom",
+      "googleCalendar",
       "zohoBookings"
     ],
     "custom_integration": "Your job-management or booking system: find the customer's visits, search open arrival windows, and book, move or cancel a visit.",
@@ -39,7 +39,7 @@ CONNECTOR_FLOWS_JSON = """
   "confirm_appointment": {
     "ready_with": [],
     "suggest": [
-      "calcom",
+      "googleCalendar",
       "zohoBookings"
     ],
     "custom_integration": "Your job-management or booking system: find the customer's visits, search open arrival windows, and book, move or cancel a visit.",
@@ -48,7 +48,7 @@ CONNECTOR_FLOWS_JSON = """
   "reschedule_appointment": {
     "ready_with": [],
     "suggest": [
-      "calcom",
+      "googleCalendar",
       "zohoBookings"
     ],
     "custom_integration": "Your job-management or booking system: find the customer's visits, search open arrival windows, and book, move or cancel a visit.",
@@ -57,7 +57,7 @@ CONNECTOR_FLOWS_JSON = """
   "cancel_appointment": {
     "ready_with": [],
     "suggest": [
-      "calcom",
+      "googleCalendar",
       "zohoBookings"
     ],
     "custom_integration": "Your job-management or booking system: find the customer's visits, search open arrival windows, and book, move or cancel a visit.",

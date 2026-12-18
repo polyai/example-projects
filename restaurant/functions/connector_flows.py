@@ -71,7 +71,9 @@ CONNECTOR_FLOWS_JSON = """
   },
   "take_message": {
     "ready_with": [],
-    "suggest": [],
+    "suggest": [
+      "slack"
+    ],
     "custom_integration": "Your manager's inbox, helpdesk or CRM (e.g. a shared email, a ticketing tool): create a message with the caller's name, number, topic and text, flagged urgent for an allergic reaction.",
     "switch": "take_message_flow_enabled"
   }

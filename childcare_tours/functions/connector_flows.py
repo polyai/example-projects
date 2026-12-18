@@ -32,9 +32,7 @@ CONNECTOR_FLOWS_JSON = """
 {
   "place_inquiry": {
     "ready_with": [],
-    "suggest": [
-      "zapierApp"
-    ],
+    "suggest": [],
     "custom_integration": "Your childcare management system (e.g. Brightwheel, Procare): read the rooms by age, weekly fees and open places for a start month, and add a family to the waitlist with the parent's name, number, the child's birth or due date, room, schedule and start month.",
     "switch": "place_inquiry_flow_enabled"
   },
@@ -43,7 +41,7 @@ CONNECTOR_FLOWS_JSON = """
       "calcom"
     ],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your tour calendar or childcare management system (e.g. Brightwheel, Procare): list free tour times, and book a tour with the parent's name and number.",
     "switch": "book_tour_flow_enabled"
@@ -51,7 +49,7 @@ CONNECTOR_FLOWS_JSON = """
   "take_message": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your childcare management system's messaging or the director's inbox (e.g. Brightwheel, Procare): save a message with the caller's name, number, topic and what it's about.",
     "switch": "take_message_flow_enabled"

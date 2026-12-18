@@ -1,10 +1,3 @@
-from _gen import *  # <AUTO GENERATED>
-
-# Not referenced by the agent's prompts while the project uses handoff reasons: the agent hands
-# off through the platform's handoff tool, and other functions still call this file in code.
-# Its opening-hours and transfer checks only apply when it is used. To switch to code handoffs,
-# reference {{fn:handoff}} in rules.txt (the person-request and misunderstanding lines) and set
-# the reasons it replaces to not offered on calls, so the agent doesn't get two ways to transfer.
 """Transfers to the office.
 
 One model-callable tool, `handoff`, with a reason; `agent_settings/rules.txt` `## Human help`
@@ -18,6 +11,12 @@ fraud, money already wired, danger at a home) and a system error go through at a
 reason whose destination has no number configured says so and the agent keeps helping.
 """
 
+# Not referenced by the agent's prompts while the project uses handoff reasons: the agent hands
+# off through the platform's handoff tool, and other functions still call this file in code.
+# Its opening-hours and transfer checks only apply when it is used. To switch to code handoffs,
+# reference {{fn:handoff}} in rules.txt (the person-request and misunderstanding lines) and set
+# the reasons it replaces to not offered on calls, so the agent doesn't get two ways to transfer.
+from _gen import *  # <AUTO GENERATED>
 from functions import connector_flows, dates, hours
 
 DESTINATION = "office"  # config/handoffs.yaml
@@ -76,7 +75,6 @@ def no_number_reply(conv) -> str:
 def _route(conv, reason: str, utterance: str):
     reason = (reason or "").strip().upper() or "SPEAK_TO_HUMAN"
     conv.state.handoff_reason = reason
-    conv.write_metric("HANDOFF_REASON", reason)
     if reason not in ALWAYS_TRANSFER and not open_now(conv):
         conv.write_metric("OUT_OF_HOURS_HANDOFF_REASON", reason)
         return _closed(conv)
@@ -86,7 +84,6 @@ def _route(conv, reason: str, utterance: str):
     utterance = (utterance or "").strip() or (
         URGENT_UTTERANCE if reason == "URGENT" else DEFAULT_UTTERANCE
     )
-    conv.write_metric("HANDOFF_TO", DESTINATION)
     if (conv.env or "").lower() not in MOCK_ENVS_EXCLUDED:
         conv.log.info("Mock handoff", handoff_reason=reason, handoff_to=DESTINATION)
         return {"utterance": utterance, "hangup": True}

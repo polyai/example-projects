@@ -68,7 +68,6 @@ def transfer(conv, reason: str, utterance: str = "", offer_message: bool = True)
     utterance = (utterance or "").strip() or DEFAULT_UTTERANCE
     destination = ROUTES.get(reason, DESTINATION)
     conv.state.handoff_reason = reason
-    conv.write_metric("HANDOFF_REASON", reason)
 
     if not spa_open_now(conv) and reason not in ALWAYS_TRANSFER:
         conv.write_metric("OUT_OF_HOURS_HANDOFF_REASON", reason)
@@ -83,7 +82,6 @@ def transfer(conv, reason: str, utterance: str = "", offer_message: bool = True)
             return NO_NUMBER
         return NO_NUMBER_NO_MESSAGE
 
-    conv.write_metric("HANDOFF_TO", destination)
     if (conv.env or "").lower() not in MOCK_ENVS_EXCLUDED:
         conv.log.info("Mock handoff", handoff_reason=reason, handoff_to=destination)
         return {"utterance": utterance, "hangup": True}

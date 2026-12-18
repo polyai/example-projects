@@ -32,7 +32,7 @@ CONNECTOR_FLOWS_JSON = """
   "book_appointment": {
     "ready_with": [],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your veterinary practice management system (e.g. ezyVet, Cornerstone, Vetspire): find the client and their pets, search open slots, and book, move or cancel appointments.",
     "switch": "book_appointment_flow_enabled"
@@ -40,7 +40,7 @@ CONNECTOR_FLOWS_JSON = """
   "reschedule_appointment": {
     "ready_with": [],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your veterinary practice management system (e.g. ezyVet, Cornerstone, Vetspire): find the client and their pets, search open slots, and book, move or cancel appointments.",
     "switch": "reschedule_appointment_flow_enabled"
@@ -48,7 +48,7 @@ CONNECTOR_FLOWS_JSON = """
   "cancel_appointment": {
     "ready_with": [],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your veterinary practice management system (e.g. ezyVet, Cornerstone, Vetspire): find the client and their pets, search open slots, and book, move or cancel appointments.",
     "switch": "cancel_appointment_flow_enabled"
@@ -58,8 +58,7 @@ CONNECTOR_FLOWS_JSON = """
       "slack"
     ],
     "suggest": [
-      "slack",
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your veterinary practice management system or team inbox (e.g. ezyVet, Cornerstone, Vetspire): create a message or task for the clinic team with the caller's name, number, pet and message, flagged when urgent.",
     "switch": "take_message_flow_enabled"

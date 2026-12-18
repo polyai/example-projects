@@ -1,13 +1,3 @@
-from _gen import *  # <AUTO GENERATED>
-
-# Not referenced by the agent's prompts while the project uses handoff reasons: the agent hands
-# off through the platform's handoff tool, and other functions still call this file in code. It
-# holds the template's routing to CLIENT_SERVICE, LICENSED_AGENTS and CLAIMS, which reasons don't
-# do in V1: platform reasons send every handoff to the default destination until per-department
-# reasons are added. Its opening-hours and transfer checks only apply when it is used. To restore
-# the routing, reference {{fn:handoff}} in rules.txt (the person-request and misunderstanding
-# lines) and set the reasons it replaces to not offered on calls, so the agent doesn't get two
-# ways to transfer.
 """One transfer tool. When to call it is prompting (rules.txt ## Human help); this just transfers.
 
 Task tools that must hand the call over (a quote ready for a licensed agent, a task switched off)
@@ -20,6 +10,15 @@ Safety never needs a transfer: the safety_first tool tells the caller to call th
 number.
 """
 
+# Not referenced by the agent's prompts while the project uses handoff reasons: the agent hands
+# off through the platform's handoff tool, and other functions still call this file in code. It
+# holds the template's routing to CLIENT_SERVICE, LICENSED_AGENTS and CLAIMS, which reasons don't
+# do in V1: platform reasons send every handoff to the default destination until per-department
+# reasons are added. Its opening-hours and transfer checks only apply when it is used. To restore
+# the routing, reference {{fn:handoff}} in rules.txt (the person-request and misunderstanding
+# lines) and set the reasons it replaces to not offered on calls, so the agent doesn't get two
+# ways to transfer.
+from _gen import *  # <AUTO GENERATED>
 from functions import connector_flows, dates, hours
 
 DEFAULT_DESTINATION = "CLIENT_SERVICE"
@@ -111,7 +110,6 @@ def required_handoff(
 
     conv.state.handoff_reason = reason
     conv.state.handoff_destination = destination
-    conv.write_metric("HANDOFF_REASON", reason)
 
     if conv.state.is_ooh:
         return _closed(conv, reason)
@@ -124,7 +122,6 @@ def required_handoff(
             if connector_flows.flow_enabled(conv, "take_message")
             else NO_NUMBER_NO_MESSAGE
         )
-    conv.write_metric("HANDOFF_TO", destination)
     if conv.env in ("sandbox", "draft"):
         conv.log.info("Mock handoff", handoff_reason=reason, handoff_to=destination)
         return {"utterance": utterance, "hangup": True}

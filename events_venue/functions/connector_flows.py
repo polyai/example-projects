@@ -44,7 +44,7 @@ CONNECTOR_FLOWS_JSON = """
       "calcom"
     ],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your tour calendar or event CRM (e.g. Tripleseat, Perfect Venue, a shared calendar): list free tour times for a day and book the tour with the caller's name and number.",
     "switch": "book_tour_flow_enabled"
@@ -54,8 +54,7 @@ CONNECTOR_FLOWS_JSON = """
       "slack"
     ],
     "suggest": [
-      "slack",
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your events inbox or event CRM (e.g. Tripleseat, Perfect Venue, a shared email inbox): save the caller's message with their name, number and topic for the events team.",
     "switch": "take_message_flow_enabled"

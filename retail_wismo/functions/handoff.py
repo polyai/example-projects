@@ -1,3 +1,5 @@
+"""One transfer tool: it transfers, or says the team can't be reached. When to call it is prompting."""
+
 from _gen import *  # <AUTO GENERATED>
 
 # Not referenced by the agent's prompts while the project uses handoff reasons: the agent hands
@@ -5,8 +7,6 @@ from _gen import *  # <AUTO GENERATED>
 # Its opening-hours and transfer checks only apply when it is used. To switch to code handoffs,
 # reference {{fn:handoff}} in rules.txt (the person-request and misunderstanding lines) and set
 # the reasons it replaces to not offered on calls, so the agent doesn't get two ways to transfer.
-"""One transfer tool: it transfers, or says the team can't be reached. When to call it is prompting."""
-
 from functions.utils import hours_not_to_hand, next_opening, variant_opening_hours
 
 # Destinations in config/handoffs.yaml (tests/test_handoff.py checks they match).
@@ -87,8 +87,6 @@ def required_handoff(
 
     conv.state.handoff_reason = reason
     conv.state.handoff_destination = destination
-    conv.write_metric("HANDOFF_REASON", reason)
-    conv.write_metric("HANDOFF_TO", destination)
 
     if conv.env in ("sandbox", "draft"):
         conv.log.info("Mock handoff", handoff_reason=reason, handoff_to=destination)

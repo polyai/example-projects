@@ -29,14 +29,16 @@ CONNECTOR_FLOWS_JSON = """
 {
   "check_stock": {
     "ready_with": [],
-    "suggest": [],
+    "suggest": [
+      "shopify"
+    ],
     "custom_integration": "Your point of sale or inventory system (e.g. Shopify POS, Lightspeed, Square): find an item by what the caller says, and read this store's in-store stock count, price and next delivery.",
     "switch": "check_stock_flow_enabled"
   },
   "place_hold": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "shopify"
     ],
     "custom_integration": "Your point of sale or inventory system (e.g. Shopify POS, Lightspeed, Square): reserve in-store stock for pickup under the caller's name and number, return a hold number, and release the hold when it lapses.",
     "switch": "place_hold_flow_enabled"
@@ -44,7 +46,7 @@ CONNECTOR_FLOWS_JSON = """
   "take_message": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your store team's inbox, helpdesk or CRM (e.g. a shared email, Shopify Inbox, a ticketing tool): create a message with the caller's name, number, topic and text, flagged urgent for a product that hurt someone.",
     "switch": "take_message_flow_enabled"

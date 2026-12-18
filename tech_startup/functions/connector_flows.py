@@ -32,9 +32,8 @@ CONNECTOR_FLOWS_JSON = """
   "sales_enquiry": {
     "ready_with": [],
     "suggest": [
-      "calcom",
-      "salesforce",
-      "zapierApp"
+      "googleCalendar",
+      "salesforce"
     ],
     "custom_integration": "Your CRM and demo calendar (e.g. HubSpot, Salesforce, Cal.com, Calendly): create a lead with the caller's name, company, email or number and what they need, and book a demo slot with an invite to their email.",
     "switch": "sales_enquiry_flow_enabled"
@@ -42,7 +41,8 @@ CONNECTOR_FLOWS_JSON = """
   "support_ticket": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "zendesk",
+      "freshdesk"
     ],
     "custom_integration": "Your helpdesk (e.g. Zendesk, Freshdesk, Intercom, Jira Service Management): create a ticket with the caller's name, account email, the issue and its urgency, and return its reference.",
     "switch": "support_ticket_flow_enabled"
@@ -50,7 +50,7 @@ CONNECTOR_FLOWS_JSON = """
   "take_message": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your inbox, CRM or team chat (e.g. Gmail, HubSpot, Slack): save the caller's message with who it's for (billing, partnerships, press, careers or the team), their name and their number.",
     "switch": "take_message_flow_enabled"

@@ -36,23 +36,21 @@ CONNECTOR_FLOWS_JSON = """
       "calcom"
     ],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your practice-management system or calendar (e.g. TaxDome, Karbon, Canopy): search the preparers' free meeting times and book a meeting with the caller's name, number and meeting format.",
     "switch": "book_appointment_flow_enabled"
   },
   "document_checklist": {
     "ready_with": [],
-    "suggest": [
-      "zapierApp"
-    ],
+    "suggest": [],
     "custom_integration": "Your email sender or client portal (e.g. TaxDome, Karbon, Canopy): email the caller the document checklist for their kind of meeting.",
     "switch": "document_checklist_flow_enabled"
   },
   "take_message": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your practice inbox or practice-management system (e.g. TaxDome, Karbon, Canopy): save the caller's message with who it's for, their name, their number and whether it's urgent.",
     "switch": "take_message_flow_enabled"

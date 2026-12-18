@@ -31,7 +31,7 @@ CONNECTOR_FLOWS_JSON = """
   "book_appointment": {
     "ready_with": [],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your salon booking software (e.g. Fresha, Vagaro, Phorest): find the client, search each stylist's open slots, and book, move or cancel appointments.",
     "switch": "book_appointment_flow_enabled"
@@ -39,7 +39,7 @@ CONNECTOR_FLOWS_JSON = """
   "move_booking": {
     "ready_with": [],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your salon booking software (e.g. Fresha, Vagaro, Phorest): find the client, search each stylist's open slots, and book, move or cancel appointments.",
     "switch": "move_booking_flow_enabled"
@@ -47,7 +47,7 @@ CONNECTOR_FLOWS_JSON = """
   "cancel_booking": {
     "ready_with": [],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your salon booking software (e.g. Fresha, Vagaro, Phorest): find the client, search each stylist's open slots, and book, move or cancel appointments.",
     "switch": "cancel_booking_flow_enabled"
@@ -57,8 +57,7 @@ CONNECTOR_FLOWS_JSON = """
       "slack"
     ],
     "suggest": [
-      "slack",
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your salon booking software or team inbox (e.g. Fresha, Vagaro, Phorest): create a message or task for the manager with the caller's name, number and message, flagged when urgent.",
     "switch": "take_message_flow_enabled"

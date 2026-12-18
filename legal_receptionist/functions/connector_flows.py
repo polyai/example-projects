@@ -36,7 +36,7 @@ CONNECTOR_FLOWS_JSON = """
       "calcom"
     ],
     "suggest": [
-      "calcom"
+      "googleCalendar"
     ],
     "custom_integration": "Your attorneys' calendar or legal intake system (e.g. Clio Grow, Lawmatics, MyCase): search free consultation times, book a consultation, and create the intake with the caller's name, number, matter and the other party's name for the conflict check.",
     "switch": "book_consultation_flow_enabled"
@@ -44,7 +44,7 @@ CONNECTOR_FLOWS_JSON = """
   "take_message": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your practice-management system (e.g. Clio, MyCase, PracticePanther): create a message or task for the named attorney or role with the caller's name, number and message.",
     "switch": "take_message_flow_enabled"
@@ -52,7 +52,7 @@ CONNECTOR_FLOWS_JSON = """
   "urgent_matter": {
     "ready_with": [],
     "suggest": [
-      "zapierApp"
+      "slack"
     ],
     "custom_integration": "Your on-call alerts (e.g. a text to the on-call attorney, Slack, a practice-management task marked urgent): send an urgent flag with the situation, the caller's name, a number for the file and the key facts, and update it on a correction.",
     "switch": "urgent_matter_flow_enabled"

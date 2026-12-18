@@ -63,7 +63,6 @@ def transfer(conv, reason: str, utterance: str = "", offer_message: bool = True)
     reason = (reason or "").strip().upper() or "UNSPECIFIED"
     utterance = (utterance or "").strip() or DEFAULT_UTTERANCE
     conv.state.handoff_reason = reason
-    conv.write_metric("HANDOFF_REASON", reason)
 
     if not clinic_open_now(conv) and reason not in ALWAYS_TRANSFER:
         conv.write_metric("OUT_OF_HOURS_HANDOFF_REASON", reason)
@@ -78,7 +77,6 @@ def transfer(conv, reason: str, utterance: str = "", offer_message: bool = True)
             return NO_NUMBER
         return NO_NUMBER_NO_MESSAGE
 
-    conv.write_metric("HANDOFF_TO", DESTINATION)
     if (conv.env or "").lower() not in MOCK_ENVS_EXCLUDED:
         conv.log.info("Mock handoff", handoff_reason=reason, handoff_to=DESTINATION)
         return {"utterance": utterance, "hangup": True}

@@ -293,8 +293,6 @@ def route_transfer(conv: Conversation, reason: str, utterance: str = ""):
 
     conv.state.handoff_reason = code
     conv.state.handoff_to = destination
-    conv.write_metric("HANDOFF_REASON", code)
-    conv.write_metric("HANDOFF_TO", destination)
 
     if conv.env in ("sandbox", "draft"):
         conv.log.info("Mock handoff", handoff_reason=code, handoff_to=destination)

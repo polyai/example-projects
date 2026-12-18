@@ -7,7 +7,7 @@ For independent hotels. It quotes stays and points the caller to booking, checks
 - **ID&V (lax):** used for anything that reads or changes an existing reservation or stay. The caller passes if the caller ID matches a guest at call start. Otherwise they need the booking reference, or the phone number on the reservation, plus the guest's name. A reference is mapped to the guest's phone and checked by `idnv.verify_lax`. No number is ever read back. A quote or a message needs no ID&V. In-house tasks also check the room number, and the room on file is never said. `functions/idnv.py` is shared; don't edit it here.
 - **Connectors:** `functions/connector_flows.py` tags each task with JSON the platform reads:
   - `ready_with`: connectors its code already calls (none yet);
-  - `suggest`: catalogue connectors worth suggesting (`zapierApp` for housekeeping and messages, which only need to reach an inbox or a ticketing system);
+  - `suggest`: catalogue connectors worth suggesting (`slack` for messages; the rest, housekeeping included, need a custom integration to the PMS or a ticketing system);
   - `custom_integration`: what a PMS integration such as Cloudbeds, Mews or Opera would have to do;
   - the switch: `settings.<task>_flow_enabled` in real-time config, on unless false.
 
