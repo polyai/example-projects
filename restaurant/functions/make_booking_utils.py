@@ -30,6 +30,7 @@ from functions.result_helpers import (
 from functions.transfer_call import _transfer_required as transfer_call
 from functions.util_functions import (
     DEFAULT_CURRENCY_DENOMINATOR,
+    PAYMENT_POLICIES,
     get_site_currency,
     is_na,
     spoken_amount,
@@ -103,17 +104,6 @@ def _canonical_area_name(name: str) -> str:
     return "".join(w for w in words if w not in _AREA_FILLER_WORDS) or "".join(words)
 
 
-def _area_matches_experience(exp_id: str, experience_id) -> bool:
-    if not experience_id:
-        return exp_id in ("default", "standard")
-    try:
-        return exp_id not in ("default", "standard") and int(exp_id) == int(
-            experience_id
-        )
-    except (ValueError, TypeError):
-        return False
-
-
 def _all_availabilities(availability_data) -> list:
     if not availability_data:
         return []
@@ -142,7 +132,7 @@ def _areas_at(avail, experience_id) -> dict[str, tuple[str, set[str]]]:
             continue
         table_types = set()
         for exp_id, types in by_experience.items():
-            if _area_matches_experience(exp_id, experience_id):
+            if _matches_slot_key(exp_id, experience_id):
                 table_types.update(types)
         if table_types:
             areas[area_id] = (label, table_types)
@@ -174,8 +164,8 @@ def _area_times(
         if not time_str or time_str == exclude:
             continue
         for avail in availabilities:
-            for label, types in _areas_at(avail, experience_id).values():
-                types = types & _allowed_table_types(conv)
+            for label, area_types in _areas_at(avail, experience_id).values():
+                types = area_types & _allowed_table_types(conv)
                 if _canonical_area_name(label) == area_key and (
                     types if not table_type else table_type in types
                 ):
@@ -263,13 +253,9 @@ def apply_late_dining_area(
     (the caller picks again in Handle availability), False when OpenTable failed
     otherwise (the held slot stays, and the area is only a note).
     """
-    if (
-        not requested_area
-        or is_na(conv, requested_area)
-        or requested_area.strip() == "-"
-    ):
+    area_key = requested_area_key(conv, requested_area)
+    if area_key is None:
         return None
-    area_key = _canonical_area_name(requested_area)
     current = conv.state.get("dining_area_name")
     if current and _canonical_area_name(current) == area_key:
         return None
@@ -389,14 +375,10 @@ def select_dining_area(
     table_type is the caller's table type ("default" when they didn't ask for one).
     """
     clear_dining_area(conv)
-    if (
-        not requested_area
-        or is_na(conv, requested_area)
-        or requested_area.strip() == "-"
-    ):
+    area_key = requested_area_key(conv, requested_area)
+    if area_key is None:
         return table_type, None
 
-    area_key = _canonical_area_name(requested_area)
     time_display = datetime_str.split("T")[-1]
     specific_type = table_type if table_type and table_type != "default" else None
     # The area decides where they sit: a patio request often also comes through as
@@ -444,8 +426,8 @@ def select_dining_area(
                 areas_now.get(area_id, (label, set()))[1] | types,
             )
 
-    for area_id, (label, types) in areas_now.items():
-        types = types & _allowed_table_types(conv)
+    for area_id, (label, area_types) in areas_now.items():
+        types = area_types & _allowed_table_types(conv)
         if _canonical_area_name(label) != area_key or not types:
             continue
         if specific_type:
@@ -602,7 +584,7 @@ def handle_restaurant_closed(conv: Conversation, date_str: str, time_str: str):
     requested_datetime, datetime_parse_error = parse_date_time(date_str, time_str)
 
     if datetime_parse_error:
-        return datetime_parse_error
+        return datetime_parse_error["message"]
 
     restaurant_id = get_restaurant_id(conv)
 
@@ -615,18 +597,17 @@ def handle_restaurant_closed(conv: Conversation, date_str: str, time_str: str):
 
     # Closed all day. A day with no hours listed (None) is unknown, not closed: availability
     # decides, as the hours answer says the hours aren't listed.
-    if opening_hours == "Closed":
-        booking_type = "AMEND" if conv.state.get("cca_intent") == "modify" else "CREATE"
-        metric_name = f"{booking_type.upper()}_BOOKING_RESTAURANT_CLOSED"
-        conv.write_metric(metric_name, write_once=True)
-        return f"The restaurant is closed on {date_str}. Clearly state that the restaurant is closed and cannot accept bookings for that date. Ask if they would like to book for a different day instead."
+    closed_all_day = opening_hours == "Closed"
+    if not closed_all_day and not booking_service.is_restaurant_closed(
+        restaurant_id, requested_datetime
+    ):
+        return None
 
-    # Check if the specific time is outside operating hours
-    if booking_service.is_restaurant_closed(restaurant_id, requested_datetime):
-        booking_type = "AMEND" if conv.state.get("cca_intent") == "modify" else "CREATE"
-        metric_name = f"{booking_type.upper()}_BOOKING_RESTAURANT_CLOSED"
-        conv.write_metric(metric_name, write_once=True)
-        return f"The requested time is outside operating hours. The restaurant is open {opening_hours} that day. Tell the caller the hours and ask what time within them suits. Don't call any time free until you've checked it."
+    booking_type = "AMEND" if conv.state.get("cca_intent") == "modify" else "CREATE"
+    conv.write_metric(f"{booking_type}_BOOKING_RESTAURANT_CLOSED", write_once=True)
+    if closed_all_day:
+        return f"The restaurant is closed on {date_str}. Clearly state that the restaurant is closed and cannot accept bookings for that date. Ask if they would like to book for a different day instead."
+    return f"The requested time is outside operating hours. The restaurant is open {opening_hours} that day. Tell the caller the hours and ask what time within them suits. Don't call any time free until you've checked it."
 
 
 def get_nearest_possible_booking_time(conv, input_dt):
@@ -829,8 +810,12 @@ def format_availability_for_llm(
         try:
             now_local = get_current_time(conv).replace(tzinfo=None)
             grace_cutoff = now_local + dt.timedelta(minutes=15)
-        except TypeError, AttributeError:
-            pass
+        except (TypeError, AttributeError) as e:
+            conv.log.warning(
+                "No current time: the 15-minute grace filter is skipped",
+                error_class=type(e).__name__,
+                error=str(e),
+            )
     if grace_cutoff:
         availability_data.closest_availabilities = {
             t: a
@@ -1699,13 +1684,8 @@ def check_table_type_availability(
                     experience_note = "\n\nIMPORTANT: Experiences are available at the exact requested time. You MUST present these experience options to the user and let them choose between standard booking and experience options."
                 # If experiences are only at alternatives, don't add a note - let the availability data speak for itself
 
-            # Add note if time was adjusted due to short notice
-            short_notice_note = ""
-            if conv.state.get("booking_time_adjusted_short_notice"):
-                short_notice_note = "\n\nIMPORTANT: The requested time was too short notice (less than 15 minutes away). You MUST explain this to the user and let them know the time has been adjusted. For example: 'I'm sorry, but we need at least 15 minutes notice for bookings. The earliest I can book for you is [adjusted time].'"
-
             return create_error_result(
-                f"There is no availability for the requested time. Please choose another time. Here is the availability data below:\n{availability_summary}{experience_note}{short_notice_note}\n\nPresent this information to the user naturally and help them choose a time. No slot is held: once they choose, call handle_select_booking_slot for that slot before asking for a name or number."
+                f"There is no availability for the requested time. Please choose another time. Here is the availability data below:\n{availability_summary}{experience_note}{short_notice_note(conv)}\n\nPresent this information to the user naturally and help them choose a time. No slot is held: once they choose, call handle_select_booking_slot for that slot before asking for a name or number."
             )
 
     # Table type is available - proceed to lock the slot
@@ -1864,7 +1844,7 @@ def _handle_payment_requirement(
         conv.state.pop(key, None)
 
     if (
-        cancellation_type in {"Deposit", "Hold", "Prepayment"}
+        cancellation_type in PAYMENT_POLICIES
         and is_write_enabled(conv)
         and not get_sms_enabled(conv)
     ):
@@ -1989,7 +1969,7 @@ def _temporarily_lock_slot(
     # deposit slot and took a free one was told the free table was pending payment.
     conv.state.cancellation_type = cancellation_type
     if (
-        cancellation_type in {"Hold", "Deposit", "Prepayment"}
+        cancellation_type in PAYMENT_POLICIES
         and is_write_enabled(conv)
         and not get_sms_enabled(conv)
     ):
@@ -2224,6 +2204,13 @@ def check_cancellation_policy(
         availability_data=availability_data,
         table_type=table_type,
     )
+
+
+def short_notice_note(conv) -> str:
+    """The note telling the agent to explain a time moved for short notice, or "" when it wasn't."""
+    if not conv.state.get("booking_time_adjusted_short_notice"):
+        return ""
+    return "\n\nIMPORTANT: The requested time was too short notice (less than 15 minutes away). You MUST explain this to the user and let them know the time has been adjusted. For example: 'I'm sorry, but we need at least 15 minutes notice for bookings. The earliest I can book for you is [adjusted time].'"
 
 
 def too_short_notice_message(conv) -> str:

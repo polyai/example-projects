@@ -496,7 +496,6 @@ class Scenario(Enum):
     API_TIMEOUT = auto()
     API_SERVER_ERROR = auto()
     API_INVALID_TOKEN = auto()
-    API_EXPIRED_TOKEN = auto()
     API_RATE_LIMITED = auto()
 
     # Edge cases
@@ -1885,6 +1884,7 @@ def get_scenario_menu_text() -> str:
         (131, 155): "🔄 MAKE BOOKING - Alternatives",
         (161, 171): "💳 MAKE BOOKING - Payment",
         (201, 230): "✨ MAKE BOOKING - Experiences",
+        (231, 231): "⚙️ MAKE BOOKING - Config",
         (241, 264): "📋 MAKE BOOKING - Constraints",
         (301, 380): "🔍 LOOKUP BOOKING",
         (401, 411): "❌ CANCEL BOOKING",
@@ -1943,12 +1943,6 @@ def set_mock_scenario(conv, scenario: Scenario | str):
 # Fixture bookings and slots are dated from the conversation clock (shifted to the test case's
 # simulated_at in test runs). Without a clock they are dated from this time.
 MOCK_CURRENT_TIME = "2026-01-07T14:00:00"  # Wednesday, January 7, 2026 at 2:00 PM
-
-
-def _get_future_datetime(days: int = 1, hour: int = 19, minute: int = 0) -> dt.datetime:
-    """Get a future datetime for mock data."""
-    future = dt.datetime.fromisoformat(MOCK_CURRENT_TIME) + timedelta(days=days)
-    return future.replace(hour=hour, minute=minute, second=0, microsecond=0)
 
 
 def _get_scenario_data(
@@ -4581,10 +4575,6 @@ def _get_scenario_data(
             "availability": {"error": "INVALID_TOKEN"},
             "bookings": {"error": "INVALID_TOKEN"},
         },
-        Scenario.API_EXPIRED_TOKEN: {
-            "availability": {"error": "INVALID_TOKEN"},
-            "bookings": {"error": "INVALID_TOKEN"},
-        },
         Scenario.API_RATE_LIMITED: {"availability": {"error": "API_EXCEPTION"}},
         Scenario.EDGE_UNICODE_NAME: {
             "availability": default_availability,
@@ -6038,14 +6028,19 @@ class MockBookingService(BookingService):
         Get the selected booking datetime from conversation state.
 
         In e2e testing, this comes from conv.state.datetime_str (set when user picks a slot).
-        Falls back to tomorrow at 7pm for unit tests or when state not available.
+        Falls back to tomorrow at 7pm, by the conversation clock, for unit tests or when state
+        not available.
         """
         # Try to get from conversation state
         if datetime_str := self.conv.state.get("datetime_str"):
             return datetime_str
 
         # Fallback: tomorrow at 7pm (matches fixture default)
-        return _get_future_datetime().strftime("%Y-%m-%dT%H:%M")
+        base = self._clock_now() or dt.datetime.fromisoformat(MOCK_CURRENT_TIME)
+        tomorrow = (base + timedelta(days=1)).replace(
+            hour=19, minute=0, second=0, microsecond=0
+        )
+        return tomorrow.strftime("%Y-%m-%dT%H:%M")
 
     def modify_booking(self, request: ModifyBookingRequest) -> ModifyBookingResponse:
         method = "modify_booking"
@@ -6136,15 +6131,9 @@ def _get_default_scenario_for_flow(flow_name: str | None) -> Scenario:
         "make_booking": Scenario.MAKE_SLOT_AVAILABLE,
         "confirm_cancel_modify_booking": Scenario.LOOKUP_SINGLE_USER_CONFIRMS,
         "csat": Scenario.MAKE_SLOT_AVAILABLE,
-        "sms_flow": Scenario.SMS_CALLER_ACCEPTS,
         "disambiguate_site": Scenario.MAKE_SLOT_AVAILABLE,
-        "booking_disambiguation_flow": Scenario.LOOKUP_TWO_USER_SELECTS_FIRST,
     }
-
-    if flow_name:
-        return flow_defaults.get(flow_name, Scenario.MAKE_SLOT_AVAILABLE)
-
-    return Scenario.MAKE_SLOT_AVAILABLE
+    return flow_defaults.get(flow_name, Scenario.MAKE_SLOT_AVAILABLE)
 
 
 @func_description("[TESTING] Mock API service utilities for sandbox testing")

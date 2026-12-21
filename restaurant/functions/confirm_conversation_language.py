@@ -7,16 +7,19 @@ from functions.utterances import (
     sync_delay_control_vars,
 )
 
+# Each language's name in English, as the language menu says it.
+IVR_LANGUAGE_NAMES = {
+    "en-GB": "English",
+    "en-US": "English",
+    "es-US": "Spanish",
+    "fr-CA": "French",
+    "pt-BR": "Portuguese",
+    "de-DE": "German",
+    "it-IT": "Italian",
+}
+
 LANGUAGE_MAPPINGS = {
-    "en-GB": {
-        "en-GB": "English",
-        "en-US": "English",
-        "es-US": "Spanish",
-        "fr-CA": "French",
-        "pt-BR": "Portuguese",
-        "de-DE": "German",
-        "it-IT": "Italian",
-    },
+    "en-GB": IVR_LANGUAGE_NAMES,
     "es-US": {
         "en-GB": "inglés",
         "en-US": "inglés",
@@ -128,13 +131,6 @@ def _switchable_languages(conv, current_language):
 
 def _language_names(codes, current_language):
     return ", ".join(_language_name(code, current_language) for code in codes)
-
-
-def _get_supported_language_names(conv, current_language):
-    """Build a human-readable list of supported language names in the current language."""
-    return _language_names(
-        _switchable_languages(conv, current_language), current_language
-    )
 
 
 def allowed_language_names(conv) -> str:

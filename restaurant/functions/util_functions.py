@@ -432,6 +432,9 @@ def is_na(conv: Conversation, arg: Any):
     return arg.upper() in ["NA", "N/A"] or arg == "-"
 
 
+# A held slot's policies that take a card hold or payment, whose link goes out by text.
+PAYMENT_POLICIES = frozenset({"Hold", "Deposit", "Prepayment"})
+
 CURRENCY_NAMES = {
     "USD": "dollars",
     "CAD": "dollars",

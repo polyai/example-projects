@@ -228,8 +228,8 @@ def _parse_enterprise_hours(raw: str, context: str) -> dict:
     can't be read raises, so the hours stay unknown rather than a day reading closed.
     """
     result = {}
-    for line in raw.splitlines():
-        line = line.strip()
+    for raw_line in raw.splitlines():
+        line = raw_line.strip()
         if not line:
             continue
         if line.startswith(_SPECIAL_DATE_PREFIX):
@@ -261,8 +261,8 @@ def _parse_enterprise_large_party(raw: str) -> dict:
         email_recipient: events@example.com
     """
     flat = {}
-    for line in raw.splitlines():
-        line = line.strip()
+    for raw_line in raw.splitlines():
+        line = raw_line.strip()
         if not line:
             continue
         key, _, value = line.partition(":")
@@ -319,17 +319,13 @@ def parse_opening_hours(conv: Conversation, hours_type: "HoursType"):
             except json.JSONDecodeError:
                 conv.log.warning(
                     f"Failed to parse {hours_type.value} as JSON",
-                    raw_value=opening_hours_raw[:100]
-                    if len(opening_hours_raw) > 100
-                    else opening_hours_raw,
+                    raw_value=opening_hours_raw[:100],
                 )
                 return opening_hours
             if not isinstance(parsed, dict):
                 conv.log.warning(
                     f"{hours_type.value} JSON is not an object",
-                    raw_value=opening_hours_raw[:100]
-                    if len(opening_hours_raw) > 100
-                    else opening_hours_raw,
+                    raw_value=opening_hours_raw[:100],
                 )
                 return opening_hours
             opening_hours_raw = parsed
@@ -339,9 +335,7 @@ def parse_opening_hours(conv: Conversation, hours_type: "HoursType"):
             except (ValueError, IndexError) as exc:
                 conv.log.warning(
                     f"Failed to parse {hours_type.value} as enterprise format",
-                    raw_value=opening_hours_raw[:100]
-                    if len(opening_hours_raw) > 100
-                    else opening_hours_raw,
+                    raw_value=opening_hours_raw[:100],
                     error=str(exc),
                 )
                 return opening_hours
@@ -448,7 +442,12 @@ def get_current_time(conv: Conversation) -> dt.datetime:
     clock = conv.clock
     try:
         clock_now = clock.now()
-    except Exception:
+    except Exception as e:
+        conv.log.warning(
+            "Platform clock failed: using the system time",
+            error_class=type(e).__name__,
+            error=str(e),
+        )
         clock_now = None
     if isinstance(clock_now, dt.datetime):
         return clock_now.astimezone(timezone)
@@ -552,9 +551,7 @@ def _parse_large_party_handling(conv: Conversation) -> dict | None:
                 except json.JSONDecodeError:
                     conv.log.warning(
                         "Failed to parse large_party_handling state override as JSON",
-                        raw_value=state_val[:200]
-                        if len(state_val) > 200
-                        else state_val,
+                        raw_value=state_val[:200],
                     )
             return None
     variant_value = conv.variant.large_party_handling
@@ -574,17 +571,13 @@ def _parse_large_party_handling(conv: Conversation) -> dict | None:
             except json.JSONDecodeError:
                 conv.log.warning(
                     "Failed to parse large_party_handling as JSON",
-                    raw_value=variant_value[:200]
-                    if len(variant_value) > 200
-                    else variant_value,
+                    raw_value=variant_value[:200],
                 )
                 return None
             if not isinstance(parsed, dict):
                 conv.log.warning(
                     "large_party_handling JSON is not an object",
-                    raw_value=variant_value[:200]
-                    if len(variant_value) > 200
-                    else variant_value,
+                    raw_value=variant_value[:200],
                 )
                 return None
             return parsed
@@ -593,9 +586,7 @@ def _parse_large_party_handling(conv: Conversation) -> dict | None:
         except (ValueError, IndexError) as exc:
             conv.log.warning(
                 "Failed to parse large_party_handling as enterprise format",
-                raw_value=variant_value[:200]
-                if len(variant_value) > 200
-                else variant_value,
+                raw_value=variant_value[:200],
                 error=str(exc),
             )
     return None
@@ -722,7 +713,7 @@ def get_large_party_phone_number_type(conv) -> str:
 def get_large_party_custom_phone_number(conv) -> str | None:
     """Get custom_phone_number from large_party_handling handoff_details.
 
-    Returns None when phone_number_type is 'default' or the attribute is absent.
+    Returns None when no custom_phone_number is set or the attribute is absent.
     """
     handling = _parse_large_party_handling(conv)
     if handling is None:
@@ -825,8 +816,9 @@ def get_supported_languages(conv: Conversation) -> list:
 def get_restaurant_id(conv: Conversation) -> str | None:
     """Get restaurant ID (rid).
 
-    Returns None with error-level warning if missing. Callers MUST handle None
-    since API calls will fail without this value.
+    With no rid, returns "__unavailable__" when the provider configuration can't be resolved,
+    "__simulation__" when the call simulates, and otherwise None with an error log. Callers
+    MUST handle None since API calls will fail without this value.
     """
     try:
         rid = restaurant_rid(conv)
@@ -850,18 +842,13 @@ def get_restaurant_id(conv: Conversation) -> str | None:
 
 
 # transfer number for a specific handoff destination
-def get_transfer_number(conv: Conversation, handoff_to: str) -> str:
+def get_transfer_number(conv: Conversation, handoff_to: str) -> str | None:
     transfer_key = f"transfer_number_{handoff_to}"
     value = conv.variant.get(transfer_key)
     # "N/A" is the template's "no number" placeholder, not a dialable destination.
     if not value or str(value).strip().upper() in ("N/A", "NA", "-"):
         return None
     return value
-
-
-# default transfer destination
-def get_transfer_default(conv: Conversation) -> str:
-    return get_transfer_number(conv, "STANDARD")
 
 
 # disambiguation config
@@ -884,16 +871,6 @@ def get_disambiguation(conv: Conversation) -> list:
     if not isinstance(raw, list):
         return []
     return [entry for entry in raw if isinstance(entry, dict)]
-
-
-def get_large_party_email_enabled(conv) -> bool:
-    """True when handoff_method is 'email' in large_party_handling."""
-    if is_using_mocks(conv) and conv.state.get("large_party_email_enabled") is not None:
-        return _string_to_bool(conv.state.large_party_email_enabled)
-    handling = _parse_large_party_handling(conv)
-    if handling is not None:
-        return handling.get("handoff_method") == "email"
-    return False
 
 
 def get_large_party_email_recipient(conv) -> str | None:

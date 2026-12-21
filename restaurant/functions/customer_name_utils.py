@@ -1,7 +1,11 @@
 from dataclasses import asdict
 
 from _gen import *  # <AUTO GENERATED>
-from functions.provider_utils import ProviderMode, resolve_conversation_provider
+from functions.provider_utils import (
+    ProviderConfigurationError,
+    ProviderMode,
+    resolve_conversation_provider,
+)
 
 
 @func_description(
@@ -24,7 +28,7 @@ def guest_name_on_file_message(conv) -> str | None:
 
     try:
         provider = resolve_conversation_provider(conv)
-    except Exception:
+    except ProviderConfigurationError:
         return None
 
     if (

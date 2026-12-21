@@ -21,9 +21,6 @@ from functions.config_utils import (
     open_at_minute,
     parse_opening_hours,
 )
-from functions.config_utils import (
-    is_using_mocks as is_using_mocks,
-)
 from functions.provider_utils import (
     ProviderConfigurationError,
     ProviderMode,
@@ -940,9 +937,6 @@ class OpenTableBookingService(BookingService):
                     "Human intervention required", status_code=res.status_code
                 )
                 return ErrorCode.REDIRECT_TO_HOST
-            _error_messages = {
-                e.get("message", "").lower() for e in errors if isinstance(e, dict)
-            }
             self.conv.log.error(
                 "Permission denied - credentials lack access to this restaurant",
                 status_code=res.status_code,
@@ -977,9 +971,6 @@ class OpenTableBookingService(BookingService):
                     "Human intervention required", status_code=res.status_code
                 )
                 return ErrorCode.REDIRECT_TO_HOST
-        if res.status_code == HTTPStatus.NOT_FOUND:
-            if ErrorCode.NO_AVAILABILITY in error_codes:
-                return ErrorCode.NO_AVAILABILITY
         self.conv.log.error("Unexpected error")
         self._report_api_error("UpstreamHTTPError")
         return ErrorCode.API_EXCEPTION
@@ -1531,9 +1522,9 @@ class OpenTableBookingService(BookingService):
                             # One Availability per dining area: add this area to the match
                             merged = exact_availability.dining_area_to_table_types
                             new_areas = parsed_availability.dining_area_to_table_types
-                            for area_id, slots in new_areas.items():
+                            for area_id, area_slots in new_areas.items():
                                 area = merged.setdefault(area_id, {})
-                                for slot_key, table_types in slots.items():
+                                for slot_key, table_types in area_slots.items():
                                     area.setdefault(slot_key, set()).update(table_types)
                             exact_availability.dining_area_names.update(
                                 parsed_availability.dining_area_names
@@ -2188,9 +2179,7 @@ class UnavailableBookingService(OpenTableBookingService):
     """
 
     def __init__(self, conv):
-        self.BASE_URL_V1 = "https://platform.opentable.com/inhouse/v1"
-        self.BASE_URL_V2 = "https://platform.opentable.com"
-        BookingService.__init__(self, conv, {})
+        super().__init__(conv, {})
 
     def get_restaurant_config(self, restaurant_id: str):
         # Built on first use: only an hours question or a request needs the variant's hours.
@@ -2231,12 +2220,8 @@ def get_booking_service(conv: Conversation, provider_decision=None):
     (conv.connectors.opentable), or without it through the runtime integration.
     Outside live and pre-release the OpenTable service is read-only.
 
-    To configure mock scenario in sandbox/draft, set conv.state.mock_scenario to one of:
-      - A scenario name string (e.g., "MAKE_SLOT_AVAILABLE")
-      - Default: Uses scenario based on current flow
-
-    Example:
-        conv.state.mock_scenario = "MAKE_FULLY_BOOKED_USER_GIVES_UP"
+    A simulation call's mock scenario comes from the QA receipt that
+    mock_api_service.apply_test_scenario writes (see _get_mock_booking_service).
     """
     if provider_decision is None:
         try:
@@ -2273,9 +2258,9 @@ def _get_mock_booking_service(conv: Conversation):
     """Get MockBookingService configured for the current conversation.
 
     Scenario selection priority:
-      1. conv.state.mock_scenario - explicit scenario name
-      2. Flow-based default scenarios
-      3. MAKE_SLOT_AVAILABLE as ultimate fallback
+      1. The scenario of a valid QA receipt (written by mock_api_service.apply_test_scenario;
+         setting conv.state.mock_scenario alone selects nothing)
+      2. Flow-based default scenarios, MAKE_SLOT_AVAILABLE for any other flow
     """
     # Local import: mock_api_service imports this module.
     from functions.mock_api_service import (

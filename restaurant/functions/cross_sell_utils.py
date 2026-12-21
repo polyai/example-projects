@@ -12,6 +12,7 @@ from functions.config_utils import (
 from functions.guest_search import clear_guest_identity
 from functions.language_utils import language_entry
 from functions.make_booking_utils import (
+    PAYMENT_AMOUNT_STATE_KEYS,
     every_slot_requires_payment,
     format_availability_for_llm,
 )
@@ -347,10 +348,8 @@ def _clear_booking_state(conv: Conversation):
         "selected_experience_name",
         "party_size_per_price_type",
         "total_price",
-        "no_show_fee_amount",
-        "no_show_fee_per_person",
-        "deposit_amount",
-        "deposit_per_person",
+        "prepayment_amount",
+        *PAYMENT_AMOUNT_STATE_KEYS,
     ):
         conv.state.pop(key, None)
 

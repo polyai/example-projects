@@ -13,8 +13,12 @@ def _utc_now(conv) -> datetime:
         moment = conv.clock.now_utc()
         if isinstance(moment, datetime):
             return moment if moment.tzinfo else moment.replace(tzinfo=UTC)
-    except Exception:
-        pass
+    except Exception as e:
+        conv.log.warning(
+            "Platform clock failed: using the system time",
+            error_class=type(e).__name__,
+            error=str(e),
+        )
     return datetime.now(UTC)
 
 

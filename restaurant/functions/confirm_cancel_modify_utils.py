@@ -272,12 +272,3 @@ def resolve_booking(conv, booking_id: str):
     ):
         return conv.state.booking
     return (conv.state.get("bookings") or {}).get(booking_id)
-
-
-def get_selected_booking(conv):
-    """The booking the caller is working on, when it is one of the bookings just looked up."""
-    booking = conv.state.get("booking")
-    bookings = conv.state.get("bookings") or {}
-    if isinstance(booking, dict) and booking.get("reservation_id") in bookings:
-        return booking
-    return None

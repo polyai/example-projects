@@ -39,9 +39,9 @@ def update_order_details(
     if o["placed"]:
         return f"Order {o['placed']} is already placed. Ask if there's anything else."
     lead = []
-    name = " ".join(str(name or "").split())
-    if not orders.blank(name):
-        o["name"] = " ".join(w.capitalize() if w.islower() else w for w in name.split())
+    name = orders.caller_name(name)
+    if name:
+        o["name"] = name
     pay = str(payment or "").strip().lower()
     if pay == "text_link" and not o.get("link_ok"):
         o["payment"] = "at_pickup"

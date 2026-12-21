@@ -24,6 +24,7 @@ from functions.result_helpers import (
 from functions.send_sms import unsent_sms_reminder
 from functions.transfer_call import _transfer_required as transfer_call
 from functions.util_functions import (
+    PAYMENT_POLICIES,
     is_na,
     is_valid_potential_mobile_number,
     spoken_amount,
@@ -77,7 +78,7 @@ def _finalize_booking(conv, booking_notes, dietary_requirements):
 
     if (
         is_write_enabled(conv)
-        and conv.state.get("cancellation_type") in {"Hold", "Deposit", "Prepayment"}
+        and conv.state.get("cancellation_type") in PAYMENT_POLICIES
         and not get_sms_enabled(conv)
     ):
         return _payment_followup_unavailable(conv, conv.state.get("cancellation_type"))
@@ -266,11 +267,7 @@ def _finalize_booking(conv, booking_notes, dietary_requirements):
 
     # Build instructional message for LLM
     provider_status = str(booking.get("status") or "").lower().replace("_", " ")
-    requires_payment = conv.state.get("cancellation_type") in {
-        "Hold",
-        "Deposit",
-        "Prepayment",
-    } or any(
+    requires_payment = conv.state.get("cancellation_type") in PAYMENT_POLICIES or any(
         word in provider_status for word in ("pending", "payment", "unpaid", "deposit")
     )
     conv.state.booking_payment_state = {

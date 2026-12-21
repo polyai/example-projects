@@ -23,13 +23,8 @@ from functions.config_utils import (
     get_take_out_line,
     is_web_chat,
 )
-from functions.config_utils import (
-    is_using_mocks as is_using_mocks,
-)
-from functions.config_utils import (
-    is_write_enabled as is_write_enabled,
-)
 from functions.confirm_conversation_language import (
+    IVR_LANGUAGE_NAMES,
     LANGUAGE_DISPLAY_NAMES,
     allowed_language_names,
 )
@@ -54,16 +49,6 @@ from functions.sms_capability import initialize
 from functions.transfer_call import _destination
 from functions.util_functions import US_TERRITORIES, site_country, spoken_amount
 from functions.utterances import sync_delay_control_vars
-
-IVR_LANGUAGE_NAMES = {
-    "en-GB": "English",
-    "en-US": "English",
-    "es-US": "Spanish",
-    "fr-CA": "French",
-    "pt-BR": "Portuguese",
-    "de-DE": "German",
-    "it-IT": "Italian",
-}
 
 
 def calculate_easter(year):
@@ -522,28 +507,19 @@ def _start_call(conv: Conversation):
         conv, is_ooh=is_ooh, transfer_disabled=transfer_disabled
     )
 
-    attributes = conv.integration_attributes
     if (
         qa_menu_enabled(conv)
-        and isinstance(attributes, dict)
         and not conv.state.get("test_scenario_id")
+        and preselected_id in SCENARIO_MENU
     ):
-        selected = attributes.get("test_scenario_id")
-        try:
-            selected = int(selected) if selected is not None else None
-        except (TypeError, ValueError):
-            selected = None
-        if selected in SCENARIO_MENU:
-            apply_test_scenario(conv, selected)
-            set_max_bookable_party_size(conv)
-            overrides = conv.state.get("test_config_overrides") or {}
-            is_ooh = overrides.get("is_ooh", False) is True
+        apply_test_scenario(conv, preselected_id)
+        set_max_bookable_party_size(conv)
+        overrides = conv.state.get("test_config_overrides") or {}
+        is_ooh = overrides.get("is_ooh", False) is True
 
     if site_rid := _site_restaurant_id(conv):
         conv.write_metric("RESTAURANT_ID", site_rid, write_once=True)
     conv.write_metric("RESTAURANT_NAME", conv.variant_name, write_once=True)
-
-    conv.state.next_few_days = format_next_few_days(now)
 
     if is_ooh:
         conv.write_metric("OOH", write_once=True)

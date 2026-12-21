@@ -10,7 +10,6 @@ from _gen import *  # <AUTO GENERATED>
 # doesn't get two ways to transfer.
 from functions.config_utils import (
     get_large_party_custom_phone_number,
-    get_transfer_default,
     get_transfer_number,
 )
 from functions.connector_flows import flow_enabled
@@ -40,14 +39,12 @@ def _fixed_transfer_line(conv, reason: str) -> str:
     return f"{lead} {line}" if lead else line
 
 
-def _generate_handoff_utterance(
-    conv, reason: str = "", handoff_prompt: str | None = None
-):
+def _generate_handoff_utterance(conv, reason: str = ""):
     """The handoff line in the call's language, worded by an LLM; the fixed line when it can't be.
 
     A failed wording call never stops the transfer.
     """
-    handoff_prompt = handoff_prompt or conv.state.get("contextual_handoff_utterance")
+    handoff_prompt = conv.state.get("contextual_handoff_utterance")
     language = conv.state.get("language_to_speak") or "English"
     if not handoff_prompt:
         return _fixed_transfer_line(conv, reason)
@@ -163,7 +160,7 @@ def _destination(conv, handoff_to):
     if handoff_to == "LARGE_PARTY_CUSTOM":
         number = get_large_party_custom_phone_number(conv)
     else:
-        number = get_transfer_number(conv, "STANDARD") or get_transfer_default(conv)
+        number = get_transfer_number(conv, "STANDARD")
     return (
         number
         if number and str(number).strip().upper() not in {"N/A", "NA", "-"}

@@ -1,9 +1,7 @@
 from _gen import *  # <AUTO GENERATED>
-from functions.config_utils import get_sms_enabled as get_sms_enabled
 from functions.config_utils import is_write_enabled
 from functions.phone_confirmation_utils import prepare_contact
 from functions.sms_capability import decline, ready, send
-from functions.util_functions import is_na as is_na
 from functions.validate_and_save_phone_number import validate_and_save_phone_number
 
 

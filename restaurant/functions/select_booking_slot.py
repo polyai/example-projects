@@ -15,9 +15,7 @@ from functions.make_booking_utils import (
     validate_party_size,
 )
 from functions.result_helpers import create_normal_result
-from functions.util_functions import valid_table_types
-
-PAYMENT_POLICY_TYPES = {"Hold", "Deposit", "Prepayment"}
+from functions.util_functions import PAYMENT_POLICIES, valid_table_types
 
 
 @func_description(
@@ -262,12 +260,7 @@ def _select_booking_slot(
             )
         return quoted_requirement_result(message)
     if outcome == "slot_locked":
-        return create_normal_result(
-            f"{message}\n\n"
-            "The slot is held but the booking is not complete. Next call collect_name to "
-            "collect the customer's name. Do not tell them the booking is confirmed yet.",
-            outcome="slot_locked",
-        )
+        return slot_held_result(message)
     return table_result
 
 
@@ -319,7 +312,7 @@ def _take_up_held_slot(conv, slot) -> bool:
         return False
     if conv.state.get("availability_party_size") not in (None, slot["party_size"]):
         return False
-    if held["state"].get("cancellation_type") in PAYMENT_POLICY_TYPES:
+    if held["state"].get("cancellation_type") in PAYMENT_POLICIES:
         return False
     for key in HELD_SLOT_STATE_KEYS:
         if key in held["state"]:
@@ -345,6 +338,16 @@ def quoted_requirement_result(message, status=QUOTED_STATUS, agree=QUOTED_AGREE)
         f"{message}\n\n{status} No payment link or text has been sent; never promise delivery "
         f"or collect card details over the phone. {agree} If they decline, do not lock the slot; "
         "ask if they want a different time."
+    )
+
+
+def slot_held_result(message):
+    """A slot held with no payment to agree: the agent collects the name next."""
+    return create_normal_result(
+        f"{message}\n\n"
+        "The slot is held but the booking is not complete. Next call collect_name to "
+        "collect the customer's name. Do not tell them the booking is confirmed yet.",
+        outcome="slot_locked",
     )
 
 

@@ -67,7 +67,6 @@ def initialize(conv) -> None:
 
 
 def decline(conv) -> str:
-    conv.state.sms = {}
     return f'SMS_UNAVAILABLE. Say: "{UNAVAILABLE}" ' + (
         "Help over the phone with what you know. If you don't have the detail, say so. Do not "
         "collect a texting number, offer a text, make up guidance or say a text was sent. Stay "
@@ -80,8 +79,13 @@ def send(conv, to_number: str, template: str) -> bool:
         return False
     try:
         response = conv.send_sms_template(to_number, template)
-    except Exception:
-        conv.log.warning("SMS send failed", template=template)
+    except Exception as e:
+        conv.log.warning(
+            "SMS send failed",
+            template=template,
+            error_class=type(e).__name__,
+            error=str(e),
+        )
         return False
     return (
         isinstance(response, dict)

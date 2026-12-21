@@ -1,11 +1,5 @@
 from _gen import *  # <AUTO GENERATED>
 from functions.phone_confirmation_utils import prepare_contact
-from functions.util_functions import (
-    caller_number_is_usable_for_booking as caller_number_is_usable_for_booking,
-)
-from functions.util_functions import (
-    is_na as is_na,
-)
 
 
 @func_description(

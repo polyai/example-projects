@@ -221,22 +221,6 @@ UTTERANCES = {
         "de-DE": "Es tut mir leid, ich kann Sie in diesem Anruf nicht mit dem Team verbinden. Kann ich Ihnen sonst noch helfen?",
         "it-IT": "Mi dispiace, non posso metterLa in contatto con il team durante questa chiamata. Posso aiutarLa con qualcos'altro?",
     },
-    "HANDOFF_ALREADY_REQUESTED": {
-        "en-GB": "I've already requested the connection to the team.",
-        "es-US": "Ya he solicitado la comunicación con el equipo.",
-        "fr-CA": "J'ai déjà demandé la mise en communication avec l'équipe.",
-        "pt-BR": "Já solicitei a conexão com a equipe.",
-        "de-DE": "Ich habe die Verbindung zum Team bereits angefordert.",
-        "it-IT": "Ho già richiesto il collegamento con il team.",
-    },
-    "HANDOFF_NO_FURTHER_UPDATE": {
-        "en-GB": "I don't have another connection update on this call.",
-        "es-US": "No tengo más novedades sobre la comunicación en esta llamada.",
-        "fr-CA": "Je n'ai pas d'autre mise à jour sur la communication pendant cet appel.",
-        "pt-BR": "Não tenho outra atualização sobre a conexão nesta ligação.",
-        "de-DE": "Ich habe in diesem Anruf keine weitere Neuigkeit zur Verbindung.",
-        "it-IT": "Non ho altri aggiornamenti sul collegamento durante questa chiamata.",
-    },
     "HANDOFF_TRANSFER": {
         "en-GB": "Let me transfer you to someone who can help. One moment please.",
         "es-US": "Permítame transferirle con alguien que pueda ayudarle. Un momento, por favor.",
@@ -257,8 +241,12 @@ def get_utterance(conv, utterance_id: str, **format_kwargs: Any) -> str:
     if format_kwargs:
         try:
             text = text.format(**format_kwargs)
-        except KeyError:
-            pass
+        except KeyError as e:
+            conv.log.warning(
+                "Utterance placeholder has no value",
+                utterance_id=utterance_id,
+                placeholder=str(e),
+            )
     return text
 
 

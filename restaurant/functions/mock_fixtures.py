@@ -1,40 +1,27 @@
 """
-Mock Fixtures - Two-Tier Testing Architecture
-==============================================
+Mock Fixtures - API responses
+=============================
 
-TIER 1: API RESPONSES
----------------------
 Raw API response data that matches what OpenTable actually returns.
 Used by the API tests (tests/test_api.py and others) to mock _send_request.
 The sandbox mock (mock_api_service.py) keeps its own scenario data and does
 not read these.
 
-TIER 2: CONVERSATION FLOWS
---------------------------
-Compositions of Tier 1 fixtures that describe full conversation paths, kept
-as test documentation (tests/test_legacy_fixtures.py checks them).
-
 Usage:
-  from functions.mock_fixtures import ApiFixture, get_fixture_data, get_flow_by_id
+  from functions.mock_fixtures import ApiFixture, get_fixture_data
 
-  # Tier 1: Get raw API response
   fixture = get_fixture_data(ApiFixture.AVAIL_EXACT_SLOT)
   mock_response.json.return_value = fixture.http_response
-
-  # Tier 2: Get conversation flow
-  flow = get_flow_by_id(201)
-  for step in flow.steps:
-      print(step.api_fixture, step.expected_agent_action)
 """
 
-from dataclasses import dataclass, field
+import zlib
+from dataclasses import dataclass
 from datetime import datetime, timedelta
-from datetime import datetime as dt_module
 from enum import Enum, auto
 from typing import Any
 
 from _gen import *  # <AUTO GENERATED>
-from functions.mock_api_service import MOCK_CURRENT_TIME
+from functions.mock_api_service import MOCK_CURRENT_TIME, STANDARD_EXPERIENCES
 
 # =============================================================================
 # CANONICAL TEST VALUES
@@ -262,7 +249,7 @@ def _build_surrounding_slots(
     Returns:
         List of time slots with realistic table type variety
     """
-    center_dt = dt_module.fromisoformat(center_time)
+    center_dt = datetime.fromisoformat(center_time)
 
     if offsets_minutes is None:
         offsets_minutes = [-30, -15, 0, 15, 30, 45, 60]
@@ -313,7 +300,7 @@ def _build_many_slots(
     Creates slots across the entire day with varied table types, experiences,
     and payment policies to simulate a very busy restaurant with many options.
     """
-    center_dt = dt_module.fromisoformat(center_time)
+    center_dt = datetime.fromisoformat(center_time)
 
     # Generate slots across a 6-hour window centered on the requested time
     offsets = list(range(-180, 181, 15))  # Every 15 mins for 6 hours
@@ -325,13 +312,7 @@ def _build_many_slots(
     all_table_types = ["default", "outdoor", "highTop", "bar", "counter"]
 
     # Experience IDs for variety
-    experience_defs = [
-        (12345, "Valentine's Special", "Romantic 4-course dinner"),
-        (12346, "Sunday Roast", "Traditional roast with all the trimmings"),
-        (12347, "Chef's Tasting Menu", "7-course seasonal menu"),
-        (12348, "Wine Pairing Experience", "5 courses with matched wines"),
-        (12349, "Afternoon Tea", "Traditional afternoon tea service"),
-    ]
+    experience_ids = [int(key) for key in STANDARD_EXPERIENCES]
 
     slots = []
     for i, offset in enumerate(offsets):
@@ -358,7 +339,7 @@ def _build_many_slots(
 
         # Add experience slots occasionally
         if include_experiences and i % 4 == 0:
-            exp_id, exp_name, exp_desc = experience_defs[i % len(experience_defs)]
+            exp_id = experience_ids[i % len(experience_ids)]
 
             cancellation_policy = None
             if include_payment_policies and i % 8 == 0:
@@ -405,7 +386,7 @@ def _build_booking(
 ) -> dict[str, Any]:
     """Build a booking in OpenTable format."""
     # Generate a stable confirmation number from reservation_id
-    conf_num = abs(hash(reservation_id)) % 100000
+    conf_num = zlib.crc32(reservation_id.encode()) % 100000
     booking = {
         "reservation_id": reservation_id,
         "restaurant_id": 1,
@@ -421,14 +402,6 @@ def _build_booking(
     if experience_id:
         booking["experience_id"] = experience_id
     return booking
-
-
-def _future_datetime(days: int = 1, hour: int = 19, minute: int = 0) -> str:
-    """Generate a future datetime string."""
-    dt = datetime.fromisoformat(MOCK_CURRENT_TIME) + timedelta(days=days)
-    return dt.replace(hour=hour, minute=minute, second=0, microsecond=0).strftime(
-        "%Y-%m-%dT%H:%M"
-    )
 
 
 def get_fixture_data(
@@ -1348,379 +1321,6 @@ def get_fixture_data(
     }
 
     return fixtures[fixture]
-
-
-# =============================================================================
-# TIER 2: CONVERSATION FLOWS
-# =============================================================================
-
-
-@dataclass
-class FlowStep:
-    """A single step in a conversation flow."""
-
-    api_fixture: ApiFixture
-    description: str
-    expected_agent_action: str
-
-
-@dataclass
-class ConversationFlow:
-    """
-    A full conversation flow composed of API fixture steps.
-
-    Each flow describes what happens during a complete call,
-    including which API responses occur and what the agent should do.
-    """
-
-    id: int
-    name: str
-    description: str
-    category: str
-    steps: list[FlowStep] = field(default_factory=list)
-
-
-# Flow definitions
-CONVERSATION_FLOWS: dict[int, ConversationFlow] = {
-    # =========================================================================
-    # MAKE BOOKING - HAPPY PATHS (100-199)
-    # =========================================================================
-    101: ConversationFlow(
-        id=101,
-        name="Make → slot available",
-        description="Exact time available, user provides details, booking confirmed",
-        category="make_happy",
-        steps=[
-            FlowStep(
-                ApiFixture.AVAIL_EXACT_SLOT,
-                "Check availability",
-                "Confirm slot available",
-            ),
-            FlowStep(
-                ApiFixture.LOCK_SUCCESS, "Lock the slot", "Collect customer details"
-            ),
-            FlowStep(
-                ApiFixture.BOOK_SUCCESS,
-                "Finalize booking",
-                "Confirm with reference number",
-            ),
-        ],
-    ),
-    102: ConversationFlow(
-        id=102,
-        name="Make → outdoor seating",
-        description="User requests outdoor, it's available",
-        category="make_happy",
-        steps=[
-            FlowStep(
-                ApiFixture.AVAIL_EXACT_OUTDOOR,
-                "Check outdoor availability",
-                "Confirm patio available",
-            ),
-            FlowStep(
-                ApiFixture.LOCK_SUCCESS, "Lock the slot", "Collect customer details"
-            ),
-            FlowStep(ApiFixture.BOOK_SUCCESS, "Finalize booking", "Confirm booking"),
-        ],
-    ),
-    110: ConversationFlow(
-        id=110,
-        name="Make → with notes",
-        description="User adds special requests/allergies",
-        category="make_happy",
-        steps=[
-            FlowStep(
-                ApiFixture.AVAIL_EXACT_SLOT, "Check availability", "Confirm available"
-            ),
-            FlowStep(
-                ApiFixture.LOCK_SUCCESS, "Lock the slot", "Collect details + notes"
-            ),
-            FlowStep(
-                ApiFixture.BOOK_SUCCESS_WITH_NOTES,
-                "Finalize with notes",
-                "Confirm including notes",
-            ),
-        ],
-    ),
-    111: ConversationFlow(
-        id=111,
-        name="Make → phone retry success",
-        description="First phone invalid, user provides new one",
-        category="make_happy",
-        steps=[
-            FlowStep(
-                ApiFixture.AVAIL_EXACT_SLOT, "Check availability", "Confirm available"
-            ),
-            FlowStep(ApiFixture.LOCK_SUCCESS, "Lock the slot", "Collect details"),
-            FlowStep(
-                ApiFixture.BOOK_ERROR_INVALID_PHONE,
-                "First attempt fails",
-                "Ask for different number",
-            ),
-            FlowStep(ApiFixture.BOOK_SUCCESS, "Retry succeeds", "Confirm booking"),
-        ],
-    ),
-    # =========================================================================
-    # MAKE BOOKING - ALTERNATIVES (200-299)
-    # =========================================================================
-    201: ConversationFlow(
-        id=201,
-        name="Alt close → user accepts",
-        description="7pm unavailable, offered 6:45/7:15, user accepts alternative",
-        category="make_alt",
-        steps=[
-            FlowStep(
-                ApiFixture.AVAIL_CLOSE_ALTERNATIVES,
-                "Check 7pm",
-                "Offer 6:45, 7:15, 8pm",
-            ),
-            FlowStep(
-                ApiFixture.LOCK_SUCCESS, "User picks 7:15, lock it", "Collect details"
-            ),
-            FlowStep(ApiFixture.BOOK_SUCCESS, "Finalize", "Confirm booking"),
-        ],
-    ),
-    202: ConversationFlow(
-        id=202,
-        name="Alt close → user declines",
-        description="User rejects all alternatives, call ends",
-        category="make_alt",
-        steps=[
-            FlowStep(
-                ApiFixture.AVAIL_CLOSE_ALTERNATIVES, "Check 7pm", "Offer alternatives"
-            ),
-            # No more API calls - user declines, call ends
-        ],
-    ),
-    211: ConversationFlow(
-        id=211,
-        name="Alt same day → user accepts",
-        description="Only 5pm and 9pm available, user takes 9pm",
-        category="make_alt",
-        steps=[
-            FlowStep(ApiFixture.AVAIL_SAME_DAY_ONLY, "Check 7pm", "Offer 5pm or 9pm"),
-            FlowStep(ApiFixture.LOCK_SUCCESS, "User picks 9pm", "Collect details"),
-            FlowStep(ApiFixture.BOOK_SUCCESS, "Finalize", "Confirm booking"),
-        ],
-    ),
-    221: ConversationFlow(
-        id=221,
-        name="Fully booked → tries new day",
-        description="Day fully booked, user requests different day",
-        category="make_alt",
-        steps=[
-            FlowStep(
-                ApiFixture.AVAIL_FULLY_BOOKED, "Check Saturday", "Inform fully booked"
-            ),
-            FlowStep(
-                ApiFixture.AVAIL_EXACT_SLOT, "User asks Sunday", "Sunday available"
-            ),
-            FlowStep(ApiFixture.LOCK_SUCCESS, "Lock Sunday slot", "Collect details"),
-            FlowStep(ApiFixture.BOOK_SUCCESS, "Finalize", "Confirm booking"),
-        ],
-    ),
-    # =========================================================================
-    # MAKE BOOKING - PAYMENT (300-399)
-    # =========================================================================
-    301: ConversationFlow(
-        id=301,
-        name="Deposit → user accepts",
-        description="Booking requires deposit, user agrees",
-        category="make_payment",
-        steps=[
-            FlowStep(
-                ApiFixture.AVAIL_DEPOSIT_REQUIRED,
-                "Check availability",
-                "Inform deposit required",
-            ),
-            FlowStep(ApiFixture.LOCK_SUCCESS, "User accepts, lock", "Collect details"),
-            FlowStep(
-                ApiFixture.BOOK_SUCCESS, "Finalize", "Confirm + deposit instructions"
-            ),
-        ],
-    ),
-    302: ConversationFlow(
-        id=302,
-        name="Deposit → user declines",
-        description="User doesn't want to pay deposit",
-        category="make_payment",
-        steps=[
-            FlowStep(
-                ApiFixture.AVAIL_DEPOSIT_REQUIRED,
-                "Check availability",
-                "Inform deposit required",
-            ),
-            # User declines - call ends
-        ],
-    ),
-    # =========================================================================
-    # LOOKUP BOOKING (600-699)
-    # =========================================================================
-    601: ConversationFlow(
-        id=601,
-        name="Lookup none → alt number",
-        description="No bookings found, user provides different number",
-        category="lookup",
-        steps=[
-            FlowStep(ApiFixture.LOOKUP_NONE, "Search by phone", "No bookings found"),
-            FlowStep(
-                ApiFixture.LOOKUP_SINGLE, "User gives alt number", "Found booking"
-            ),
-        ],
-    ),
-    611: ConversationFlow(
-        id=611,
-        name="Lookup single → confirms",
-        description="One booking found, user confirms details",
-        category="lookup",
-        steps=[
-            FlowStep(
-                ApiFixture.LOOKUP_SINGLE, "Search by phone", "Read back booking details"
-            ),
-        ],
-    ),
-    612: ConversationFlow(
-        id=612,
-        name="Lookup single → cancels",
-        description="One booking found, user cancels it",
-        category="lookup",
-        steps=[
-            FlowStep(ApiFixture.LOOKUP_SINGLE, "Search by phone", "Read back booking"),
-            FlowStep(
-                ApiFixture.CANCEL_SUCCESS,
-                "User confirms cancel",
-                "Confirm cancellation",
-            ),
-        ],
-    ),
-    621: ConversationFlow(
-        id=621,
-        name="Lookup two → selects first",
-        description="Two bookings, user picks first one",
-        category="lookup",
-        steps=[
-            FlowStep(ApiFixture.LOOKUP_TWO, "Search by phone", "Ask which booking"),
-            # User selects - further action depends on intent
-        ],
-    ),
-    # =========================================================================
-    # CANCEL BOOKING (700-799)
-    # =========================================================================
-    701: ConversationFlow(
-        id=701,
-        name="Cancel → success",
-        description="User cancels booking successfully",
-        category="cancel",
-        steps=[
-            FlowStep(
-                ApiFixture.LOOKUP_SINGLE, "Find booking", "Confirm cancellation intent"
-            ),
-            FlowStep(ApiFixture.CANCEL_SUCCESS, "Process cancel", "Confirm cancelled"),
-        ],
-    ),
-    702: ConversationFlow(
-        id=702,
-        name="Cancel → changed mind",
-        description="User decides to keep booking",
-        category="cancel",
-        steps=[
-            FlowStep(
-                ApiFixture.LOOKUP_SINGLE, "Find booking", "Confirm cancellation intent"
-            ),
-            # User changes mind - no cancel API call
-        ],
-    ),
-    703: ConversationFlow(
-        id=703,
-        name="Cancel → needs host",
-        description="Large party cancel requires host transfer",
-        category="cancel",
-        steps=[
-            FlowStep(ApiFixture.LOOKUP_SINGLE, "Find booking", "Confirm cancellation"),
-            FlowStep(
-                ApiFixture.CANCEL_ERROR_REQUIRES_HOST,
-                "Try to cancel",
-                "Transfer to host",
-            ),
-        ],
-    ),
-    # =========================================================================
-    # MODIFY BOOKING (800-899)
-    # =========================================================================
-    801: ConversationFlow(
-        id=801,
-        name="Modify time → success",
-        description="User changes booking time",
-        category="modify",
-        steps=[
-            FlowStep(ApiFixture.LOOKUP_SINGLE, "Find booking", "Confirm modification"),
-            FlowStep(
-                ApiFixture.AVAIL_EXACT_SLOT, "Check new time", "New time available"
-            ),
-            FlowStep(ApiFixture.MODIFY_SUCCESS, "Process change", "Confirm modified"),
-        ],
-    ),
-    811: ConversationFlow(
-        id=811,
-        name="Modify unavail → accepts alt",
-        description="New time not available, user accepts alternative",
-        category="modify",
-        steps=[
-            FlowStep(ApiFixture.LOOKUP_SINGLE, "Find booking", "User wants new time"),
-            FlowStep(
-                ApiFixture.AVAIL_CLOSE_ALTERNATIVES,
-                "Check new time",
-                "Offer alternatives",
-            ),
-            FlowStep(ApiFixture.MODIFY_SUCCESS, "User picks alt", "Confirm modified"),
-        ],
-    ),
-    812: ConversationFlow(
-        id=812,
-        name="Modify unavail → keeps original",
-        description="New time not available, user keeps original",
-        category="modify",
-        steps=[
-            FlowStep(ApiFixture.LOOKUP_SINGLE, "Find booking", "User wants new time"),
-            FlowStep(ApiFixture.AVAIL_FULLY_BOOKED, "Check new time", "Not available"),
-            # User decides to keep original
-        ],
-    ),
-}
-
-
-def get_flow_by_id(flow_id: int) -> ConversationFlow | None:
-    """Get a conversation flow by ID."""
-    return CONVERSATION_FLOWS.get(flow_id)
-
-
-def get_flows_by_category(category: str) -> list[ConversationFlow]:
-    """Get all flows in a category."""
-    return [f for f in CONVERSATION_FLOWS.values() if f.category == category]
-
-
-def get_flow_menu_text() -> str:
-    """Generate menu text for flow selection."""
-    lines = ["**CONVERSATION FLOWS**", "Say a number to select:", ""]
-
-    categories = {
-        "make_happy": "📅 MAKE BOOKING - Happy Paths",
-        "make_alt": "🔄 MAKE BOOKING - Alternatives",
-        "make_payment": "💳 MAKE BOOKING - Payment",
-        "lookup": "🔍 LOOKUP BOOKING",
-        "cancel": "❌ CANCEL BOOKING",
-        "modify": "✏️ MODIFY BOOKING",
-    }
-
-    for cat_key, cat_name in categories.items():
-        flows = get_flows_by_category(cat_key)
-        if flows:
-            lines.append(cat_name)
-            for flow in sorted(flows, key=lambda f: f.id):
-                lines.append(f"  {flow.id}. {flow.name}")
-            lines.append("")
-
-    return "\n".join(lines)
 
 
 @func_description("[DO NOT CALL UNDER ANY CIRCUMSTANCES]. Mock fixtures for testing")

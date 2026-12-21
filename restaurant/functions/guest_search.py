@@ -8,7 +8,6 @@ from functions.provider_utils import (
     resolve_conversation_provider,
 )
 
-GUEST_SEARCH_BASE_URL = "https://platform.opentable.com/api/v1/guestsearch"
 GUEST_SEARCH_TIMEOUT = 7
 
 

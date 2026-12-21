@@ -4,6 +4,14 @@ from _gen import *  # <AUTO GENERATED>
 
 # How long to wait for Claude after GPT returns first (seconds)
 CLAUDE_GRACE_PERIOD_SECONDS = 2.0
+CLAUDE_MODEL = "claude-haiku-5.5"
+GPT_MODEL = "gpt-6-luna"
+
+
+def _log_failure(conv, message: str, error: Exception) -> None:
+    conv.log.warning(message, error_class=type(error).__name__)
+    # The error text can quote the prompt and the conversation history: Studio only.
+    conv.log.warning(f"{message}: details", error=str(error), is_pii=True)
 
 
 @func_description("[DO NOT CALL] Internal LLM helper.")
@@ -19,24 +27,15 @@ def custom_llm_call(conv: Conversation, prompt: str, return_json: bool):
     - If Claude doesn't respond in time or fails, fall back to GPT's result.
     """
 
-    def call_model(prompt: str, return_json: bool, model=None):
-        try:
-            kwargs = {
-                "show_history": True,
-                "prompt": prompt,
-                "return_json": return_json,
-            }
-            if model:
-                kwargs["model"] = model
-            return conv.utils.prompt_llm(**kwargs)
-        except Exception:
-            return None
-
-    with ThreadPoolExecutor(max_workers=2) as executor:
-        claude_future = executor.submit(
-            call_model, prompt, return_json, "claude-haiku-4.5"
+    def call_model(prompt: str, return_json: bool, model: str):
+        return conv.utils.prompt_llm(
+            show_history=True, prompt=prompt, return_json=return_json, model=model
         )
-        gpt_future = executor.submit(call_model, prompt, return_json, "gpt-4o")
+
+    executor = ThreadPoolExecutor(max_workers=2)
+    try:
+        claude_future = executor.submit(call_model, prompt, return_json, CLAUDE_MODEL)
+        gpt_future = executor.submit(call_model, prompt, return_json, GPT_MODEL)
 
         futures = {claude_future: "claude", gpt_future: "gpt"}
         gpt_result = None
@@ -47,7 +46,7 @@ def custom_llm_call(conv: Conversation, prompt: str, return_json: bool):
             try:
                 result = future.result()
             except Exception as e:
-                conv.log.warning(f"{model_name} future raised exception", error=str(e))
+                _log_failure(conv, f"{model_name} call failed", e)
                 continue
 
             if model_name == "claude":
@@ -69,9 +68,7 @@ def custom_llm_call(conv: Conversation, prompt: str, return_json: bool):
                     except TimeoutError:
                         conv.log.info("Claude timed out after grace period")
                     except Exception as e:
-                        conv.log.warning(
-                            "Claude failed during grace period", error=str(e)
-                        )
+                        _log_failure(conv, "Claude failed during grace period", e)
                     # Grace period ended without valid Claude result - use GPT
                     if gpt_result is not None:
                         conv.log.info("Using GPT fallback")
@@ -86,3 +83,6 @@ def custom_llm_call(conv: Conversation, prompt: str, return_json: bool):
         if return_json:
             return {}
         return None
+    finally:
+        # Return without waiting for the slower model.
+        executor.shutdown(wait=False, cancel_futures=True)

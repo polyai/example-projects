@@ -2,8 +2,7 @@ import json
 
 from _gen import *  # <AUTO GENERATED>
 from functions.make_booking_utils import check_cancellation_policy
-from functions.result_helpers import create_normal_result
-from functions.select_booking_slot import quoted_requirement_result
+from functions.select_booking_slot import quoted_requirement_result, slot_held_result
 
 
 @func_description(
@@ -66,10 +65,5 @@ def _select_experience_prices(conv, prices_list):
         if outcome in ["deposit_required", "card_hold_required", "prepayment_required"]:
             return quoted_requirement_result(message)
         if outcome == "slot_locked":
-            return create_normal_result(
-                f"{message}\n\n"
-                "The slot is held but the booking is not complete. Next call collect_name to "
-                "collect the customer's name. Do not tell them the booking is confirmed yet.",
-                outcome="slot_locked",
-            )
+            return slot_held_result(message)
     return policy_result

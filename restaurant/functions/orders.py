@@ -75,6 +75,14 @@ def blank(text) -> bool:
     return str(text or "").strip().lower() in _BLANKS
 
 
+def caller_name(text) -> str:
+    """The name as the caller said it, each all-lowercase word capitalised; "" when blank."""
+    name = " ".join(str(text or "").split())
+    if blank(name):
+        return ""
+    return " ".join(w.capitalize() if w.islower() else w for w in name.split())
+
+
 def link_available(conv) -> bool:
     """A payment link can be texted: SMS is commissioned for the payment_link template and a
     real point of sale makes the link (the mock never texts a placeholder link)."""
@@ -487,8 +495,9 @@ def question(o: dict) -> tuple[str, bool]:
     full = _question(o, menu.say_items(o["lines"]))
     if count_words(full + "?", digits) <= MAX_QUESTION_WORDS:
         return full, False
-    n = sum(int(x["quantity"]) for x in o["lines"])
-    return _question(o, f"these {menu.num_word(n)} items"), True
+    return _question(
+        o, f"these {menu.num_word(menu.item_count(o['lines']))} items"
+    ), True
 
 
 def confirm_order(conv, o: dict) -> str:

@@ -37,7 +37,9 @@ from functions.make_booking_utils import (
     get_nearest_possible_booking_time,
     handle_check_availability_error_from_service,
     handle_restaurant_closed,
+    parse_date_time,
     parse_experience_ids,
+    short_notice_note,
 )
 from functions.provider_utils import resolve_conversation_provider
 from functions.result_helpers import (
@@ -126,30 +128,9 @@ def _check_availability(
             write_booking_metric(conv, "BOOKING_INITIATED", None, True)
         conv.state.booking_initiated_written = True
 
-    parsed_date = None
-    try:
-        parsed_date = dt.date.fromisoformat(date)
-    except ValueError as e:
-        if "must be in range" in str(e):
-            return create_error_result(
-                "The day is out of range for the month. Ask for a different date."
-            )
-
-    if not parsed_date:
-        return create_error_result("""The date you provided was in the wrong format. If you know the date requested by the user, please try calling
-    this function again using the following format: YYYY-MM-DD. Otherwise, ask the user what day they would like to book.""")
-
-    parsed_time = None
-    try:
-        parsed_time = dt.time.fromisoformat(time)
-    except ValueError:
-        pass
-
-    if not parsed_time:
-        return create_error_result("""The time you provided was in the wrong format. If you know the time requested by the user, please try calling
-    this function again using the following format: HH:MM. Otherwise, ask the user what time they would like to book.""")
-
-    datetime_obj = dt.datetime.combine(parsed_date, parsed_time)
+    datetime_obj, error = parse_date_time(date, time)
+    if error:
+        return error
     if datetime_obj < get_current_time(conv).replace(tzinfo=None) - dt.timedelta(
         hours=1
     ):
@@ -451,11 +432,6 @@ def _check_availability(
             conv, next(iter(experience_ids_set))
         )
 
-    # Add note if time was adjusted due to short notice
-    short_notice_note = ""
-    if conv.state.get("booking_time_adjusted_short_notice"):
-        short_notice_note = "\n\nIMPORTANT: The requested time was too short notice (less than 15 minutes away). You MUST explain this to the user and let them know the time has been adjusted. For example: 'I'm sorry, but we need at least 15 minutes notice for bookings. The earliest I can book for you is [adjusted time].'"
-
     # handle_select_booking_slot only exists in make_booking; a change to an existing booking
     # is saved with handle_modify_booking.
     next_step = (
@@ -465,7 +441,7 @@ def _check_availability(
         else "Once they pick a slot, call handle_select_booking_slot."
     )
     return create_normal_result(
-        f"Availability information:\n{availability_summary}{experience_note}{short_notice_note}\n\nPresent this information to the user naturally and help them choose a time. {next_step}",
+        f"Availability information:\n{availability_summary}{experience_note}{short_notice_note(conv)}\n\nPresent this information to the user naturally and help them choose a time. {next_step}",
         outcome="availability_found",
     )
 
@@ -990,7 +966,10 @@ def consume_and_revalidate_modify(
         )
         if selected != context["selection"] or _modify_scope(conv, booking) != before:
             raise ValueError("Availability or constraints changed")
-    except Exception:
+    except Exception as e:
+        conv.log.warning(
+            "Modify slot recheck failed", error_class=type(e).__name__, error=str(e)
+        )
         conv.state.restaurant_modify_availability = None
         return _modify_error(
             "The selected slot or its conditions could not be revalidated. Nothing changed; obtain a fresh lookup and confirmation."

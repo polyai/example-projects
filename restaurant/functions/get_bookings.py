@@ -6,17 +6,13 @@ from functions.booking_service import (
     LookupBookingsRequest,
     get_booking_service,
 )
-from functions.config_utils import (
-    get_amend_booking_enabled,
-    get_cancel_booking_enabled,
-    get_restaurant_id,
-    is_faq_only,
-)
+from functions.config_utils import get_restaurant_id, is_faq_only
 from functions.confirm_cancel_modify_utils import (
     experience_change_transfer_reason,
     format_bookings,
     get_locked_booking_transfer_reason,
     is_booking_in_past,
+    record_intent,
     transfer_if_booking_locked,
 )
 from functions.phone_confirmation_utils import _number
@@ -50,10 +46,9 @@ def _get_bookings(conv, intent):
     if off:
         return create_transfer_result(off)
 
-    if intent == "modify" and not get_amend_booking_enabled(conv):
-        return create_transfer_result(transfer_call(conv, "amend_booking_disabled"))
-    if intent == "cancel" and not get_cancel_booking_enabled(conv):
-        return create_transfer_result(transfer_call(conv, "cancel_booking_disabled"))
+    switched_off = record_intent(conv, intent)
+    if switched_off:
+        return switched_off
     if intent == "confirm" and is_faq_only(conv):
         return create_transfer_result(transfer_call(conv, "confirm_booking_disabled"))
 

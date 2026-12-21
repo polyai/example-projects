@@ -1,6 +1,7 @@
 import re
 
 from _gen import *  # <AUTO GENERATED>
+from functions.util_functions import PAYMENT_POLICIES
 
 
 def end_function(conv: Conversation):
@@ -18,11 +19,9 @@ def end_function(conv: Conversation):
         conv.write_metric("LAST_EVENT", last_qa_value)
 
     # Check if user abandoned after being presented with a payment requirement
-    if conv.state.get("cancellation_type") in {
-        "Hold",
-        "Deposit",
-        "Prepayment",
-    } and not conv.state.get("had_successful_booking"):
+    if conv.state.get("cancellation_type") in PAYMENT_POLICIES and not conv.state.get(
+        "had_successful_booking"
+    ):
         conv.write_metric("ABANDON_AFTER_CC_HOLD")
 
     for turn in conv.history:
@@ -32,6 +31,7 @@ def end_function(conv: Conversation):
             flags=re.IGNORECASE,
         ):
             conv.write_metric("SMS_OFFERED", write_once=True)
+            break
 
     # Cross-sell summary metrics
     if conv.state.get("cross_sell_original_variant"):

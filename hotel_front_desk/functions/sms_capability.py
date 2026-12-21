@@ -62,8 +62,13 @@ def send(conv, to_number: str, template: str) -> bool:
         return False
     try:
         response = conv.send_sms_template(to_number, template)
-    except Exception:
-        conv.log.warning("SMS send failed", template=template)
+    except Exception as e:
+        conv.log.warning(
+            "SMS send failed",
+            template=template,
+            error_class=type(e).__name__,
+            error=str(e),
+        )
         return False
     return (
         isinstance(response, dict)

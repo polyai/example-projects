@@ -8,6 +8,7 @@ from functions.guest_search import (
 )
 from functions.transfer_call import _transfer_required
 from functions.util_functions import (
+    PAYMENT_POLICIES,
     _phone_digits,
     caller_number_is_usable_for_booking,
     is_na,
@@ -70,8 +71,6 @@ def _selected(conv):
     return _number(conv, f"+{country}{national}") if country and national else None
 
 
-# A held slot's policies that take a card hold or payment, whose link goes out by text.
-PAYMENT_POLICIES = frozenset({"Hold", "Deposit", "Prepayment"})
 PHONE_RETRY_LIMIT = 3
 
 

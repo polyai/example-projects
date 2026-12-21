@@ -13,7 +13,6 @@ TOPIC_WORDS = {
     "other": "a message",
 }
 READBACK_KEY = "message"
-MAX_UNCLEAR_PHONE = 3
 ON_YES = "When the caller agrees, call take_message again with caller_confirmed='true'."
 
 
@@ -35,19 +34,11 @@ def message_request(conv) -> dict:
     return dict(msg) if isinstance(msg, dict) else new_message()
 
 
-def _contact(msg: dict) -> str:
-    if not msg["phone"]:
-        return ""
-    if msg["phone_from_caller_id"]:
-        return "the number they're calling from"
-    return msg.get("phone_said") or ""
-
-
 def message_fields(msg: dict) -> list[tuple[str, str]]:
     return [
         ("topic", msg["topic"]),
         ("name", msg["name"]),
-        ("contact", _contact(msg)),
+        ("contact", orders.contact_text(msg)),
         ("text", msg["text"]),
     ]
 
@@ -85,7 +76,7 @@ def message_state(conv) -> str:
     lines = [
         f"Task: a message for the manager ({msg['topic']})",
         "Name: " + (msg["name"] or "not given"),
-        "Number: " + (_contact(msg) or "not given"),
+        "Number: " + (orders.contact_text(msg) or "not given"),
         "Message: " + (msg["text"] or "not given"),
     ]
     return confirm.call_state(lines, nxt)
@@ -131,11 +122,9 @@ def take_message(
     if msg["saved"] and msg["topic"] != "reaction":
         return "The message is already saved; don't save it again. Ask if there's anything else."
 
-    name = " ".join(str(name or "").split())
-    if not orders.blank(name):
-        msg["name"] = " ".join(
-            w.capitalize() if w.islower() else w for w in name.split()
-        )
+    name = orders.caller_name(name)
+    if name:
+        msg["name"] = name
     wanted = str(topic or "").strip().lower()
     if wanted in TOPICS and msg["topic"] != "reaction":
         msg["topic"] = wanted
@@ -149,11 +138,11 @@ def take_message(
         elif not orders.blank(phone_number):
             msg["phone_unclear"] += 1
             conv.state.takeout_message = msg
-            if msg["phone_unclear"] >= MAX_UNCLEAR_PHONE:
+            if msg["phone_unclear"] >= orders.MAX_UNCLEAR_PHONE:
                 return transfer_call(conv, "phone_number_collection_failed")
             return (
-                f"NOT A FULL NUMBER (attempt {msg['phone_unclear']} of {MAX_UNCLEAR_PHONE}): ask "
-                "for the whole number, starting with the area code. Then call take_message "
+                f"NOT A FULL NUMBER (attempt {msg['phone_unclear']} of {orders.MAX_UNCLEAR_PHONE}): "
+                "ask for the whole number, starting with the area code. Then call take_message "
                 f"again with whatever they say, even if it's the same.\n\n{message_state(conv)}"
             )
     calling = orders.caller_id(conv)

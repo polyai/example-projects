@@ -13,6 +13,7 @@ from functions.provider_utils import (
     restaurant_rid,
 )
 from functions.start_function import ordinal_suffix
+from functions.util_functions import PAYMENT_POLICIES
 
 
 @func_description("[UTIL] Read-back and one-use reservation confirmation.")
@@ -41,7 +42,6 @@ _STATE_FIELDS = (
     "country_code",
     "restaurant_selected_availability",
     "cancellation_type",
-    "cancellation_policy",
     "deposit_amount",
     "deposit_denominator",
     "deposit_currency",
@@ -50,7 +50,6 @@ _STATE_FIELDS = (
     "no_show_fee_currency",
     "prepayment_amount",
     "total_price",
-    "payment_accepted",
     "experience_price_options",
     "guest_name_offer",
     "guest_search_evidence",
@@ -349,13 +348,10 @@ def _proposal_line(conv, action, details, state):
             )
     if payment:
         what += ", including the " + " and ".join(payment)
-    if action in {"cancel", "modify"} and details["booking"].get(
-        "cancellation_type"
-    ) in {
-        "Deposit",
-        "Hold",
-        "Prepayment",
-    }:
+    if (
+        action in {"cancel", "modify"}
+        and details["booking"].get("cancellation_type") in PAYMENT_POLICIES
+    ):
         what += ", for a reservation with a payment policy; refund or further payment consequences are not confirmed by this tool"
 
     return notice + f"Shall I {what} now?"
