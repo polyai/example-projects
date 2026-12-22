@@ -52,6 +52,12 @@ from functions.util_functions import table_type_value, valid_table_types
 from functions.write_booking_metric import write_booking_metric
 from functions.write_confirmation_utils import _digest
 
+# The readback is the confirmation question; asking first makes the caller say yes twice.
+MODIFY_READBACK_NEXT = (
+    "The requested change is available: call handle_modify_booking now with "
+    "caller_confirmed=false and say its readback. Do not ask your own confirmation first."
+)
+
 
 @func_description(
     "[DO NOT CALL UNDER ANY CIRCUMSTANCES]. Internal implementation for the make_booking flow — use {{ft:handle_check_availability}} inside that flow instead."
@@ -179,9 +185,7 @@ def _check_availability(
             if datetime_obj == booking_dt and party_size_int < booking_party_size:
                 conv.log.info("No need to call the API to check availability")
                 return create_normal_result(
-                    f"There is a table available at {adjusted_datetime_str}. Ask the user if they "
-                    "would like to go ahead with the change. If they do, call handle_modify_booking "
-                    'with the booking ID and the new party size ("KEEP" for anything not changing).',
+                    f"There is a table available at {adjusted_datetime_str}. {MODIFY_READBACK_NEXT}"
                 )
             if (
                 modify_context is not None
@@ -435,8 +439,9 @@ def _check_availability(
     # handle_select_booking_slot only exists in make_booking; a change to an existing booking
     # is saved with handle_modify_booking.
     next_step = (
-        "Once they pick a time, confirm the change with them, then call handle_modify_booking "
-        'with the booking ID and the new details ("KEEP" for anything not changing).'
+        "Once they pick a time, call handle_modify_booking with the booking ID, the new details "
+        '("KEEP" for anything not changing) and caller_confirmed=false. Its readback is the '
+        "confirmation question, so do not ask your own first."
         if is_amend
         else "Once they pick a slot, call handle_select_booking_slot."
     )

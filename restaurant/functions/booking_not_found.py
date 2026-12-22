@@ -3,6 +3,7 @@ from datetime import date, datetime, time
 from _gen import *  # <AUTO GENERATED>
 from functions.confirm_cancel_modify_utils import format_bookings
 from functions.result_helpers import (
+    create_error_result,
     create_normal_result,
     create_transfer_result,
 )
@@ -23,19 +24,26 @@ def _booking_not_found(conv, booking_date, booking_time):
         list(conv.state.bookings.values()) if conv.state.bookings else []
     )
 
-    if not is_na(conv, booking_date):
+    try:
+        day = None if is_na(conv, booking_date) else date.fromisoformat(booking_date)
+        clock = None if is_na(conv, booking_time) else time.fromisoformat(booking_time)
+    except (ValueError, TypeError):
+        return create_error_result(
+            "Pass booking_date as YYYY-MM-DD and booking_time as HH:MM, or '-' for one the "
+            "caller didn't give, then call again."
+        )
+
+    if day is not None:
         filtered_bookings = [
             booking
             for booking in filtered_bookings
-            if datetime.fromisoformat(booking.get("date_time")).date()
-            == date.fromisoformat(booking_date)
+            if datetime.fromisoformat(booking.get("date_time")).date() == day
         ]
-    if not is_na(conv, booking_time):
+    if clock is not None:
         filtered_bookings = [
             booking
             for booking in filtered_bookings
-            if datetime.fromisoformat(booking.get("date_time")).time()
-            == time.fromisoformat(booking_time)
+            if datetime.fromisoformat(booking.get("date_time")).time() == clock
         ]
     if filtered_bookings:
         formatted_bookings = format_bookings(conv, filtered_bookings)

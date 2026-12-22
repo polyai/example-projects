@@ -211,12 +211,7 @@ def format_booking(conv, booking):
     # Add experience name if this is an experience booking
     if booking.get("experience_id"):
         experience_id = booking.get("experience_id")
-        experience_name = None
-        # Try to look up experience name from active_experiences if available
-        if conv.state.active_experiences:
-            experience = conv.state.active_experiences.get(experience_id)
-            if experience:
-                experience_name = experience.get("name")
+        experience_name = (get_booking_experience(conv, booking) or {}).get("name")
         if experience_name:
             result += f"Experience: {experience_name} (ID: {experience_id}); "
         else:

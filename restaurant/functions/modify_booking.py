@@ -31,7 +31,7 @@ from functions.result_helpers import (
 from functions.transfer_call import _transfer_required as transfer_call
 from functions.util_functions import is_na
 from functions.write_booking_metric import write_booking_metric
-from functions.write_confirmation_utils import confirmation_gate
+from functions.write_confirmation_utils import confirmation_gate, confirmed
 
 
 @func_description(
@@ -39,6 +39,43 @@ from functions.write_confirmation_utils import confirmation_gate
 )
 def modify_booking(conv: Conversation):
     pass
+
+
+def _unchanged_as_keep(conv, booking, new_partysize, new_time, new_date, booking_notes):
+    """The requested change with "KEEP" for every field the booking already has.
+
+    The model can pass "KEEP" for an unchanged field on one call and its current value on the
+    next. Both mean no change, so neither may cost the caller another read-back.
+    """
+    requested = (new_partysize, new_time, new_date, booking_notes)
+    try:
+        current = dt.datetime.fromisoformat(booking["date_time"])
+    except (KeyError, TypeError, ValueError):
+        return (
+            requested  # modify_request_context reports a booking that can't be changed
+        )
+
+    def same(parse, value, now):
+        try:
+            return parse(value) == now
+        except (TypeError, ValueError):
+            return False
+
+    def plain(note):
+        return " ".join(str(note).split()).casefold().rstrip(".")
+
+    unchanged = (
+        same(int, new_partysize, booking.get("party_size")),
+        same(dt.time.fromisoformat, new_time, current.time()),
+        same(dt.date.fromisoformat, new_date, current.date()),
+        # A lookup shows a booking without notes as "Special Requests: None".
+        is_na(conv, booking_notes)
+        or plain(booking_notes) == plain(booking.get("special_request") or None),
+    )
+    return tuple(
+        "KEEP" if keep else value
+        for keep, value in zip(unchanged, requested, strict=True)
+    )
 
 
 def _confirmed_modify_booking(
@@ -57,6 +94,27 @@ def _confirmed_modify_booking(
     the change can't be checked, or _modify_booking's outcome. The tool unwraps it.
     """
     booking = resolve_booking(conv, booking_id)
+    changes = _unchanged_as_keep(
+        conv, booking, new_partysize, new_time, new_date, booking_notes
+    )
+    unchanged = booking and all(change == "KEEP" for change in changes)
+    if unchanged and not confirmed(caller_declined):
+        pending = conv.state.get("restaurant_write_proposal") or {}
+        if (pending.get("frame") or {}).get("action") == "modify":
+            # A yes can arrive without the change it answers: nothing is saved, and the read-back
+            # stays so that the same yes still counts.
+            return create_error_result(
+                "NOT DONE: nothing is changed yet, because this call has no change in it. If the "
+                f'caller said yes to "{pending["line"]}", call this again now with that change and '
+                "caller_confirmed=true. If they want to leave the booking as it is, call it with "
+                "caller_declined=true. Do not tell them it is done."
+            )
+        return create_error_result(
+            'NOT CHANGED: every field is "KEEP" or already on the booking. If the caller asked '
+            "for something else, call this again with it; otherwise tell them the booking "
+            "already has it."
+        )
+    new_partysize, new_time, new_date, booking_notes = changes
     context, error = modify_request_context(
         conv, booking, new_partysize, new_time, new_date, booking_notes
     )

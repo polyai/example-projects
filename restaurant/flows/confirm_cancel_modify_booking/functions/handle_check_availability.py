@@ -1,5 +1,6 @@
 from _gen import *  # <AUTO GENERATED>
 from functions.check_availability import (
+    MODIFY_READBACK_NEXT,
     _check_availability,
     _modify_seating,
     begin_modify_availability,
@@ -84,11 +85,7 @@ def handle_check_availability(
         and "✓ The requested time" in result
         and "but only for" not in result
     ):
-        # Its readback is the confirmation question; asking first makes the caller say yes twice.
-        result += (
-            "\nThe requested change is available: call handle_modify_booking now with "
-            "caller_confirmed=false and say its readback. Do not ask your own confirmation first."
-        )
+        result += f"\n{MODIFY_READBACK_NEXT}"
     return result
 
 

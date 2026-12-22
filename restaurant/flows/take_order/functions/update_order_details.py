@@ -63,7 +63,8 @@ def update_order_details(
         and allergy != o["allergy"]
     ):
         o["allergy"] = allergy
-        o["to_say"] = [*(o.get("to_say") or []), orders.ALLERGY_LINE]
+        if not orders.orders_allergy_owed(o):
+            o["to_say"] = [*(o.get("to_say") or []), orders.ALLERGY_LINE]
 
     use_calling = str(use_calling_number).strip().lower() == "true"
     calling = orders.caller_id(conv)

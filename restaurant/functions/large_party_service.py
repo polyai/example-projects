@@ -201,22 +201,18 @@ class TripleSeatLargePartyService(LargePartyService):
 
         body = self._get_json_from_response(res)
 
-        lead_source_name_to_id = {}
-
-        # a site was found
-        if len(body) != 0:
-            site_info = body[0]
-            site = site_info.get("site")
-            if site is None:
-                return None
-
-            lead_sources = site.get("lead_sources")
-
-            if lead_sources is None:
-                return None
-
-            for lead_source in lead_sources:
-                lead_source_name_to_id[lead_source.get("name")] = lead_source.get("id")
+        try:
+            lead_source_name_to_id = {
+                source.get("name"): source.get("id")
+                for source in body[0]["site"]["lead_sources"]
+            }
+        except (AttributeError, IndexError, KeyError, TypeError) as e:
+            self.conv.log.error(
+                "Failed to read lead sources. Skipping lead ID inclusion in lead requests.",
+                error=str(e),
+                error_type=type(e).__name__,
+            )
+            return None
 
         lead_id = lead_source_name_to_id.get(lead_name)
 

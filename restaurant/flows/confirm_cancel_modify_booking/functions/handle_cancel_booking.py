@@ -10,7 +10,7 @@ from functions.write_confirmation_utils import confirmation_gate
 
 
 @func_description(
-    "Cancel an existing booking. Call handle_get_bookings first, confirm it is the right booking with the user, then pass that booking ID."
+    "Cancel an existing booking. Call handle_get_bookings first, then pass the ID of the booking they want cancelled."
 )
 @func_parameter("booking_id", "Reservation ID from handle_get_bookings")
 @func_parameter(

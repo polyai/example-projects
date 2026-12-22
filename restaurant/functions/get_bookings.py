@@ -23,7 +23,7 @@ from functions.result_helpers import (
 )
 from functions.transfer_call import _transfer_required as transfer_call
 from functions.write_booking_metric import write_booking_metric
-from functions.write_confirmation_utils import _conversation_scope
+from functions.write_confirmation_utils import _conversation_scope, confirmation_gate
 
 
 @func_description(
@@ -145,12 +145,31 @@ def _get_bookings(conv, intent):
 
     if num_bookings == 1:
         conv.state.booking = bookings_list[0]
+        if intent == "cancel":
+            # The read-back is asked here, so the first question the caller answers is the one
+            # that cancels.
+            next_step = confirmation_gate(
+                conv,
+                "cancel",
+                {"variant": conv.variant_name, "booking": conv.state.booking},
+                False,
+            )
+        elif intent == "modify":
+            next_step = (
+                "If they've said what to change, go straight to it; otherwise read the details "
+                "back and ask what they'd like to change. Do not ask whether it's the right "
+                "booking: the change's readback names it. Call handle_check_availability first if "
+                "the date, time or party size is changing, then handle_modify_booking."
+            )
+        else:
+            next_step = (
+                "Read the details back and confirm this is the right booking. "
+                "If they want to cancel, call handle_cancel_booking with this booking ID. "
+                "If they want to modify date, time, party size, or notes, call handle_check_availability first if the date, time or party size is changing, then handle_modify_booking. "
+                "If they only wanted to check it, confirm the details, then ask whether they'd like to change anything about it."
+            )
         return create_normal_result(
-            f"You found the user's booking:\n{formatted_bookings}\n\n"
-            "Read the details back and confirm this is the right booking. "
-            "If they want to cancel, call handle_cancel_booking with this booking ID. "
-            "If they want to modify date, time, party size, or notes, call handle_check_availability first if the date, time or party size is changing, then handle_modify_booking. "
-            "If they only wanted to check it, confirm the details, then ask whether they'd like to change anything about it."
+            f"You found the user's booking:\n{formatted_bookings}\n\n{next_step}"
         )
 
     return create_normal_result(

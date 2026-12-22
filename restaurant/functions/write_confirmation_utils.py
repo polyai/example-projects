@@ -75,30 +75,64 @@ def _safe_text(value, limit=120):
     return text if len(text) <= limit else ""
 
 
-def _when(conv, value):
+def _stamp(value):
     try:
-        stamp = dt.datetime.fromisoformat(str(value))
+        return dt.datetime.fromisoformat(str(value))
     except (ValueError, TypeError):
         return None
 
+
+def _spoken_time(stamp):
     hour = stamp.hour % 12 or 12
-    time = (
-        f"{hour}{'am' if stamp.hour < 12 else 'pm'}"
-        if stamp.minute == 0
-        else f"{hour}:{stamp.minute:02d}{'am' if stamp.hour < 12 else 'pm'}"
+    minutes = f":{stamp.minute:02d}" if stamp.minute else ""
+    return f"{hour}{minutes}{'am' if stamp.hour < 12 else 'pm'}"
+
+
+def _spoken_day(conv, stamp):
+    year = f" {stamp.year}" if stamp.year != get_current_time(conv).year else ""
+    return f"{stamp.strftime('%A')} the {ordinal_suffix(stamp.day)} of {stamp.strftime('%B')}{year}"
+
+
+def _relative_day(conv, stamp):
+    """Callers name the day as "tonight" or "tomorrow"; say it so they recognise it."""
+    days = (stamp.date() - get_current_time(conv).date()).days
+    if days == 0:
+        return ", which is tonight" if stamp.hour >= 17 else ", which is today"
+    return ", which is tomorrow" if days == 1 else ""
+
+
+def _when(conv, value):
+    stamp = _stamp(value)
+    if stamp is None:
+        return None
+    return f"{_spoken_day(conv, stamp)} at {_spoken_time(stamp)}{_relative_day(conv, stamp)}"
+
+
+def _changes(conv, booking, details):
+    """The new party size, day and time as a caller hears them: only the ones that change.
+
+    "" when none of them does (a notes change), None when they can't be read.
+    """
+    day, time, size = (
+        details.get(key) for key in ("new_date", "new_time", "new_partysize")
     )
-    now = get_current_time(conv)
-    year = f" {stamp.year}" if stamp.year != now.year else ""
-    days = (stamp.date() - now.date()).days
-    # Callers name the day as "tonight" or "tomorrow"; say it so they recognise it.
-    relative = (
-        (", which is tonight" if stamp.hour >= 17 else ", which is today")
-        if days == 0
-        else ", which is tomorrow"
-        if days == 1
-        else ""
+    old = _stamp(booking["date_time"])
+    new = _stamp(
+        f"{old.date().isoformat() if day == 'KEEP' else day}"
+        f"T{old.strftime('%H:%M') if time == 'KEEP' else time}"
     )
-    return f"{stamp.strftime('%A')} the {ordinal_suffix(stamp.day)} of {stamp.strftime('%B')}{year} at {time}{relative}"
+    if new is None or (size != "KEEP" and not str(size).isdigit()):
+        return None
+    people = (
+        "" if size == "KEEP" else "1 person" if int(size) == 1 else f"{size} people"
+    )
+    clock = "" if time == "KEEP" else _spoken_time(new)
+    if day == "KEEP":
+        return " at ".join(filter(None, [people, clock]))
+    when = " at ".join(filter(None, [_spoken_day(conv, new), clock])) + _relative_day(
+        conv, new
+    )
+    return " on ".join(filter(None, [people, when]))
 
 
 _SPOKEN_SEATING = {
@@ -269,20 +303,13 @@ def _proposal_line(conv, action, details, state):
         if action == "cancel":
             what = "cancel " + original
         elif action == "modify":
-            day = details.get("new_date")
-            time = details.get("new_time")
-            old = dt.datetime.fromisoformat(str(booking["date_time"]))
-            day = old.date().isoformat() if day == "KEEP" else day
-            time = old.strftime("%H:%M") if time == "KEEP" else time
-            updated = _when(conv, f"{day}T{time}")
-            size = (
-                party
-                if details.get("new_partysize") == "KEEP"
-                else details.get("new_partysize")
-            )
-            if not updated or not str(size).isdigit():
+            changes = _changes(conv, booking, details)
+            notes = _safe_text(details.get("notes"), 240)
+            if changes is None or (details.get("notes") and not notes):
                 return None
-            what = f"change {original} to {size} people on {updated}"
+            what = (
+                f"change {original}, to {changes}" if changes else f"update {original}"
+            )
             availability = details.get("availability") or {}
             selection = availability.get("selection")
             if (selection and selection.get("experience_id")) or availability.get(
@@ -298,19 +325,10 @@ def _proposal_line(conv, action, details, state):
                 if not _safe_text(selection.get("table_type")):
                     return None
                 seating = _spoken_seating(selection.get("table_type"))
-                what += (
-                    f", keeping the {seating} table"
-                    if seating
-                    else ", keeping a standard table"
-                )
-            if selection:
-                if selection.get("policy") is None:
-                    notice = "I have no payment or cancellation terms for that time. "
-                else:
-                    notice = "No payment is needed for that time. "
-            notes = _safe_text(details.get("notes"), 240)
-            if details.get("notes") and not notes:
-                return None
+                if seating:
+                    what += f", keeping the {seating} table"
+            if selection and selection.get("policy") is not None:
+                notice = "No payment is needed for that time. "
             if notes and notes != "KEEP":
                 what += f", with the special request: {notes}"
         else:
@@ -354,7 +372,7 @@ def _proposal_line(conv, action, details, state):
     ):
         what += ", for a reservation with a payment policy; refund or further payment consequences are not confirmed by this tool"
 
-    return notice + f"Shall I {what} now?"
+    return notice + f"Shall I {what}{' now' if action == 'inquiry' else ''}?"
 
 
 def _issue_proposal(conv, frame, line):
@@ -364,10 +382,16 @@ def _issue_proposal(conv, frame, line):
         "frame": frame,
         "line": line,
     }
+    # The booking lookup asks a cancellation's read-back too, so the tool is named.
+    tool = (
+        "handle_cancel_booking"
+        if frame.get("action") == "cancel"
+        else "this same tool again"
+    )
     return (
         "NOT DONE: nothing is submitted, booked or changed yet. Ask just this, without repeating "
         f'details the caller has already confirmed. Say: "{line}" Then wait for their answer. '
-        "Only a clear yes confirms it: then call this same tool again "
+        f"Only a clear yes confirms it: then call {tool} "
         "with the same details and caller_confirmed true. If they turn it down, call it with "
         "caller_declined true. Never call it with caller_confirmed true before the caller has "
         "confirmed this read-back, and never tell the caller it is done before that call returns."

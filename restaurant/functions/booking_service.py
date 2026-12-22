@@ -359,8 +359,8 @@ class BookingService(ABC):
             self.conv.log.info(
                 "Received API response",
                 method=request_method,
-                status_code=response.status_code if response else None,
-                response_ok=response.ok if response else None,
+                status_code=response.status_code,
+                response_ok=response.ok,
             )
 
             return response
@@ -1620,10 +1620,10 @@ class OpenTableBookingService(BookingService):
                     window_datetime=window_datetime.isoformat(),
                 )
                 continue
-            request.start_datetime = window_datetime
             # Skip restaurant-closed check when scanning - we want to check availability even if closed at this time
             availability_response = self._check_availability_within_window(
-                request, skip_restaurant_closed_check=True
+                request.model_copy(update={"start_datetime": window_datetime}),
+                skip_restaurant_closed_check=True,
             )
 
             if not availability_response.success:
