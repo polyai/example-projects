@@ -3,13 +3,12 @@ import importlib.resources
 import math
 import re
 import warnings
-from dataclasses import dataclass
 from typing import Any
 
 import requests
 from _gen import *  # <AUTO GENERATED>
 from functions.config_utils import get_timezone
-from functions.phone_numbering import PhoneReading as LocalReading
+from functions.phone_numbering import PhoneReading
 from functions.phone_numbering import validate as read_locally
 
 
@@ -26,7 +25,7 @@ def looks_like_phone_number(value: str) -> bool:
     if "@" in value:
         return False
     # Remove common phone number formatting characters
-    digits_only = re.sub(r"[\s\-\(\)\+]", "", value)
+    digits_only = re.sub(r"[\s\-\(\)\+.]", "", value)
     # A valid phone number should be mostly digits
     return len(digits_only) >= 7 and digits_only.isdigit()
 
@@ -77,18 +76,9 @@ def site_country(conv: Conversation) -> str | None:
 
 def _phone_digits(phone_number: str) -> str:
     """The number without its formatting, a "00" international prefix written as "+"."""
-    number = re.sub(r"[\s\-\(\)]", "", phone_number)
+    number = re.sub(r"[\s\-\(\).]", "", phone_number)
     # "00" is the international dialling prefix: 0044... is +44...
     return re.sub(r"^00", "+", number)
-
-
-@dataclass(frozen=True)
-class PhoneReading:
-    """A validator reading kept for the rest of the call."""
-
-    is_valid: bool
-    message: str
-    details: dict
 
 
 def _reading_key(number: str, regions: set[str] | None) -> str:
@@ -112,7 +102,7 @@ def _validated(conv: Conversation, number: str, regions: set[str] | None = None)
         kept = readings[key]
         return PhoneReading(True, **kept) if kept else None
     response = validate_phone_entity(conv, number, regions)
-    local = isinstance(response, LocalReading)
+    local = isinstance(response, PhoneReading)
     response = _accepted(conv, number, regions, response)
     if local:
         return response
@@ -368,8 +358,11 @@ def caller_number_is_usable_for_booking(
     except Exception as e:
         conv.log.warning(
             "Entity validation API unavailable while checking caller number is usable",
-            error=str(e),
             error_type=type(e).__name__,
+        )
+        # The text can quote the caller's number: Studio only.
+        conv.log.warning(
+            "Entity validation API unavailable: details", error=str(e), is_pii=True
         )
         return False
     if not response:
@@ -398,8 +391,11 @@ def normalize_to_e164(conv: Conversation, phone_number: str) -> str | None:
     except Exception as e:
         conv.log.warning(
             "Entity validation API unavailable while normalizing a phone number",
-            error=str(e),
             error_type=type(e).__name__,
+        )
+        # The text can quote the caller's number: Studio only.
+        conv.log.warning(
+            "Entity validation API unavailable: details", error=str(e), is_pii=True
         )
         return None
     return response.message if response else None

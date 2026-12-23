@@ -232,8 +232,13 @@ def confirm_conversation_language(
             # Optional detection is not authority to guess a language or switch.
             conv.log.warning(
                 "Optional language detection unavailable",
-                error=str(error),
                 error_type=type(error).__name__,
+            )
+            # The text can quote the conversation: Studio only.
+            conv.log.warning(
+                "Optional language detection unavailable: details",
+                error=str(error),
+                is_pii=True,
             )
             return _ask_supported_language(conv, supported, current_language)
         if (

@@ -1341,11 +1341,6 @@ def handle_check_availability_error_from_service(conv, error_code: ErrorCode | N
         return create_transfer_result(transfer_result)
 
 
-# ============================================================================
-# End of helper functions moved from check_availability.py
-# ============================================================================
-
-
 def validate_party_size(conv: Conversation, party_size: int):
     """
     Validate party size and check against max group size.

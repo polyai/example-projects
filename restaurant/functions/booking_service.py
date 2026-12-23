@@ -1,8 +1,10 @@
+import copy
 import datetime as dt
 import re
 from abc import ABC, abstractmethod
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from collections.abc import Iterator
+from concurrent.futures import Future, ThreadPoolExecutor, wait
 from enum import StrEnum
 from http import HTTPStatus
 from zoneinfo import ZoneInfo
@@ -36,6 +38,14 @@ TIMEOUT = 8
 # after the availability call returns.
 DINING_AREA_LOOKUP_TIMEOUT = 2.0
 DINING_AREA_LOOKUP_WAIT = 0.5
+# Availability calls the rest-of-day search makes at once. The proxy behind the OpenTable connector
+# can refuse an account's calls beyond 8 at a time, across all its callers, and one refused call
+# fails the check.
+DAY_SCAN_CALLS_AT_ONCE = 4
+# How long to let searches still running end when a failed one has already decided the answer.
+UNREAD_SEARCH_WAIT = 0.5
+# OpenTable searches at most 180 minutes either side of a time, so these cover a whole day.
+DAY_SCAN_TIMES = (dt.time(3), dt.time(9), dt.time(15), dt.time(21))
 # Between an area's name and its marketing tagline: " - ", " | ", " – ", " — ".
 _AREA_TAGLINE_SEPARATOR = re.compile(r"\s+[-|\u2013\u2014]\s+")
 
@@ -130,7 +140,7 @@ class Customer(BaseModel):
     def capitalize(cls, v):
         if v is None:
             return v
-        return v.capitalize()
+        return v[:1].upper() + v[1:]
 
 
 class CancelBookingRequest(BaseModel):
@@ -298,9 +308,18 @@ class BookingService(ABC):
         hours_config = getattr(cfg, hours_type.value)
         return bool(hours_config)
 
+    # A list on a worker thread's copy of the service, which keeps its API errors for the thread
+    # that reads its result (see OpenTableBookingService._submit).
+    _held_api_errors: list | None = None
+    # The dining area names lookup of the check in progress: every window of the day shares it.
+    _names_lookup: Future | None = None
+
     def _report_api_error(self, error_class):
         if not getattr(self, "_api_error_reported", False):
             self._api_error_reported = True
+            if self._held_api_errors is not None:
+                self._held_api_errors.append(error_class)
+                return
             self.conv.write_metric("API_ERROR", str(error_class))
             # The class only: the details are logged with is_pii=True, which keeps them out of
             # Datadog.
@@ -962,7 +981,8 @@ class OpenTableBookingService(BookingService):
                     )
                 )
             }
-            for e in error_codes:
+            # In the order OpenTable listed them.
+            for e in (error.get("code") for error in errors):
                 if e in invalid_or_missing_arg_errors:
                     return ErrorCode(e)
         if res.status_code == HTTPStatus.CONFLICT:
@@ -1189,10 +1209,11 @@ class OpenTableBookingService(BookingService):
         cached = self._cached_dining_area_names(restaurant_id)
         if cached is not None:
             return cached, None
-        future = executor.submit(
-            plog.set_context_in_thread(self._fetch_dining_area_names), restaurant_id
-        )
-        return None, future
+        if self._names_lookup is None:
+            self._names_lookup = executor.submit(
+                plog.set_context_in_thread(self._fetch_dining_area_names), restaurant_id
+            )
+        return None, self._names_lookup
 
     def _finish_dining_area_names(
         self, restaurant_id: str, cached, future
@@ -1206,6 +1227,9 @@ class OpenTableBookingService(BookingService):
             return {}
         if names is None:
             return {}
+        if self._held_api_errors is not None:
+            # On a worker thread, which can outlive the check: check_availability caches them.
+            return names
         cache = self.conv.state.get("dining_area_names_cache")
         cache = cache if isinstance(cache, dict) else {}
         cache[restaurant_id] = names
@@ -1332,11 +1356,20 @@ class OpenTableBookingService(BookingService):
             "include_experiences": restaurant_config.experiences_enabled,
         }
 
-        names_executor = ThreadPoolExecutor(max_workers=1)
+        # The dining area names and the online availabilities load alongside the in-house call.
+        executor = ThreadPoolExecutor(max_workers=2)
+        online_future = None
         try:
             cached_names, names_future = self._start_dining_area_names(
-                request.restaurant_id, names_executor
+                request.restaurant_id, executor
             )
+            if request.online_availabilities_enabled:
+                online_future = self._submit(
+                    executor,
+                    "_get_online_availabilities",
+                    restaurant_config=restaurant_config,
+                    request=request,
+                )
             body, early_response = self._fetch_availability(
                 self.BASE_URL_V1, endpoint, params
             )
@@ -1346,7 +1379,11 @@ class OpenTableBookingService(BookingService):
                 request.restaurant_id, cached_names, names_future
             )
         finally:
-            names_executor.shutdown(wait=False, cancel_futures=True)
+            # When the in-house call failed nobody reads the online search. It gets a moment to
+            # end, as it writes to the conversation log, but a slow one never holds up the answer.
+            if online_future:
+                wait([online_future], timeout=UNREAD_SEARCH_WAIT)
+            executor.shutdown(wait=False)
 
         times = body.get("times")
         slots = body.get("times_available")
@@ -1373,13 +1410,9 @@ class OpenTableBookingService(BookingService):
                 success=False, error_code=ErrorCode.API_EXCEPTION
             )
 
-        if request.online_availabilities_enabled:
-            online_availabilities_response: CheckAvailabilityResponse = (
-                self._get_online_availabilities(
-                    restaurant_config=restaurant_config, request=request
-                )
-            )
-
+        if online_future:
+            # Only now: when both calls fail, the in-house failure is the answer
+            online_availabilities_response = self._read(online_future)
             if not online_availabilities_response.success:
                 return online_availabilities_response
 
@@ -1552,9 +1585,64 @@ class OpenTableBookingService(BookingService):
 
         return result
 
+    def _submit(
+        self, executor: ThreadPoolExecutor, method_name: str, *args, **kwargs
+    ) -> Future:
+        """Run one of this service's methods on a worker thread. Get its result with _read.
+
+        It runs on a copy of the service, because a request's error flags
+        (_last_response_malformed, _api_error_reported) are kept on the service and calls
+        running side by side must not read each other's.
+        """
+        worker = copy.copy(self)
+        worker._held_api_errors = []
+
+        def run():
+            return getattr(worker, method_name)(
+                *args, **kwargs
+            ), worker._held_api_errors
+
+        return executor.submit(plog.set_context_in_thread(run))
+
+    def _read(self, future: Future) -> CheckAvailabilityResponse:
+        """A _submit result. Its API errors are reported here, so a check that fails reports the
+        one that failed it, and an answer that is never read reports nothing."""
+        response, api_errors = future.result()
+        for error_class in api_errors:
+            self._report_api_error(error_class)
+        return response
+
+    def _check_windows(
+        self, request: CheckAvailabilityRequest, windows: list[dt.datetime]
+    ) -> Iterator[CheckAvailabilityResponse]:
+        """The request searched around each of these times, side by side, in the order given."""
+        calls_per_window = 2 if request.online_availabilities_enabled else 1
+        executor = ThreadPoolExecutor(
+            max_workers=DAY_SCAN_CALLS_AT_ONCE // calls_per_window
+        )
+        futures = [
+            self._submit(
+                executor,
+                "_check_availability_within_window",
+                request.model_copy(update={"start_datetime": window}),
+                # Search even when closed at the window's own time
+                skip_restaurant_closed_check=True,
+            )
+            for window in windows
+        ]
+        try:
+            for future in futures:
+                yield self._read(future)
+        finally:
+            # Reached early when a window failed, which ends the check: windows not started yet
+            # are dropped, and a slow one never holds up that answer.
+            executor.shutdown(wait=False, cancel_futures=True)
+            wait([f for f in futures if not f.cancelled()], timeout=UNREAD_SEARCH_WAIT)
+
     def check_availability(
         self, request: CheckAvailabilityRequest
     ) -> CheckAvailabilityResponse:
+        self._names_lookup = None
         availability_within_req_window: CheckAvailabilityResponse = (
             self._check_availability_within_window(
                 request,
@@ -1572,10 +1660,6 @@ class OpenTableBookingService(BookingService):
             return availability_within_req_window
 
         original_requested_datetime = request.start_datetime
-        closest_available_times = set()
-        closest_availabilities = defaultdict(list)
-        other_availabilities = defaultdict(list)
-
         restaurant_config = self.get_restaurant_config(request.restaurant_id)
         now_in_restaurant_tz = get_current_time(self.conv).astimezone(
             restaurant_config.timezone
@@ -1585,10 +1669,9 @@ class OpenTableBookingService(BookingService):
             original_requested_datetime, restaurant_config.timezone
         )
 
-        # OT API has a max 180min window in the fwds and backwds direction
-        # this list of times allows us to scan the entire day
         window_span = dt.timedelta(minutes=self.MAX_AVAILABILITY_WINDOW_MINUTES)
-        for time_to_check in [dt.time(3), dt.time(9), dt.time(15), dt.time(21)]:
+        windows_to_check: list[dt.datetime] = []
+        for time_to_check in DAY_SCAN_TIMES:
             window_datetime = dt.datetime.combine(
                 request.start_datetime.date(), time_to_check
             )
@@ -1620,11 +1703,25 @@ class OpenTableBookingService(BookingService):
                     window_datetime=window_datetime.isoformat(),
                 )
                 continue
-            # Skip restaurant-closed check when scanning - we want to check availability even if closed at this time
-            availability_response = self._check_availability_within_window(
-                request.model_copy(update={"start_datetime": window_datetime}),
-                skip_restaurant_closed_check=True,
-            )
+            windows_to_check.append(window_datetime)
+
+        closest_available_times = set()
+        closest_availabilities = defaultdict(list)
+        other_availabilities = defaultdict(list)
+
+        # Read in the order of the day, whichever window answered first
+        for window_datetime, availability_response in zip(
+            windows_to_check,
+            self._check_windows(request, windows_to_check),
+            strict=True,
+        ):
+            if self._names_lookup and self._names_lookup.done():
+                # Too slow for the first window, but in time for the rest of the day
+                self._finish_dining_area_names(
+                    request.restaurant_id,
+                    self._cached_dining_area_names(request.restaurant_id),
+                    self._names_lookup,
+                )
 
             if not availability_response.success:
                 return availability_response
@@ -1718,7 +1815,11 @@ class OpenTableBookingService(BookingService):
             booking_id_to_booking = {}
 
             for booking in bookings:
-                booking_id_to_booking[booking.get("reservation_id")] = booking
+                reservation_id = str(booking["reservation_id"])
+                booking_id_to_booking[reservation_id] = {
+                    **booking,
+                    "reservation_id": reservation_id,
+                }
 
             return LookupBookingsResponse(
                 success=True, data=LookupBookingsPayload(bookings=booking_id_to_booking)

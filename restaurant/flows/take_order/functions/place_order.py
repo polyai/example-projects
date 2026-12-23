@@ -83,7 +83,5 @@ def _send_payment_link(conv, o: dict, number: str) -> bool:
     conv.state.order_number = number
     conv.state.payment_link_url = url
     sent = sms_capability.send(conv, o["phone"], orders.PAYMENT_LINK_TEMPLATE)
-    conv.write_metric(
-        "SMS_SENT" if sent else "SMS_FAILED", orders.PAYMENT_LINK_TEMPLATE
-    )
+    conv.write_metric("SMS_SENT" if sent else "SMS_FAILED")
     return sent

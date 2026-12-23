@@ -138,7 +138,13 @@ def get_opening_hours(conv: Conversation, date: str):
             if i.get("from_previous_day") and i["open"] <= t < i["close"]
         ]
         own_open = any(
-            i["open"] <= t < i["close"] if i["open"] < i["close"] else t >= i["open"]
+            # A close of 23:59 is the JSON format's "to midnight".
+            i["open"] <= t
+            and (
+                t < i["close"]
+                or i["close"] <= i["open"]
+                or i["close"] == dt.time(23, 59)
+            )
             for i in intervals
             if not i.get("from_previous_day")
         )

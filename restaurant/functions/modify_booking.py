@@ -31,7 +31,7 @@ from functions.result_helpers import (
 from functions.transfer_call import _transfer_required as transfer_call
 from functions.util_functions import is_na
 from functions.write_booking_metric import write_booking_metric
-from functions.write_confirmation_utils import confirmation_gate, confirmed
+from functions.write_confirmation_utils import confirmation_gate, declined_line
 
 
 @func_description(
@@ -93,12 +93,16 @@ def _confirmed_modify_booking(
     Returns the readback (or the gate's not-done line) as text, or a structured result:
     the change can't be checked, or _modify_booking's outcome. The tool unwraps it.
     """
+    if declined := declined_line(conv, "modify", caller_declined):
+        return declined
     booking = resolve_booking(conv, booking_id)
+    if not booking:
+        conv.state.restaurant_write_proposal = None
+        return _not_loaded()
     changes = _unchanged_as_keep(
         conv, booking, new_partysize, new_time, new_date, booking_notes
     )
-    unchanged = booking and all(change == "KEEP" for change in changes)
-    if unchanged and not confirmed(caller_declined):
+    if all(change == "KEEP" for change in changes):
         pending = conv.state.get("restaurant_write_proposal") or {}
         if (pending.get("frame") or {}).get("action") == "modify":
             # A yes can arrive without the change it answers: nothing is saved, and the read-back
@@ -134,7 +138,6 @@ def _confirmed_modify_booking(
             "availability": context,
         },
         caller_confirmed,
-        caller_declined,
     )
     if gate:
         return gate
@@ -144,12 +147,16 @@ def _confirmed_modify_booking(
     )
 
 
+def _not_loaded():
+    return create_error_result(
+        "No booking with that ID is loaded. Call handle_get_bookings first, then handle_modify_booking with the booking ID from the lookup result."
+    )
+
+
 def _modify_booking(conv, booking_id, new_partysize, new_time, new_date, booking_notes):
     booking = resolve_booking(conv, booking_id)
     if not booking:
-        return create_error_result(
-            "No booking with that ID is loaded. Call handle_get_bookings first, then handle_modify_booking with the booking ID from the lookup result."
-        )
+        return _not_loaded()
     conv.state.booking = booking
     if reason := experience_change_transfer_reason(conv, booking):
         return create_transfer_result(transfer_call(conv, reason))
@@ -349,8 +356,15 @@ def _modify_booking(conv, booking_id, new_partysize, new_time, new_date, booking
             for key, value in (returned_booking or {}).items()
             if value is not None
         },
+        # The ID the lookup gave: the reply can write it as a number, and a sandbox call's is made up.
+        "reservation_id": booking_id,
     }
     conv.state.booking = updated_booking
+    # The lookup's copy too: resolve_booking reads it once another booking is the current one.
+    conv.state.bookings = {
+        **(conv.state.get("bookings") or {}),
+        booking_id: updated_booking,
+    }
     # Kept in state: project-specific prompts read $formatted_bookings.
     conv.state.formatted_bookings = format_booking(conv, updated_booking)
     if experience:
@@ -360,19 +374,14 @@ def _modify_booking(conv, booking_id, new_partysize, new_time, new_date, booking
 
     # Check if there are deposit implications (if original booking had deposit)
     deposit_note = ""
-    if had_deposit:
+    if had_deposit and get_sms_enabled(conv):
         deposit_note = (
             " This booking has a deposit: tell the caller the "
             "change may affect their deposit amount and that they will receive a text with updated "
             "payment information. Do not ask for card details or payment."
         )
-
-    if not get_sms_enabled(conv):
-        deposit_note = (
-            " This booking has a deposit and may require payment follow-up; do not promise a text or invent payment instructions."
-            if had_deposit
-            else ""
-        )
+    elif had_deposit:
+        deposit_note = " This booking has a deposit and may require payment follow-up; do not promise a text or invent payment instructions."
     return create_normal_result(
         message=f"Confirm the booking has been updated, in one short sentence. Don't read the new details back again: the caller confirmed them just now.{deposit_note} Ask if there's anything else you can help with.",
     )

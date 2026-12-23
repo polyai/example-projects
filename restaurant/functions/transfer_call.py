@@ -2,8 +2,8 @@ from _gen import *  # <AUTO GENERATED>
 
 # Not referenced by the agent's prompts while the project uses handoff reasons: the agent hands
 # off through the platform's handoff tool, and other functions still call transfer_call in code.
-# It refers the call to the variant's transfer_number_STANDARD (or the large-party number) with a
-# line worded in the caller's language, and deflects when the restaurant is closed or has no
+# It refers the call to the variant's transfer_number_STANDARD (or the large-party number) after a
+# line in the caller's language, and deflects when the restaurant is closed or has no
 # number; reasons use the RESTAURANT destination and the default call message instead. To switch
 # to code handoffs, reference {{fn:transfer_call}} in rules.txt (the person-request and
 # misunderstanding lines) and set the reasons it replaces to not offered on calls, so the agent
@@ -21,12 +21,13 @@ from functions.handoff_utterances import (
     get_handoff_reason_explanation,
     get_handoff_reason_line,
     get_handoff_reason_note,
+    is_english,
 )
 from functions.utterances import get_utterance
 
 
 def _fixed_transfer_line(conv, reason: str) -> str:
-    """The handoff line when it can't be worded: the reason and any closed note, then hold."""
+    """The reason and any closed note, then the transfer line."""
     lead = " ".join(
         part
         for part in (
@@ -40,15 +41,20 @@ def _fixed_transfer_line(conv, reason: str) -> str:
 
 
 def _generate_handoff_utterance(conv, reason: str = ""):
-    """The handoff line in the call's language, worded by an LLM; the fixed line when it can't be.
+    """What the caller hears before a transfer: a fixed line, so the transfer starts at once.
 
-    A failed wording call never stops the transfer.
+    The reasons and the closed note are only written in English. On a call in another language
+    an LLM words them; with neither to say, or when the wording fails, the line is fixed too.
     """
     handoff_prompt = conv.state.get("contextual_handoff_utterance")
     language = conv.state.get("language_to_speak") or "English"
-    if not handoff_prompt:
-        return _fixed_transfer_line(conv, reason)
     reason_note = get_handoff_reason_note(conv, reason) if reason else ""
+    if (
+        is_english(conv)
+        or not handoff_prompt
+        or not (reason_note or conv.state.get("staff_unavailable"))
+    ):
+        return _fixed_transfer_line(conv, reason)
     try:
         utterance = conv.utils.prompt_llm(
             prompt=f"Generate a handoff message for a caller. Instructions: {handoff_prompt}{reason_note} Say it in one short sentence, in {language}. Output ONLY the message, nothing else.",
@@ -57,7 +63,13 @@ def _generate_handoff_utterance(conv, reason: str = ""):
         )
     except Exception as e:
         conv.log.error(
-            "Handoff utterance generation failed", reason=reason, error=str(e)
+            "Handoff utterance generation failed",
+            reason=reason,
+            error_type=type(e).__name__,
+        )
+        # The text can quote the conversation: Studio only.
+        conv.log.error(
+            "Handoff utterance generation failed: details", error=str(e), is_pii=True
         )
         utterance = None
     if (

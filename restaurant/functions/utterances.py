@@ -177,7 +177,7 @@ UTTERANCES = {
         "en-GB": "Thanks",
         "es-US": "Gracias",
         "fr-CA": "Merci",
-        "pt-BR": "Obrigado",
+        "pt-BR": "Obrigada",
         "de-DE": "Danke",
         "it-IT": "Grazie",
     },
@@ -256,8 +256,16 @@ def check_utterances(language: str) -> None:
         language_entry(entry, language, f"{utterance_id} utterance")
 
 
+def set_delay_group(conv, prefix, count):
+    """Assign a numbered delay control group to state vars in order, for lines that escalate."""
+    for i in range(1, count + 1):
+        setattr(
+            conv.state, f"{prefix.lower()}_{i}", get_utterance(conv, f"{prefix}_{i}")
+        )
+
+
 def shuffle_delay_group(conv, prefix, count):
-    """Shuffle a numbered delay control group and assign to state vars."""
+    """Shuffle a numbered delay control group and assign to state vars, for interchangeable lines."""
     utterances = [get_utterance(conv, f"{prefix}_{i}") for i in range(1, count + 1)]
     random.shuffle(utterances)
     for i, utterance in enumerate(utterances, 1):
@@ -265,7 +273,7 @@ def shuffle_delay_group(conv, prefix, count):
 
 
 def sync_delay_control_vars(conv):
-    """Re-sync all delay_control state vars to match conv.state.language, shuffling multi-variant groups."""
+    """Re-sync all delay_control state vars to match conv.state.language."""
     conv.state.just_a_second_utterance = get_utterance(conv, "JUST_A_SECOND")
     conv.state.delay_control_language_switching_1 = get_utterance(
         conv, "DELAY_CONTROL_LANGUAGE_SWITCHING_1"
@@ -273,8 +281,8 @@ def sync_delay_control_vars(conv):
     conv.state.delay_control_language_switching_2 = get_utterance(
         conv, "DELAY_CONTROL_LANGUAGE_SWITCHING_2"
     )
-    shuffle_delay_group(conv, "DELAY_CONTROL_AVAILABILITY", 3)
-    shuffle_delay_group(conv, "DELAY_CONTROL_FINALISE", 2)
+    set_delay_group(conv, "DELAY_CONTROL_AVAILABILITY", 3)
+    set_delay_group(conv, "DELAY_CONTROL_FINALISE", 2)
     conv.state.delay_control_booking_slot_1 = get_utterance(
         conv, "DELAY_CONTROL_BOOKING_SLOT_1"
     )

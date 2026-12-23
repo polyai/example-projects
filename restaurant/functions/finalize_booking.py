@@ -14,6 +14,7 @@ from functions.config_utils import (
     get_timezone,
     is_write_enabled,
 )
+from functions.cross_sell_utils import site_display_name
 from functions.make_booking_utils import _payment_followup_unavailable
 from functions.phone_confirmation_utils import needs_mobile, trusted_contact
 from functions.result_helpers import (
@@ -39,11 +40,6 @@ from functions.write_booking_metric import write_booking_metric
 )
 def finalize_booking(conv: Conversation):
     pass
-
-
-def _capitalised(name):
-    name = str(name or "")
-    return name if name[:1].isupper() else name.capitalize()
 
 
 def _finalize_booking(conv, booking_notes, dietary_requirements):
@@ -117,8 +113,8 @@ def _finalize_booking(conv, booking_notes, dietary_requirements):
         )
 
     customer = Customer(
-        first_name=_capitalised(conv.state.first_name_spelling),
-        last_name=_capitalised(conv.state.last_name_spelling),
+        first_name=conv.state.first_name_spelling,
+        last_name=conv.state.last_name_spelling,
         phone_number=phone_number_int,
         country_code=country_code_int,
     )
@@ -330,8 +326,8 @@ def _finalize_booking(conv, booking_notes, dietary_requirements):
         output = (
             output
             + f" IMPORTANT: this booking is at {booked_site_name}, which is NOT the restaurant the"
-            f" caller originally rang ({original_site}). You MUST name {booked_site_name} when you"
-            " confirm, so the caller knows which restaurant to go to."
+            f" caller originally rang ({site_display_name(conv, original_site)}). You MUST name"
+            f" {booked_site_name} when you confirm, so the caller knows which restaurant to go to."
         )
 
     if texted and requires_payment:

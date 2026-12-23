@@ -266,7 +266,8 @@ def _parse_enterprise_large_party(raw: str) -> dict:
         if not line:
             continue
         key, _, value = line.partition(":")
-        flat[key.strip()] = value.strip()
+        if value.strip():
+            flat[key.strip()] = value.strip()
 
     handoff_details = {}
     if "phone_number_type" in flat:
@@ -685,10 +686,10 @@ def get_large_party_service_type(conv: Conversation) -> str:
     if handling is not None:
         handoff_method = handling.get("handoff_method")
         if handoff_method:
-            return str(handoff_method)
+            return str(handoff_method).strip().lower()
     # Backward compat: fall back to individual variant attribute
     if conv.variant.large_party_service_type is not None:
-        return str(conv.variant.large_party_service_type)
+        return str(conv.variant.large_party_service_type).strip().lower()
     conv.log.warning(
         "No large party handoff_method configured, using default",
         default_service_type=DEFAULT_LARGE_PARTY_SERVICE_TYPE,
@@ -706,7 +707,7 @@ def get_large_party_phone_number_type(conv) -> str:
         handoff_details = handling.get("handoff_details") or {}
         phone_number_type = handoff_details.get("phone_number_type")
         if phone_number_type:
-            return str(phone_number_type)
+            return str(phone_number_type).strip().lower()
     return "default"
 
 
@@ -731,6 +732,13 @@ def get_sister_site_bookings_enabled(conv: Conversation) -> bool:
     )
 
 
+def _sister_site_entries(sites: list) -> list:
+    """The sites as dicts: one given as a plain name is its variant name. An entry that names no
+    variant is left out."""
+    entries = [{"variant_name": s.strip()} if isinstance(s, str) else s for s in sites]
+    return [e for e in entries if isinstance(e, dict) and e.get("variant_name")]
+
+
 def get_sister_sites(conv: Conversation) -> list:
     """Get list of sister sites from variant config. Returns [] if missing/invalid."""
     raw = None
@@ -743,7 +751,7 @@ def get_sister_sites(conv: Conversation) -> list:
         return []
 
     if isinstance(raw, list):
-        return raw
+        return _sister_site_entries(raw)
 
     if isinstance(raw, str):
         stripped = raw.strip()
@@ -751,17 +759,13 @@ def get_sister_sites(conv: Conversation) -> list:
             try:
                 parsed = json.loads(stripped)
                 if isinstance(parsed, list):
-                    return parsed
+                    return _sister_site_entries(parsed)
             except json.JSONDecodeError, TypeError:
                 conv.log.warning(
                     "Failed to parse sister_sites JSON", raw_value=stripped[:200]
                 )
             return []
-        return [
-            {"variant_name": line.strip()}
-            for line in stripped.splitlines()
-            if line.strip()
-        ]
+        return _sister_site_entries(stripped.splitlines())
 
     return []
 
@@ -848,7 +852,7 @@ def get_transfer_number(conv: Conversation, handoff_to: str) -> str | None:
     # "N/A" is the template's "no number" placeholder, not a dialable destination.
     if not value or str(value).strip().upper() in ("N/A", "NA", "-"):
         return None
-    return value
+    return value.strip() if isinstance(value, str) else value
 
 
 # disambiguation config
@@ -1051,14 +1055,17 @@ def config_utils(conv: Conversation):
     pass
 
 
+def _offer_by_text_actions(conv: Conversation, sms_id: str) -> str:
+    """Topic actions for information that can also be sent as a text, when this call can send it."""
+    if ready(conv, sms_id):
+        # Plain name on purpose: {{fn:}} isn't resolved inside $var topic actions.
+        return f'Offer the information verbally, then ask the user if they\'d like this in a text message. If yes, call start_sms with sms_id="{sms_id}", number_confirmed=false and the phone number to text (or "-" to use the caller number).'
+    return "Provide the information directly. Do not offer to send text messages."
+
+
 def get_email_topic_actions(conv: Conversation) -> str:
     """Returns the appropriate actions string for email topic based on SMS enabled status."""
-    sms_enabled = ready(conv, "email")
-    if sms_enabled:
-        # Plain name on purpose: {{fn:}} isn't resolved inside $var topic actions.
-        return 'Offer the information verbally, then ask the user if they\'d like this in a text message. If yes, call start_sms with sms_id="email", number_confirmed=false and the phone number to text (or "-" to use the caller number).'
-    else:
-        return "Provide the information directly. Do not offer to send text messages."
+    return _offer_by_text_actions(conv, "email")
 
 
 def _variant_text(conv: Conversation, name: str) -> str:
@@ -1098,12 +1105,7 @@ def get_take_out_line(conv: Conversation) -> str:
 
 def get_address_topic_actions(conv: Conversation) -> str:
     """Returns the appropriate actions string for address topic based on SMS enabled status."""
-    sms_enabled = ready(conv, "address")
-    if sms_enabled:
-        # Plain name on purpose: {{fn:}} isn't resolved inside $var topic actions.
-        return 'Offer the information verbally, then ask the user if they\'d like this in a text message. If yes, call start_sms with sms_id="address", number_confirmed=false and the phone number to text (or "-" to use the caller number).'
-    else:
-        return "Provide the information directly. Do not offer to send text messages."
+    return _offer_by_text_actions(conv, "address")
 
 
 MENU_GUIDANCE = (

@@ -168,7 +168,11 @@ def _submit_large_party_inquiry(
             location_id=get_location_id(conv),
         )
     except Exception as e:
-        conv.log.error("Failed to build CreateLeadRequest", error=str(e))
+        conv.log.error("Failed to build CreateLeadRequest", error_type=type(e).__name__)
+        # The text quotes the values it was given, the caller's number included: Studio only.
+        conv.log.error(
+            "Failed to build CreateLeadRequest: details", error=str(e), is_pii=True
+        )
         return _lead_failed(conv, service)
 
     if isinstance(service, OpenTableLargePartyService) and (

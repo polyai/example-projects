@@ -75,8 +75,9 @@ def proactive_cross_sell_check(conv: Conversation):
 
         conv.set_variant(variant_name)
         # Sister-site config does not always carry a display name; the variant does.
+        site_name = conv.variant.site_name or variant_name
         site_names = conv.state.get("cross_sell_site_names") or {}
-        site_names[variant_name] = conv.variant.site_name or variant_name
+        site_names[variant_name] = site_name
         conv.state.cross_sell_site_names = site_names
         try:
             datetime_obj = dt.datetime.fromisoformat(requested_dt_str)
@@ -118,7 +119,7 @@ def proactive_cross_sell_check(conv: Conversation):
                 results.append(
                     {
                         "variant_name": variant_name,
-                        "site_name": conv.variant.site_name,
+                        "site_name": site_name,
                         "address": None,
                         "availability_summary": summary,
                         "availability_data": response.data,
@@ -157,16 +158,11 @@ def proactive_cross_sell_check(conv: Conversation):
 
     # Restore the site the search started on so the hop is recorded from it, not the last site checked.
     conv.set_variant(search_start_variant)
-    conv.state.cross_sell_queued_results = results[1:]
     return _activate_next_result(conv, results)
 
 
 def _activate_next_result(conv: Conversation, results: list):
     """Pop the first queued result, switch variant, and return the result dict."""
-    if not results:
-        _switch_back_to_original(conv)
-        return None
-
     result = results[0]
     remaining = results[1:]
     conv.state.cross_sell_queued_results = remaining
@@ -204,7 +200,10 @@ def handle_cross_sell_or_fully_booked(
       - "step": target step name (or None)
       - "prompt": prompt string for the LLM (or None)
     """
-    original_site = conv.state.get("cross_sell_original_variant") or conv.variant_name
+    original_variant = (
+        conv.state.get("cross_sell_original_variant") or conv.variant_name
+    )
+    original_site = site_display_name(conv, original_variant)
     result = proactive_cross_sell_check(conv)
     if result:
         return {
@@ -237,6 +236,13 @@ def handle_cross_sell_or_fully_booked(
         }
 
     return {"step": None, "prompt": None}
+
+
+def site_display_name(conv: Conversation, variant_name: str) -> str:
+    """The name callers know a site by, or its variant name when it has none."""
+    if variant_name in conv.variants:
+        return conv.variants[variant_name].site_name or variant_name
+    return variant_name
 
 
 def _display_names(conv: Conversation, variant_names: list) -> list:

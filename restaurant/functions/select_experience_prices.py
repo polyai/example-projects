@@ -1,6 +1,7 @@
 import json
 
 from _gen import *  # <AUTO GENERATED>
+from functions.confirm_cancel_modify_utils import _whole
 from functions.make_booking_utils import check_cancellation_policy
 from functions.select_booking_slot import quoted_requirement_result, slot_held_result
 
@@ -14,12 +15,14 @@ def select_experience_prices(conv: Conversation):
 
 def _select_experience_prices(conv, prices_list):
     total_count = 0
-    price_id_to_details = {}
-    conv.state.total_price = 0
+    options = {}
+    total_price = 0
     if not conv.state.experience_price_options:
         return "No price options are loaded. Call handle_select_booking_slot for the experience with payment_accepted=false first."
     for entry in conv.state.experience_price_options:
-        price_id_to_details[entry["price_id"]] = entry
+        # The model may pass the ID as a number or as text.
+        price_id = _whole(entry["price_id"])
+        options[price_id] = options[str(price_id)] = {**entry, "price_id": price_id}
     try:
         corrected_str = prices_list.replace('\\"', '"')
         selected_prices = json.loads(corrected_str)
@@ -28,15 +31,15 @@ def _select_experience_prices(conv, prices_list):
         ):
             return 'prices_list must be a JSON list of objects like {"price_id": 123, "count": 2}.'
         for price_selection in selected_prices:
-            price_id = price_selection.get("price_id") or price_selection.get("id")
-            if price_id not in price_id_to_details:
+            option = options.get(
+                price_selection.get("price_id") or price_selection.get("id")
+            )
+            if not option:
                 return f"{price_selection} uses an invalid price id. Use only the price_id values that were offered."
             count = int(price_selection["count"])
             total_count += count
-            conv.state.total_price += (
-                price_id_to_details[price_id]["min_unit_amount"] * count
-            )
-            price_selection["price_id"] = price_id
+            total_price += option["min_unit_amount"] * count
+            price_selection.update(price_id=option["price_id"], count=count)
     except ValueError, TypeError, KeyError:
         return 'prices_list is not valid JSON. Pass a list like [{"price_id": 123, "count": 2}].'
     if total_count != conv.state.party_size:
@@ -44,6 +47,7 @@ def _select_experience_prices(conv, prices_list):
             f"The count for each price ({total_count}) does not add up to the party size "
             f"({conv.state.party_size}). Ask the user again and retry."
         )
+    conv.state.total_price = total_price
     conv.state.party_size_per_price_type = []
     for price in selected_prices:
         conv.state.party_size_per_price_type.append(

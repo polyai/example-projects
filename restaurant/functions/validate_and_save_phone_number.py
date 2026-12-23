@@ -61,10 +61,10 @@ def validate_and_save_phone_number(
     try:
         response, needs_read_back = read_phone_number(conv, phone_number)
     except Exception as e:
+        conv.log.error("Entity validation API unavailable", error_type=type(e).__name__)
+        # The text can quote the caller's number: Studio only.
         conv.log.error(
-            "Entity validation API unavailable",
-            error=str(e),
-            error_type=type(e).__name__,
+            "Entity validation API unavailable: details", error=str(e), is_pii=True
         )
         return failed(
             "We're having trouble validating your phone number right now. Please try again.",

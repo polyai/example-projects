@@ -13,7 +13,7 @@ from functions.provider_utils import (
     restaurant_rid,
 )
 from functions.start_function import ordinal_suffix
-from functions.util_functions import PAYMENT_POLICIES
+from functions.util_functions import PAYMENT_POLICIES, is_na, spoken_table_type
 
 
 @func_description("[UTIL] Read-back and one-use reservation confirmation.")
@@ -135,19 +135,12 @@ def _changes(conv, booking, details):
     return " on ".join(filter(None, [people, when]))
 
 
-_SPOKEN_SEATING = {
-    "hightop": "high-top",
-    "high_top": "high-top",
-    "high top": "high-top",
-}
-
-
 def _spoken_seating(value):
     """Seating as a caller hears it; None when no seating was chosen."""
     seating = _safe_text(value)
     if not seating or seating.lower() in {"-", "default"}:
         return None
-    return _SPOKEN_SEATING.get(seating.lower(), seating.lower())
+    return spoken_table_type(seating).lower()
 
 
 def _spoken_name(state):
@@ -283,7 +276,7 @@ def _proposal_line(conv, action, details, state):
         notes = _safe_text(details.get("notes"), 240)
         if details.get("notes") and not notes:
             return None
-        if notes and notes != "-":
+        if notes and not is_na(conv, notes):
             what += f", with the special request: {notes}"
         return f"Shall I {what}?"
     else:
@@ -429,13 +422,8 @@ def confirmation_gate(conv, action, details, caller_confirmed, caller_declined=F
     # Imported here: phone_confirmation_utils imports this module (circular import).
     from functions.phone_confirmation_utils import trusted_contact
 
-    pending = conv.state.get("restaurant_write_proposal")
-    if (
-        confirmed(caller_declined)
-        and isinstance(pending, dict)
-        and (pending.get("frame") or {}).get("action") == action
-    ):
-        return _declined(conv, action)
+    if declined := declined_line(conv, action, caller_declined):
+        return declined
 
     contact = trusted_contact(conv) if action in {"create", "inquiry"} else None
     if action in {"create", "inquiry"} and contact is None:
@@ -496,8 +484,6 @@ def confirmation_gate(conv, action, details, caller_confirmed, caller_declined=F
     pending = conv.state.get("restaurant_write_proposal")
     if not isinstance(pending, dict) or pending.get("frame") != frame:
         return _issue_proposal(conv, frame, line)
-    if confirmed(caller_declined):
-        return _declined(conv, action)
     if not confirmed(caller_confirmed):
         return _issue_proposal(conv, frame, line)
     _invalidate(conv)
@@ -524,9 +510,22 @@ def confirmation_gate(conv, action, details, caller_confirmed, caller_declined=F
     return None
 
 
-def _declined(conv, action):
-    """The caller turned the read-back down: forget it, and say nothing changed."""
+def declined_line(conv, action, caller_declined):
+    """What to say when the caller turned this action's read-back down, else None.
+
+    Either way the open question is forgotten. A no to another action's question ("Shall I
+    cancel it?" "No, just add a high chair") turns that one down, and this action goes on to
+    its own question.
+    """
+    if not confirmed(caller_declined):
+        return None
+    pending = conv.state.get("restaurant_write_proposal")
     _invalidate(conv)
+    if (
+        isinstance(pending, dict)
+        and (pending.get("frame") or {}).get("action") != action
+    ):
+        return None
     if action == "inquiry":
         unchanged, line = (
             "no inquiry was submitted",

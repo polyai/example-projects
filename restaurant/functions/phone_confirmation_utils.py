@@ -1,6 +1,7 @@
 import re
 
 from _gen import *  # <AUTO GENERATED>
+from functions import phone_numbering
 from functions.guest_search import (
     clear_guest_identity,
     is_guest_search_enabled,
@@ -46,7 +47,11 @@ def _number(conv, value):
     if not isinstance(value, str):
         return None
     number = _phone_digits(re.sub(r"[,\.]", "", value))
-    return number if _E164.fullmatch(number) else None
+    if not _E164.fullmatch(number):
+        return None
+    # "+44 (0)7700..." is +44 7700..., as the validator saves it. Read locally, no request.
+    reading = phone_numbering.validate(number)
+    return reading.message if reading.is_valid else number
 
 
 def _given_number(conv, value):
@@ -274,9 +279,11 @@ def prepare_contact(
             proposed, read_back = _given_number(conv, str(phone_number).strip())
         except Exception as e:
             conv.log.error(
-                "Entity validation API unavailable",
-                error=str(e),
-                error_type=type(e).__name__,
+                "Entity validation API unavailable", error_type=type(e).__name__
+            )
+            # The text can quote the caller's number: Studio only.
+            conv.log.error(
+                "Entity validation API unavailable: details", error=str(e), is_pii=True
             )
             return None, f"NOT SAVED: {VALIDATOR_UNAVAILABLE}"
         if proposed is None:

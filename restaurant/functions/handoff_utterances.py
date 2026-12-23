@@ -8,10 +8,10 @@ from functions.config_utils import (
     get_restaurant_id,
 )
 
+# How an LLM words the line before a transfer, on a call that isn't in English (transfer_call).
 HANDOFF_PROMPTS = {
     "default": "Say you're putting them through to the restaurant team now, and ask them to hold. Don't make up a reason.",
     "ooh_transfer_enabled": "Say that as it's outside opening hours nobody may pick up, but you're putting them through to the restaurant team now, and ask them to hold. Don't make up a reason.",
-    "ooh_transfer_disabled": "Say the restaurant team isn't available to take their call right now. Don't mention transferring or putting them through, don't promise that anyone will call them back, and don't make up a reason.",
 }
 
 
@@ -151,9 +151,9 @@ def get_handoff_reason_note(conv: Conversation, reason: str) -> str:
     return f" Start by briefly giving this reason, keeping its meaning: {because}."
 
 
-# English lines said when the handoff wording cannot be generated (the account has no
-# prompt_llm, or it failed). Without them every required route sounds like
-# "let me transfer you" and the caller never hears why.
+# The reason as said on an English call, before the transfer line or when no transfer is
+# possible. Every reason with a note above has one: without it the caller only hears
+# "let me transfer you" and never why.
 HANDOFF_REASON_LINES = {
     "payment_link_delivery_unavailable": "This booking needs a payment or card follow-up that I can't complete on this call, so the restaurant team will finish it.",
     "restaurant_max_group_size": "{party} is larger than I can book directly{limit_sentence}, so the restaurant team will arrange it.",
@@ -168,6 +168,9 @@ HANDOFF_REASON_LINES = {
     "confirm_booking_disabled": "I can't check bookings on this line.",
     "manage_booking_disabled": "I can't check, change or cancel bookings on this line.",
     "large_party_inquiry_disabled": "The restaurant team handles private dining and event enquiries.",
+    "large_party_submission_failed": "I couldn't send that event enquiry through.",
+    "phone_number_collection_failed": "I couldn't take down a contact number.",
+    "phone_number_collection_failed_landline": "I couldn't take down a mobile number to text.",
     "take_order_disabled": "Pickup orders aren't taken on this line.",
     "take_message_disabled": "I can't take messages on this line.",
     "order_api_fail": "I couldn't put that order through just now.",
@@ -191,17 +194,20 @@ HANDOFF_REASON_LINES = {
     "lost_property": "Only the restaurant team can check lost property.",
     "take_out": "Takeaway, collection and delivery orders aren't handled on this call.",
     "you_called_me": "Only the restaurant team can tell who called you.",
+    "ood_loop": "I'm having trouble making out what you're saying.",
+    "employee": "The restaurant team handles staff matters.",
+    "third_party_supplier": "The restaurant team deals with suppliers.",
 }
 
 
-def _english(conv) -> bool:
+def is_english(conv) -> bool:
     return str(conv.state.language).lower().startswith("en")
 
 
 def get_handoff_reason_line(conv: Conversation, reason: str) -> str:
     """The caller-facing reason, or "" when there is none or the call is not in English."""
     template = HANDOFF_REASON_LINES.get(reason)
-    if not template or not _english(conv):
+    if not template or not is_english(conv):
         return ""
     party_size = conv.state.get("requested_party_size")
     limit_sentence = ""
@@ -221,7 +227,7 @@ def get_handoff_reason_line(conv: Conversation, reason: str) -> str:
 
 def get_closed_line(conv: Conversation, transfer_disabled: bool) -> str:
     """Out of staff hours: say so, and when nobody can take the call, when to call back."""
-    if not _english(conv) or not conv.state.get("staff_unavailable"):
+    if not is_english(conv) or not conv.state.get("staff_unavailable"):
         return ""
     if not transfer_disabled:
         return "We're outside our usual hours, so a member of staff may not be available to pick up."
@@ -266,6 +272,8 @@ def _get_next_staff_availability(conv, booking_service, restaurant_id):
 def get_handoff_prompt(
     conv: Conversation, is_ooh: bool = False, transfer_disabled: bool = False
 ):
+    """The wording prompt for transfers on this call, "" when there are none: deflections say
+    fixed lines. Also records what those lines need: staff availability and when to call back."""
     conv.state.staff_unavailable = bool(is_ooh)
     if is_ooh and transfer_disabled:
         booking_service = get_booking_service(conv)
@@ -274,13 +282,7 @@ def get_handoff_prompt(
             conv, booking_service, restaurant_id
         )
         conv.state.staff_callback = {"day": day_label, "hours": hours_str}
-        day_label_cap = day_label.capitalize()
-
-        if hours_str:
-            hours_note = f" Say that they can call back {day_label} to speak to a member of staff. {day_label_cap}'s staff hours are {hours_str}. Then ask: 'Is there anything else I can help with in the meantime?' and wait for the answer."
-        else:
-            hours_note = ""
-        return HANDOFF_PROMPTS["ooh_transfer_disabled"] + hours_note
+        return ""
     elif is_ooh:
         return HANDOFF_PROMPTS["ooh_transfer_enabled"]
     else:

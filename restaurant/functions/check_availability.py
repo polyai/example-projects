@@ -185,7 +185,8 @@ def _check_availability(
             if datetime_obj == booking_dt and party_size_int < booking_party_size:
                 conv.log.info("No need to call the API to check availability")
                 return create_normal_result(
-                    f"There is a table available at {adjusted_datetime_str}. {MODIFY_READBACK_NEXT}"
+                    f"There is a table available at {datetime_obj.strftime('%Y-%m-%dT%H:%M')}. "
+                    f"{MODIFY_READBACK_NEXT}"
                 )
             if (
                 modify_context is not None
@@ -675,7 +676,6 @@ def _modify_scope(conv, booking):
                 if isinstance(conv.state.get("bookings"), dict)
                 and isinstance(booking, dict)
                 else None,
-                "lookup_user_bookings": conv.state.get("user_bookings"),
                 "provider": asdict(resolve_conversation_provider(conv)),
                 "caller_source": _digest(
                     [conv.id, conv.account_id, conv.project_id, conv.caller_number]

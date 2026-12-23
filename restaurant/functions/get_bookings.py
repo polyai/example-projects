@@ -41,6 +41,8 @@ def _get_bookings(conv, intent):
         )
 
     conv.state.cca_intent = intent
+    # A fresh lookup cannot reuse a question asked before it.
+    conv.state.restaurant_write_proposal = None
 
     off = connector_flows.switched_off(conv, "confirm_cancel_modify_booking")
     if off:

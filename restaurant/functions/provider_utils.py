@@ -102,7 +102,9 @@ def restaurant_rid(conv):
     if conv.project_id in DEV_PROJECT_IDS:
         return DEV_TEST_RID
     rid = conv.variant.rid
-    if rid is None or not str(rid).strip():
+    if isinstance(rid, str):
+        rid = rid.strip()
+    if rid is None or not str(rid):
         return None
     if (
         not isinstance(rid, (str, int))
@@ -116,7 +118,7 @@ def restaurant_rid(conv):
 
 
 def has_connector(conv):
-    """True when the project configures the OpenTable connector (config/api_integrations.yaml)."""
+    """True when the project has an `opentable` connector, added in Agent Studio."""
     try:
         return getattr(conv.connectors, CONNECTOR_NAME, None) is not None
     except (AttributeError, NotImplementedError):

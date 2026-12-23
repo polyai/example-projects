@@ -173,36 +173,34 @@ def _select_booking_slot(
         # The area decides the seating, so it is not "the fallback" any more.
         table_type_requested = True
 
-    if price_result := handle_experience_price_selection(
+    if handle_experience_price_selection(
         conv, experience_id, date, time, party_size, datetime_str
     ):
-        if price_result.get("outcome") == "price_selection_required":
-            # The prices step holds the slot with conv.state.table_type. "standard" is also what
-            # the model sends without a preference, so it holds the seating the caller asked for
-            # when checking availability, never one kept from an earlier pick.
-            asked_for = conv.state.get("requested_table_type")
-            conv.state.table_type = (
-                asked_for
-                if selected_table_type == "default" and asked_for in valid_table_types
-                else selected_table_type
-            )
-            options = conv.state.get("experience_price_options") or []
-            option_lines = []
-            for option in options:
-                title = option.get("price_title") or f"option {option.get('price_id')}"
-                option_lines.append(f"- {title} (price_id {option.get('price_id')})")
-            listed = (
-                "\n".join(option_lines)
-                if option_lines
-                else "See the experience price options."
-            )
-            return create_normal_result(
-                "This experience has multiple price options. Ask how many guests want each option:\n"
-                f"{listed}\nThen call handle_select_experience_prices with a JSON list like "
-                '[{"price_id": 123, "count": 2}, {"price_id": 456, "count": 1}]. '
-                "Counts must add up to the party size."
-            )
-        return price_result
+        # The prices step holds the slot with conv.state.table_type. "standard" is also what
+        # the model sends without a preference, so it holds the seating the caller asked for
+        # when checking availability, never one kept from an earlier pick.
+        asked_for = conv.state.get("requested_table_type")
+        conv.state.table_type = (
+            asked_for
+            if selected_table_type == "default" and asked_for in valid_table_types
+            else selected_table_type
+        )
+        options = conv.state.get("experience_price_options") or []
+        option_lines = []
+        for option in options:
+            title = option.get("price_title") or f"option {option.get('price_id')}"
+            option_lines.append(f"- {title} (price_id {option.get('price_id')})")
+        listed = (
+            "\n".join(option_lines)
+            if option_lines
+            else "See the experience price options."
+        )
+        return create_normal_result(
+            "This experience has multiple price options. Ask how many guests want each option:\n"
+            f"{listed}\nThen call handle_select_experience_prices with a JSON list like "
+            '[{"price_id": 123, "count": 2}, {"price_id": 456, "count": 1}]. '
+            "Counts must add up to the party size."
+        )
 
     requested_datetime_str = conv.state.get("requested_datetime")
 

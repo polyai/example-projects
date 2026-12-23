@@ -103,19 +103,13 @@ class TripleSeatLargePartyService(LargePartyService):
         )
 
     def _map_error_codes(self, res: Response) -> ErrorCode:
+        # The reply can quote the lead, the caller's contact details included: Studio only.
+        self.conv.log.error("Tripleseat error reply", response=res.text, is_pii=True)
         if res.status_code == HTTPStatus.UNAUTHORIZED:
-            self.conv.log.error(
-                "Invalid or expired token",
-                status_code=res.status_code,
-                response=res.text,
-            )
+            self.conv.log.error("Invalid or expired token", status_code=res.status_code)
             return ErrorCode.INVALID_TOKEN
 
-        self.conv.log.error(
-            "Unexpected API error",
-            status_code=res.status_code,
-            response=res.text,
-        )
+        self.conv.log.error("Unexpected API error", status_code=res.status_code)
         return ErrorCode.API_EXCEPTION
 
     def create_lead(self, request: CreateLeadRequest) -> CreateLeadResponse:

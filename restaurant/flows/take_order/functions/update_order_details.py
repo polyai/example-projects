@@ -51,11 +51,6 @@ def update_order_details(
         )
     elif pay in orders.PAYMENTS:
         o["payment"] = pay
-    elif not orders.blank(pay):
-        return (
-            "payment must be exactly 'at_pickup' or 'text_link'. Call again with one of those."
-            f"\n\n{orders.order_state(conv)}"
-        )
     allergy = " ".join(str(allergy_note or "").split())
     if (
         not orders.blank(allergy)
@@ -88,4 +83,9 @@ def update_order_details(
     elif use_calling:
         lead.append("There's no number to use from this call.")
     orders.save(conv, o)
+    if pay not in orders.PAYMENTS and not orders.blank(pay):
+        lead.append(
+            "payment must be exactly 'at_pickup' or 'text_link'. Call again with one of those."
+        )
+        return f"{' '.join(lead)}\n\n{orders.order_state(conv)}"
     return orders.details_or_question(conv, o, " ".join(lead))

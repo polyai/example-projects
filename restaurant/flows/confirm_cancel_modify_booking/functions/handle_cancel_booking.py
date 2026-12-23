@@ -6,7 +6,7 @@ from functions.confirm_cancel_modify_utils import (
     transfer_if_booking_locked,
 )
 from functions.result_helpers import unwrap_tool_result
-from functions.write_confirmation_utils import confirmation_gate
+from functions.write_confirmation_utils import confirmation_gate, declined_line
 
 
 @func_description(
@@ -40,6 +40,8 @@ def handle_cancel_booking(
         conv, resolve_booking(conv, booking_id), "cancel"
     )
     if result is None:
+        if declined := declined_line(conv, "cancel", caller_declined):
+            return declined
         booking = resolve_booking(conv, booking_id)
         if booking:
             gate = confirmation_gate(
@@ -47,7 +49,6 @@ def handle_cancel_booking(
                 "cancel",
                 {"variant": conv.variant_name, "booking": booking},
                 caller_confirmed,
-                caller_declined,
             )
             if gate:
                 return gate

@@ -183,7 +183,7 @@ def get_named_dates(conv, country):
                 (get_last_weekday(y, 8, 0), "Summer Bank Holiday"),
                 (fixed(12, 25, y), "Christmas Day"),
                 (fixed(12, 26, y), "Boxing Day"),
-                (fixed(1, 1, y + 1), "New Year’s Day"),
+                (fixed(1, 1, y), "New Year’s Day"),
             ]
 
         elif country.lower() in ["australia", "aus"]:
@@ -315,12 +315,19 @@ def set_max_bookable_party_size(conv: Conversation):
 
 
 def get_disambiguations(conv: Conversation):
-    """Check if dismabigaution needed"""
+    """Check if disambiguation needed"""
     disamb_list: list = get_disambiguation(conv)
     disamb_dict = {}
     # Convert list to dictionary for faster lookups
     for site in disamb_list:
-        disamb_dict[site.get("dnis", "")] = {
+        if not all(
+            site.get(key) for key in ("dnis", "site_names", "disambiguation_utterance")
+        ):
+            conv.log.warning(
+                "Incomplete disambiguation entry skipped", keys=sorted(site)
+            )
+            continue
+        disamb_dict[site["dnis"]] = {
             "site_names": site["site_names"],
             "disambiguation_utterance": site["disambiguation_utterance"],
         }
