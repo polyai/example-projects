@@ -1103,6 +1103,19 @@ def get_take_out_line(conv: Conversation) -> str:
     return "We don't take food orders over the phone on this line."
 
 
+def get_message_line(conv: Conversation) -> str:
+    """The message_for_manager topic's content: that messages are read while take_message is
+    switched on, otherwise what start_message does instead."""
+    if flow_enabled(conv, "take_message"):
+        return "The manager reads messages left on this line."
+    # Plain name on purpose: {{fn:}} isn't resolved inside $var topic content.
+    return (
+        "Messages for the manager aren't taken on this line, so never offer to take one. "
+        "If they want to leave one, call start_message and say only what it returns: don't "
+        "promise to put them through before it does."
+    )
+
+
 def get_address_topic_actions(conv: Conversation) -> str:
     """Returns the appropriate actions string for address topic based on SMS enabled status."""
     return _offer_by_text_actions(conv, "address")

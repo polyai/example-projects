@@ -18,10 +18,9 @@ def end_function(conv: Conversation):
         conv.write_metric("LAST_EVENT_TYPE", "QA")
         conv.write_metric("LAST_EVENT", last_qa_value)
 
-    # Check if user abandoned after being presented with a payment requirement
-    if conv.state.get("cancellation_type") in PAYMENT_POLICIES and not conv.state.get(
-        "had_successful_booking"
-    ):
+    # Check if user abandoned after being presented with a payment requirement: finalize_booking
+    # clears cancellation_type once the slot is booked.
+    if conv.state.get("cancellation_type") in PAYMENT_POLICIES:
         conv.write_metric("ABANDON_AFTER_CC_HOLD")
 
     for turn in conv.history:

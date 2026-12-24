@@ -341,6 +341,10 @@ def _finalize_booking(conv, booking_notes, dietary_requirements):
         output += " Mention a text confirmation only if this result says one was sent."
     else:
         output += " Don't mention texts: no text message, confirmation text or payment link was sent. Explain any outstanding payment requirement without inventing delivery arrangements."
+
+    # The policy belongs to the slot just booked: left set, it would count as a payment the
+    # caller hung up on (end_function), or hold the next booking's number to a mobile.
+    conv.state.cancellation_type = None
     return create_normal_result(output + unsent_sms_reminder(conv))
 
 

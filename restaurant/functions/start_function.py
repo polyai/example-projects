@@ -17,6 +17,7 @@ from functions.config_utils import (
     get_experiences_enabled,
     get_max_party_size,
     get_menu_topic_actions,
+    get_message_line,
     get_phone_line,
     get_restaurant_id,
     get_supported_languages,
@@ -449,6 +450,7 @@ def _start_call(conv: Conversation):
     conv.state.address_line = get_address_line(conv)
     conv.state.phone_line = get_phone_line(conv)
     conv.state.take_out_line = get_take_out_line(conv)
+    conv.state.message_line = get_message_line(conv)
 
     # The caller ID, read before any early return (test mode, site question): a booking lookup
     # in test mode uses it for "the number I'm calling from".

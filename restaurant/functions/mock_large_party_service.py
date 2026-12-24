@@ -28,6 +28,7 @@ class MockLargePartyService(LargePartyService):
             first_name=request.first_name,
             last_name=request.last_name,
             guest_count=request.guest_count,
+            is_pii=True,
         )
 
         if self.mock_scenario == "auth_failure":

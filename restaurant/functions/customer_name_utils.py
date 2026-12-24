@@ -16,10 +16,14 @@ def customer_name_utils(conv: Conversation):
 
 
 def guest_name_on_file_message(conv) -> str | None:
-    """Instruction to offer a confident guest-search name, or None if there isn't one."""
+    """Instruction to offer a confident guest-search name, or None if there isn't one.
+
+    A profile without both names isn't offered: the caller is asked for the full name instead.
+    """
     primary = conv.state.get("guest_search_primary") or {}
     first = (primary.get("firstName") or "").strip()
-    if not first:
+    last = (primary.get("lastName") or "").strip()
+    if not first or not last:
         conv.write_metric("GUEST_SEARCH_NAME_FALLBACK_NO_PROFILE", write_once=True)
         return None
     evidence = conv.state.get("guest_search_evidence")
@@ -37,7 +41,6 @@ def guest_name_on_file_message(conv) -> str | None:
         or evidence.get("provider") != asdict(provider)
     ):
         return None
-    last = (primary.get("lastName") or "").strip() or first
     conv.state.guest_name_offer = {
         "first": first.casefold(),
         "last": last.casefold(),

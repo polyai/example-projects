@@ -83,7 +83,10 @@ def _prepare_booking_context(conv):
         )
     )
     if (previous is not None and previous != scope) or (previous is None and carried):
-        _clear_booking_context(conv)
+        # With no previous scope the site is the one the call is on: a site switch reloads or
+        # clears its own data.
+        same_site = previous is None or previous["variant"] == scope["variant"]
+        _clear_booking_context(conv, same_site=same_site)
         reset = True
     conv.state.restaurant_booking_phase_scope = scope
     return "reset" if reset else "ready"
@@ -120,9 +123,11 @@ def _advance_booking_phase(conv, flow):
     return f"Continue in {step}; use known details. No booking made."
 
 
-def _clear_booking_context(conv):
+def _clear_booking_context(conv, same_site=False):
     # Clear only cached booking work. Current valid QA/operator configuration is
     # independent of a previous navigation witness and must not be destroyed.
+    # The experiences and the guest search belong to the site, not the booking: only the start
+    # function loads the experiences, so clearing them at the same site loses them for the call.
     for key in (
         "res_token",
         "held_slot",
@@ -144,13 +149,15 @@ def _clear_booking_context(conv):
         "country_code",
         "bookings",
         "booking",
-        "active_experiences",
+        "guest_name_offer",
         "experience_availability",
         "selected_experience",
         "selected_experience_name",
         "party_size_per_price_type",
     ):
         conv.state[key] = None
+    if same_site:
+        return
+    conv.state.active_experiences = None
     set_formatted_experiences(conv)
-
     clear_guest_identity(conv)

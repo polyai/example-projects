@@ -36,6 +36,7 @@
   "smart_vad": {
     "gated_functions": {
       "": [
+        "add_notes_after_finalizing_booking",
         "start_sms"
       ],
       "confirm_cancel_modify_booking": [
