@@ -1,11 +1,12 @@
-import re
-
 from _gen import *  # <AUTO GENERATED>
+from flows.make_booking.functions.route_booking_phase import _advance_booking_phase
 from functions.cross_sell_utils import (
     SISTER_RESTAURANT_STEP,
     _switch_back_to_original,
     all_sites_declined_utterance,
     handle_cross_sell_or_fully_booked,
+    leave_booking,
+    site_key,
 )
 from functions.utterances import get_utterance
 
@@ -30,12 +31,6 @@ def declined_line(line: str, repeat: bool = False) -> str:
     )
 
 
-def _key(value) -> str:
-    # \W keeps letters and digits of any script, so a non-Latin site name stays distinct.
-    text = re.sub(r"[\W_]+", " ", str(value or "").casefold())
-    return " ".join(word for word in text.split() if word != "the")
-
-
 # Starts after a second so a bare "no" with nothing left to check doesn't hear "let me check".
 @func_description("Caller rejects all offered times, experiences or sister sites.")
 @func_parameter(
@@ -54,7 +49,7 @@ def _key(value) -> str:
 def alternative_rejected(conv: Conversation, flow: Flow, rejected: str):
     # Advance once per distinct refusal: the same refusal passed again (a repeated call)
     # would otherwise drain every sister site.
-    key = _key(rejected)
+    key = site_key(rejected)
     declined_utterance = conv.state.get("alternatives_declined_utterance")
     if key == ANOTHER_DAY and not declined_utterance:
         # A no to another day before that question is asked must not make the real answer
@@ -75,10 +70,11 @@ def alternative_rejected(conv: Conversation, flow: Flow, rejected: str):
             )
         )
     conv.state.alternatives_rejected = [*done, key]
+    conv.state.held_slot_dropped = True
     if declined_utterance:
         # They were asked about another day and said no: nothing is left to offer.
         conv.state.alternatives_declined_utterance = None
-        _switch_back_to_original(conv)
+        leave_booking(conv)
         conv.exit_flow()
         return "Ask if there's anything else you can help them with."
 
@@ -88,10 +84,13 @@ def alternative_rejected(conv: Conversation, flow: Flow, rejected: str):
     if cross_sell["step"] == SISTER_RESTAURANT_STEP:
         conv.state.alternatives_declined_utterance = None
         conv.state.alternatives_advanced_prompt = cross_sell["prompt"]
+        _advance_booking_phase(conv, flow)
         return cross_sell["prompt"]
 
     # Nothing left on this date: offer another day as a set line (an instruction read "no" as goodbye).
-    _switch_back_to_original(conv)
+    # Another day is offered at the sister they asked for; one only offered to them is dropped.
+    if not conv.state.get("cross_sell_asked_site"):
+        _switch_back_to_original(conv)
     if cross_sell["step"]:
         utterance = all_sites_declined_utterance(conv)
     else:

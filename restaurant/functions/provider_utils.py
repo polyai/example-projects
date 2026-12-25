@@ -394,6 +394,23 @@ def valid_qa_receipt(conv):
     return receipt
 
 
+def booking_phase_scope(conv):
+    """The call, site and provider the booking work in progress belongs to.
+
+    An equality witness for navigation, never permission to read or write. Includes environment
+    and selected name even for blank-RID demonstration mode. Raises ProviderConfigurationError
+    when the site has no usable provider.
+    """
+    return {
+        "account": conv.account_id,
+        "project": conv.project_id,
+        "call": conv.id,
+        "variant": conv.variant_name,
+        "environment": conv.env,
+        "provider": repr(resolve_conversation_provider(conv)),
+    }
+
+
 # What the system prompt and the experiences topic show when the site lists none.
 NO_EXPERIENCES = "No bookable experiences are listed."
 

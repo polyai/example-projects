@@ -180,8 +180,13 @@ def _ask(conv, frame, line, given=None):
         # The number as the model passed it, so the answer's call reuses this reading.
         "given": given,
     }
+    status = (
+        "NOT SENT YET: no text has been sent."
+        if frame.get("noun") == "text"
+        else "NOT SAVED YET: no number is saved."
+    )
     return None, (
-        f'NOT SAVED YET: no number is saved. Read it back. Say: "{line}" Then wait for their answer. '
+        f'{status} Read it back. Say: "{line}" Then wait for their answer. '
         "Only a clear yes confirms it: then call this same tool again with the same number and "
         "number_confirmed true. If they say no without another number, call it with "
         "number_declined true. Never pass number_confirmed true before the caller has "
@@ -220,8 +225,9 @@ def prepare_contact(
     calling from) or digits/E.164. number_confirmed is the model's boolean for the
     caller's answer to the readback; true saves only a number this tool has read back (the
     pending proposal), and saving uses that read-back up. Only number_declined withdraws a
-    read-back; any other call without a yes gets the same question again. Code never picks a
-    number the model didn't pass and never reads the caller's words."""
+    read-back; any other call without a yes gets the same question again. With N/A, a text asks
+    about the mobile already confirmed on the call; code picks no other number, and never reads
+    the caller's words."""
     scope = _conversation_scope(conv)
     if scope is None:
         conv.state.restaurant_phone_proposal = None
@@ -300,6 +306,16 @@ def prepare_contact(
         if use_caller and not offer_caller:
             # Asked again below for another number, without the caller ID checked twice.
             caller_checked = True
+        if (
+            not proposed
+            and noun == "text"
+            and known
+            and caller_number_is_usable_for_booking(
+                conv, known["number"], require_mobile=True
+            )
+        ):
+            # A mobile already confirmed on this call is asked about before a new one.
+            proposed = known["number"]
     if proposed:
         source = "provided"
         # The number already being read back stays a readback, whatever form it comes in.
@@ -349,8 +365,18 @@ def prepare_contact(
                 'contact number?" and wait for the answer. Never repeat a caller-ID or lookup '
                 "number."
             )
+        # A number the caller gave and confirmed earlier is named in the send question, not read
+        # out again.
+        collected = (
+            known and known.get("source") == "provided" and known["number"] == proposed
+        )
+        text_to = (
+            f"the number you gave for the {known['noun']}"
+            if collected
+            else _spoken(proposed)
+        )
         line = (
-            f"Shall I send this text to {_spoken(proposed)} now?"
+            f"Shall I send this text to {text_to} now?"
             if noun == "text" and source == "provided"
             else f"Is the number for this {noun} {_spoken(proposed)}?"
             if source == "provided"

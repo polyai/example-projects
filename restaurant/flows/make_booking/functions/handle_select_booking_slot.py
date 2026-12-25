@@ -3,6 +3,7 @@ from flows.make_booking.functions.route_booking_phase import (
     _advance_booking_phase,
     _prepare_booking_context,
 )
+from functions.cross_sell_utils import take_sister_offer
 from functions.result_helpers import unwrap_tool_result
 from functions.select_booking_slot import _select_booking_slot
 
@@ -47,6 +48,7 @@ def handle_select_booking_slot(
     selected_dining_area: str,
 ):
     _prepare_booking_context(conv)
+    take_sister_offer(conv)
     result = _select_booking_slot(
         conv,
         date,

@@ -21,14 +21,18 @@ from functions.confirm_cancel_modify_utils import (
     resolve_booking,
 )
 from functions.cross_sell_utils import (
+    SISTER_RESTAURANT_STEP,
     _switch_back_to_original,
+    go_to_asked_site,
     handle_cross_sell_or_fully_booked,
+    site_display_name,
 )
 from functions.large_party_service import (
     RestaurantHandoffLargePartyService,
     get_large_party_service,
 )
 from functions.make_booking_utils import (
+    BOOKING_HOLD,
     NON_EXPERIENCE_SLOT_KEYS,
     _availabilities_at_time,
     _matches_slot_key,
@@ -87,9 +91,7 @@ def _check_availability(
         conv.state.restaurant_modify_write_authorization = None
     if not keep_site:
         _reset_cross_sell(conv)
-    # Clear any stale cross-sell queued results from a previous availability check
-    if conv.state.get("cross_sell_queued_results") is not None:
-        conv.state.cross_sell_queued_results = None
+        go_to_asked_site(conv)
 
     if conv.state.get("cca_intent") != "modify":
         off = connector_flows.switched_off(conv, "make_booking")
@@ -273,12 +275,21 @@ def _check_availability(
 
     # Only the booking's own time was free near the one asked for.
     only_booking_time = False
+    booking_hold = None
     if modify_context is not None:
+        if not experience_change:
+            booking_hold = _booking_card_hold(
+                conv, booking_service, request, response.data, held
+            )
         offered = _without_booking_time(response.data, held, party_size_int)
         only_booking_time = _any_time(response.data) and not _any_time(offered)
         response.data = offered
         _record_modify_availability(
-            conv, modify_context, request, response.data, adjusted_datetime_str
+            conv,
+            {**modify_context, "booking_hold": booking_hold},
+            request,
+            response.data,
+            adjusted_datetime_str,
         )
 
     # Store minimal state - just the structured response and key info
@@ -309,6 +320,17 @@ def _check_availability(
     conv.state.pop("experience_availability", None)
 
     shown = response.data
+    if booking_hold:
+        # The booking's own hold is named as that, not as card details to give.
+        shown = response.data.model_copy(deep=True)
+        for _, entry in _entries(shown, adjusted_datetime):
+            policy = entry.cancellation_policies.get("default")
+            if (
+                entry.type == "Standard"
+                and policy
+                and _modify_plain(policy) == booking_hold
+            ):
+                policy.type = BOOKING_HOLD
     if experience_change:
         shown = _own_experience_times(response.data, next(iter(experience_ids_set)))
         if not (shown.exact_availability or shown.closest_availabilities):
@@ -415,6 +437,12 @@ def _check_availability(
     # Format availability for LLM (includes experience info if available)
     availability_summary = format_availability_for_llm(shown, adjusted_datetime, conv)
 
+    # The caller hears which restaurant the times are at when it isn't the one they rang.
+    where = "Availability information"
+    if conv.state.get("cross_sell_asked_site") and not is_amend:
+        here = site_display_name(conv, conv.variant_name)
+        where = f"Availability at {here} (name it when you give the times)"
+
     # Return formatted availability information for LLM
     experience_note = ""
     exp_data = conv.state.get("experience_availability")
@@ -447,7 +475,7 @@ def _check_availability(
         else "Once they pick a slot, call handle_select_booking_slot."
     )
     return create_normal_result(
-        f"Availability information:\n{availability_summary}{experience_note}{short_notice_note(conv)}\n\nPresent this information to the user naturally and help them choose a time. {next_step}",
+        f"{where}:\n{availability_summary}{experience_note}{short_notice_note(conv)}\n\nPresent this information to the user naturally and help them choose a time. {next_step}",
         outcome="availability_found",
     )
 
@@ -493,7 +521,8 @@ def large_party_inquiry_result(conv, party_size_int, max_party):
 
 
 def _reset_cross_sell(conv):
-    """Every new check runs at the restaurant the caller rang, with a fresh sister-site search."""
+    """Every new check runs at the restaurant the caller rang, or the sister they asked for, with
+    a fresh sister-site search."""
     # Decline state belongs to the previous check, even when no cross-sell ran.
     for key in (
         "alternatives_declined_utterance",
@@ -502,6 +531,9 @@ def _reset_cross_sell(conv):
     ):
         conv.state.pop(key, None)
     if not conv.state.get("cross_sell_original_variant"):
+        return
+    # Already at the sister they asked for: what they've given there still counts.
+    if conv.state.get("cross_sell_asked_site") == conv.variant_name:
         return
     _switch_back_to_original(conv)
     for key in (
@@ -521,7 +553,21 @@ def _fully_booked_result(conv, date, party_size, is_amend: bool, experience_ids=
         else handle_cross_sell_or_fully_booked(conv, reason="is fully booked")
     )
     if cross_sell.get("prompt"):
-        return create_normal_result(cross_sell["prompt"])
+        # A sister site's offer comes with its times to choose from; every site full has none.
+        offered = cross_sell.get("step") == SISTER_RESTAURANT_STEP
+        return create_normal_result(
+            cross_sell["prompt"], outcome="availability_found" if offered else None
+        )
+
+    if conv.state.get("cross_sell_asked_site") and not is_amend:
+        here = site_display_name(conv, conv.variant_name)
+        original = site_display_name(conv, conv.state.cross_sell_original_variant)
+        return create_normal_result(
+            f"There is NO availability at {here} for a party of {party_size} at any time on "
+            f"{date}; only {here} was checked. Tell the caller, and ask if they'd like another day "
+            f"there or a table at {original} instead. Then call handle_check_availability again "
+            "with the restaurant they choose."
+        )
 
     return create_normal_result(
         f"There is NO availability for a party of {party_size} at any time on {date}. "
@@ -787,11 +833,86 @@ def _experience_selection(entries, experience_id, refuse_payment):
     return next(iter(choices.values())) if len(choices) == 1 else None
 
 
+def _entries(payload, exact_datetime):
+    """(time, entry) for everything a check found."""
+    if payload.exact_availability:
+        yield exact_datetime, payload.exact_availability
+    for group in (payload.closest_availabilities, payload.other_availabilities):
+        for when, entries in group.items():
+            for entry in entries:
+                yield when, entry
+
+
+def _ordinary_terms(payload, exact_datetime):
+    """Each time's payment terms for an ordinary table, or None: OpenTable sends one per time,
+    whatever the seating."""
+    return {
+        when: _modify_plain(entry.cancellation_policies.get("default"))
+        for when, entry in _entries(payload, exact_datetime)
+        if entry.type == "Standard"
+    }
+
+
+def _terms_around(terms, own):
+    """The terms at the booking's own time or, when the booking itself hides that time, at the
+    nearest times before and after it, within an hour. [] when they can't be told."""
+    if own in terms:
+        return [terms[own]]
+    hour = dt.timedelta(hours=1)
+    before = [when for when in terms if own - hour <= when < own]
+    after = [when for when in terms if own < when <= own + hour]
+    return [terms[max(before)], terms[min(after)]] if before and after else []
+
+
+def _booking_card_hold(conv, booking_service, request, payload, booking):
+    """The card hold a standard booking already has and would keep, or None when there's none
+    or it can't be told.
+
+    A booking lookup returns no payment terms, so they are read from the availability at the
+    booking's own time and party size. Only asked for when a time found takes a card hold.
+    """
+
+    def is_hold(policy):
+        return bool(policy) and policy["type"] == "Hold"
+
+    terms = _ordinary_terms(payload, request.start_datetime)
+    if not any(is_hold(policy) for policy in terms.values()):
+        return None
+    try:
+        own = dt.datetime.fromisoformat(str(booking["date_time"])).replace(tzinfo=None)
+        # Terms can depend on the party size, so another size's times say nothing about these.
+        size = int(booking["party_size"])
+        around = _terms_around(terms, own) if size == request.party_size else []
+        if not around:
+            # A booking about to start is searched from the next bookable time, not its own.
+            searched = get_nearest_possible_booking_time(conv, own)
+            response = booking_service.check_availability(
+                request.model_copy(
+                    update={"party_size": size, "start_datetime": searched}
+                )
+            )
+            if response.success and response.data:
+                around = _terms_around(_ordinary_terms(response.data, searched), own)
+    except Exception as e:
+        conv.log.warning(
+            "Booking's card hold could not be read",
+            error_class=type(e).__name__,
+            error=str(e),
+        )
+        return None
+    if not around or not is_hold(around[0]) or around[0] != around[-1]:
+        return None
+    # The amount can be per guest, so more people on one isn't the hold the caller agreed to.
+    if around[0].get("amount") and request.party_size > size:
+        return None
+    return around[0]
+
+
 def _modify_selection(entries, booking, refuse_payment):
     """Select an ordinary slot matching retained seating, without inventing terms.
 
-    PUT cannot select a new experience or payment product. Those combinations
-    need the restaurant; absence of policy is retained as unknown, never free.
+    A time with payment terms is selected too, so the change is made or refused on them
+    (modify_request_context); absence of policy is retained as unknown, never free.
     An experience booking keeps its own experience (_experience_selection).
     """
     if booking.get("experience_id"):
@@ -816,15 +937,12 @@ def _modify_selection(entries, booking, refuse_payment):
         policy = policies.get("default")
         if policy is None and any(_matches_slot_key(k, None) for k in policies):
             policy = next(v for k, v in policies.items() if _matches_slot_key(k, None))
-        if policy is not None and policy.get("type") != "None":
-            continue
-        if refuse_payment is True and (policy is None or policy.get("type") != "None"):
+        if refuse_payment is True and policy is None:
             continue
         selection = {
             "table_type": table,
             "experience_id": None,
             "policy": policy,
-            "availability": slot,
         }
         choices[json.dumps(selection, sort_keys=True)] = selection
     # Distinct options at the same time must not be silently selected by code.
@@ -904,14 +1022,21 @@ def modify_request_context(conv, booking, new_partysize, new_time, new_date, not
         return None, _modify_error(
             "The latest check didn't offer that exact time with the same seating. Check another time, or use the restaurant team for payment or experience changes."
         )
-    if (
-        selection["experience_id"]
-        and (selection["policy"] or {"type": "None"})["type"] != "None"
+    policy = selection["policy"] or {"type": "None"}
+    if policy["type"] != "None" and (
+        policy != receipt.get("booking_hold")
+        or scope["constraints"]["caller_refused_payment"] is True
     ):
         # The new time has payment terms (a deposit, prepayment, card hold or fee) the change
         # can't take on, so the restaurant team makes it.
-        return None, create_transfer_result(
-            transfer_call(conv, "update_experience_booking")
+        if selection["experience_id"]:
+            return None, create_transfer_result(
+                transfer_call(conv, "update_experience_booking")
+            )
+        return None, _modify_error(
+            "That time is free, but it takes a deposit, prepayment or card details, so only the "
+            "restaurant team can move the booking to it. Tell the caller that, and offer to put "
+            "them through or to check another time."
         )
     return {**context, "lookup": receipt, "selection": selection}, None
 

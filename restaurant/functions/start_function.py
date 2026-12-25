@@ -29,6 +29,7 @@ from functions.confirm_conversation_language import (
     LANGUAGE_DISPLAY_NAMES,
     allowed_language_names,
 )
+from functions.cross_sell_utils import set_other_sites_line
 from functions.guest_search import (
     is_guest_recognition_greeting_enabled,
     run_guest_search,
@@ -411,6 +412,7 @@ def _start_call(conv: Conversation):
     # No experiences unless they load further down.
     set_formatted_experiences(conv)
     set_site_identity(conv)
+    set_other_sites_line(conv)
 
     # Channel-aware greeting: webchat uses its own greeting, falling back to voice greeting
     voice_greeting = conv.variant.greet_message or "How can I help you today?"
@@ -523,6 +525,7 @@ def _start_call(conv: Conversation):
     ):
         apply_test_scenario(conv, preselected_id)
         set_max_bookable_party_size(conv)
+        set_other_sites_line(conv)
         overrides = conv.state.get("test_config_overrides") or {}
         is_ooh = overrides.get("is_ooh", False) is True
 

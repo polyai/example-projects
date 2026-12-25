@@ -11,6 +11,7 @@ from functions.config_utils import (
     get_max_party_size,
     get_private_events_enabled,
 )
+from functions.cross_sell_utils import leave_booking
 from functions.large_party_service import get_large_party_service
 from functions.phone_confirmation_utils import reset_phone_validation
 from functions.result_helpers import unwrap_tool_result
@@ -28,6 +29,7 @@ from functions.write_confirmation_utils import withdraw_pending
 def start_large_party(conv: Conversation, party_size: int, private_event: bool):
     if not private_event:
         return _table_request(conv, party_size)
+    leave_booking(conv)
     off = connector_flows.switched_off(conv, "large_party")
     if off:
         return off
@@ -57,9 +59,8 @@ def _table_request(conv: Conversation, party_size):
             "against the limit. Call start_make_booking now."
         )
     # As at a new availability check: the restaurant the caller rang, not a sister site
-    # offered earlier, with no sister-site results still queued.
+    # offered earlier.
     _reset_cross_sell(conv)
-    conv.state.pop("cross_sell_queued_results", None)
     max_party = get_max_party_size(conv)
     if size <= max_party:
         return (

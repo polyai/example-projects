@@ -1,13 +1,15 @@
 import datetime as dt
+import re
 
 from _gen import *  # <AUTO GENERATED>
 from functions.booking_service import CheckAvailabilityRequest, get_booking_service
 from functions.config_utils import (
-    get_available_sister_sites,
     get_restaurant_id,
     get_sister_site_bookings_enabled,
     get_sister_sites,
     get_v2_availability_enabled,
+    is_faq_only,
+    is_using_mocks,
 )
 from functions.guest_search import clear_guest_identity
 from functions.language_utils import language_entry
@@ -16,8 +18,13 @@ from functions.make_booking_utils import (
     every_slot_requires_payment,
     format_availability_for_llm,
 )
-from functions.provider_utils import set_formatted_experiences
-from functions.util_functions import valid_table_types
+from functions.provider_utils import (
+    ProviderConfigurationError,
+    booking_phase_scope,
+    restaurant_rid,
+    set_formatted_experiences,
+)
+from functions.util_functions import is_na, valid_table_types
 from functions.utterances import get_utterance
 
 SISTER_RESTAURANT_STEP = "Handle availability"
@@ -29,14 +36,16 @@ def cross_sell_utils(conv: Conversation):
 
 
 def proactive_cross_sell_check(conv: Conversation):
-    """Silently check all sister sites for availability and return the first match.
+    """Silently find the next sister site with availability, for its times to be offered.
 
-    On first call: checks all unchecked sister sites via the booking API, queues
-    any that have availability, activates the first match.
-    On subsequent calls: pops the next queued result (no API calls).
-    When queue is empty: switches back to original variant and returns None.
+    Sister sites are searched one at a time, in the order the original site lists them, up to
+    the first with availability: a later one is searched only if the caller turns that one down.
+    The call stays at the original site until the caller picks one of the times
+    (take_sister_offer). Returns None when no sister site is left.
     """
-    if not get_sister_site_bookings_enabled(conv):
+    _switch_back_to_original(conv)
+    sister_sites = offered_sister_sites(conv)
+    if not sister_sites:
         return None
 
     if not conv.state.get("cross_sell_checked_sites"):
@@ -44,20 +53,14 @@ def proactive_cross_sell_check(conv: Conversation):
     if not conv.state.get("cross_sell_original_variant"):
         conv.state.cross_sell_original_variant = conv.variant_name
 
-    # If we have pre-checked results queued from a previous call, pop the next one
-    queued = conv.state.get("cross_sell_queued_results") or []
-    if queued:
-        return _activate_next_result(conv, queued)
-
     checked = conv.state.get("cross_sell_checked_sites") or []
     if conv.variant_name not in checked:
         checked.append(conv.variant_name)
         conv.state.cross_sell_checked_sites = checked
 
-    available_sites = get_available_sister_sites(conv)
-    if not available_sites:
-        _switch_back_to_original(conv)
-        return None
+    available_sites = [
+        site for site in sister_sites if site["variant_name"] not in checked
+    ]
 
     requested_dt_str = conv.state.get("requested_datetime")
     party_size = conv.state.get("requested_party_size")
@@ -65,8 +68,7 @@ def proactive_cross_sell_check(conv: Conversation):
     if not requested_dt_str or not party_size:
         return None
 
-    search_start_variant = conv.variant_name
-    results = []
+    result = None
 
     for site in available_sites:
         variant_name = site["variant_name"]
@@ -116,15 +118,13 @@ def proactive_cross_sell_check(conv: Conversation):
                 # It describes the site being left, not this one.
                 conv.state.pop("experience_availability", None)
                 summary = format_availability_for_llm(response.data, datetime_obj, conv)
-                results.append(
-                    {
-                        "variant_name": variant_name,
-                        "site_name": site_name,
-                        "address": None,
-                        "availability_summary": summary,
-                        "availability_data": response.data,
-                    }
-                )
+                result = {
+                    "variant_name": variant_name,
+                    "site_name": site_name,
+                    "address": conv.variant.address,
+                    "availability_summary": summary,
+                    "availability_data": response.data,
+                }
                 conv.log.info(
                     "cross_sell_site_has_availability",
                     variant=variant_name,
@@ -139,10 +139,13 @@ def proactive_cross_sell_check(conv: Conversation):
             sites = conv.state.get("cross_sell_checked_sites") or []
             sites.append(variant_name)
             conv.state.cross_sell_checked_sites = sites
+        if result:
+            break
 
-    if not results:
-        # The search may have started on a sister site; go back to the one the caller rang.
-        _switch_back_to_original(conv)
+    if conv.variant_name != conv.state.cross_sell_original_variant:
+        conv.set_variant(conv.state.cross_sell_original_variant)
+        _clear_booking_state(conv)
+    if not result:
         conv.log.info(
             "cross_sell_no_availability",
             checked_sites=conv.state.cross_sell_checked_sites,
@@ -150,45 +153,93 @@ def proactive_cross_sell_check(conv: Conversation):
         return None
 
     conv.write_metric("CROSS_SELL_OFFERED", write_once=True)
-    conv.log.info(
-        "cross_sell_results_found",
-        count=len(results),
-        sites=[r["variant_name"] for r in results],
-    )
-
-    # Restore the site the search started on so the hop is recorded from it, not the last site checked.
-    conv.set_variant(search_start_variant)
-    return _activate_next_result(conv, results)
+    return _activate_result(conv, result)
 
 
-def _activate_next_result(conv: Conversation, results: list):
-    """Pop the first queued result, switch variant, and return the result dict."""
-    result = results[0]
-    remaining = results[1:]
-    conv.state.cross_sell_queued_results = remaining
-
-    from_site = conv.variant_name
-    conv.set_variant(result["variant_name"])
-
-    if not conv.state.get("cross_sell_history"):
-        conv.state.cross_sell_history = []
-    cross_sell_history = conv.state.get("cross_sell_history") or []
-    cross_sell_history.append({"from": from_site, "to": result["variant_name"]})
-    conv.state.cross_sell_history = cross_sell_history
-
-    _clear_booking_state(conv)
-
+def _activate_result(conv: Conversation, result: dict):
+    """Record the result's site as the one on offer, with its times to choose from."""
+    history = conv.state.get("cross_sell_history") or []
+    conv.state.cross_sell_history = [*history, result["variant_name"]]
+    conv.state.cross_sell_offered_site = result["variant_name"]
     conv.state.availability_data = result["availability_data"]
     # The sister sites are searched for the party size of the caller's own check.
     conv.state.availability_party_size = int(conv.state.requested_party_size)
 
-    conv.log.info(
-        "cross_sell_presenting_site",
-        site=result["variant_name"],
-        remaining=len(remaining),
-    )
+    conv.log.info("cross_sell_presenting_site", site=result["variant_name"])
 
     return result
+
+
+def site_key(value) -> str:
+    """A site's name for matching: case, punctuation and "the" don't count."""
+    # \W keeps letters and digits of any script, so a non-Latin site name stays distinct.
+    text = re.sub(r"['\u2019]", "", str(value or "").casefold())
+    text = re.sub(r"[\W_]+", " ", text)
+    return " ".join(word for word in text.split() if word != "the")
+
+
+def set_other_sites_line(conv: Conversation):
+    """What the system prompt says about other locations: only a group with sister-site bookings
+    on helps a caller who names one of its sisters."""
+    own = conv.variant.site_name or conv.variant_name
+    sisters = get_sister_sites(conv) if get_sister_site_bookings_enabled(conv) else []
+    names = [
+        site_display_name(conv, site["variant_name"])
+        for site in sisters
+        if site["variant_name"] in conv.variants
+    ]
+    conv.state.other_sites_line = (
+        f"You can also book tables and find bookings at its sister restaurants: {', '.join(names)}. "
+        "When the caller names one, use the usual tools and pass its name to "
+        "handle_check_availability as restaurant; otherwise mention one only when a tool offers "
+        f"it. Keep clear which site is which. Your other information is about {own} only, and you "
+        "can't help with any other location: say so before checking anything."
+        if names
+        else "Mention a sister site only when a tool offers one, and keep clear which site is "
+        "which. If the caller asks about another location and no tool has offered one, tell them "
+        f"you can only help with {own} on this call; do not book or check another location."
+    )
+
+
+def ask_for_site(conv: Conversation, restaurant: str):
+    """Record the restaurant the caller asked to book, for this check and the ones after it.
+
+    Returns what to tell the model when it isn't one this call can book, else None.
+    """
+    if is_na(conv, restaurant):
+        return None
+    original = conv.state.get("cross_sell_original_variant") or conv.variant_name
+    sites = [original, *(site["variant_name"] for site in offered_sister_sites(conv))]
+    names = {
+        site: site_display_name(conv, site) for site in sites if site in conv.variants
+    }
+    asked = site_key(restaurant)
+    # Callers shorten names, so part of a name counts when only one site has it.
+    found = [
+        site
+        for site, name in names.items()
+        if asked in (site_key(name), site_key(site))
+    ] or [
+        site
+        for site, name in names.items()
+        if set(asked.split()) <= set(site_key(name).split())
+    ]
+    if len(found) == 1:
+        conv.state.cross_sell_asked_site = found[0] if found[0] != original else None
+        return None
+    return (
+        f'"{restaurant}" can\'t be checked on this call, and nothing was. You can only check: '
+        f"{', '.join(names.values())}. Pass one of those names exactly, or tell the caller you "
+        "can't book the one they asked for."
+    )
+
+
+def go_to_asked_site(conv: Conversation):
+    """Move the call to the sister site the caller asked to book, if it isn't there yet."""
+    site = conv.state.get("cross_sell_asked_site")
+    if site and site != conv.variant_name:
+        conv.state.cross_sell_original_variant = conv.variant_name
+        _change_site(conv, site)
 
 
 def handle_cross_sell_or_fully_booked(
@@ -200,6 +251,9 @@ def handle_cross_sell_or_fully_booked(
       - "step": target step name (or None)
       - "prompt": prompt string for the LLM (or None)
     """
+    # A caller who asked for one restaurant isn't offered the others in turn.
+    if conv.state.get("cross_sell_asked_site"):
+        return {"step": None, "prompt": None}
     original_variant = (
         conv.state.get("cross_sell_original_variant") or conv.variant_name
     )
@@ -292,7 +346,7 @@ def _previously_offered_site(conv: Conversation):
     history = conv.state.get("cross_sell_history") or []
     if len(history) < 2:
         return None
-    return _display_names(conv, [history[-1]["from"]])[0]
+    return _display_names(conv, [history[-2]])[0]
 
 
 def format_cross_sell_prompt(
@@ -310,6 +364,12 @@ def format_cross_sell_prompt(
     """
     site_name = result["site_name"]
     addr = f" at {result['address']}" if result.get("address") else ""
+    if_declined = (
+        f"Your knowledge base covers only {original_site}: for anything else about {site_name}, say "
+        "you don't have that detail. "
+        f"If they don't want {site_name}, call alternative_rejected: it looks for another sister "
+        "restaurant. Don't say you can't check one."
+    )
     if declined_site:
         # Repeating "original is full" at every hop got pinned on the current sister site.
         return (
@@ -319,7 +379,7 @@ def format_cross_sell_prompt(
             f"the times below. Offer only those times: the caller has already turned down what came before, "
             f"so do not also ask whether to check another day.\n\n"
             f"Availability at {site_name}:\n{result['availability_summary']}\n\n"
-            f"Always refer to {site_name} by name when presenting these times."
+            f"Always refer to {site_name} by name when presenting these times. {if_declined}"
         )
     return (
         f'STEP 1: You MUST first say that the original site "{original_site}" {reason} — '
@@ -329,17 +389,120 @@ def format_cross_sell_prompt(
         f"STEP 3: Then present the times below.\n"
         f"You MUST complete all 3 steps in order. Do NOT skip step 1.\n\n"
         f"Availability at {site_name}:\n{result['availability_summary']}\n\n"
-        f"Always refer to {site_name} by name when presenting these times."
+        f"Always refer to {site_name} by name when presenting these times. {if_declined}"
     )
 
 
+def offered_sister_sites(conv: Conversation) -> list:
+    """The sister sites of the restaurant the caller rang; [] when it doesn't offer them.
+
+    First read there and kept for the call: only its own settings count, and a test scenario's
+    are dropped when the call changes site.
+    """
+    if conv.state.get("cross_sell_sister_sites") is None:
+        conv.state.cross_sell_sister_sites = (
+            get_sister_sites(conv) if get_sister_site_bookings_enabled(conv) else []
+        )
+    return conv.state.cross_sell_sister_sites
+
+
+def take_sister_offer(conv: Conversation):
+    """The caller picked one of the times on offer: the call moves to the sister site they're at."""
+    site = conv.state.pop("cross_sell_offered_site", None)
+    if site:
+        times = conv.state.availability_data
+        _change_site(conv, site)
+        conv.state.availability_data = times
+
+
+def find_bookings_at_other_sites(conv: Conversation, look_up):
+    """Search the group's other sites for the caller's bookings and move the call to the first
+    that has any, so that every change to them is made with that site's restaurant ID.
+
+    look_up() returns the bookings at the current variant, or None when it can't be searched.
+    Returns the bookings found, {} for none, or None when none was found but a site couldn't be
+    searched; for those two the call stays where it is.
+    """
+    # A test scenario's bookings belong to the site it was picked at.
+    if is_using_mocks(conv):
+        return {}
+    site = conv.variant_name
+    original = conv.state.get("cross_sell_original_variant") or site
+    sisters = offered_sister_sites(conv)
+    if not sisters:
+        return {}
+    unsearched = False
+    for name in dict.fromkeys(
+        [original, *(sister["variant_name"] for sister in sisters)]
+    ):
+        if name == site or name not in conv.variants:
+            continue
+        conv.set_variant(name)
+        try:
+            # A site with no restaurant ID has no diary to search; one with a wrong ID raises.
+            no_diary = is_faq_only(conv) and restaurant_rid(conv) is None
+            bookings = {} if no_diary else look_up()
+        except Exception as e:
+            conv.log.error(
+                "Booking lookup at another site failed", variant=name, error=str(e)
+            )
+            bookings = None
+        conv.set_variant(site)
+        if bookings:
+            conv.state.cross_sell_original_variant = original
+            _change_site(conv, name)
+            conv.log.info("bookings_found_at_another_site", variant=name)
+            return bookings
+        unsearched = unsearched or bookings is None
+    return None if unsearched else {}
+
+
+def leave_booking(conv: Conversation):
+    """The caller moved on from booking a table: go back to the restaurant they rang, and book there
+    next time unless they name a sister again."""
+    conv.state.cross_sell_asked_site = None
+    _switch_back_to_original(conv)
+
+
 def _switch_back_to_original(conv: Conversation):
-    """Switch back to the original variant if we've moved away from it."""
+    """Go back to the restaurant the caller rang, dropping a sister site's offer they didn't take."""
+    if conv.state.get("cross_sell_offered_site"):
+        conv.state.cross_sell_offered_site = None
+        _clear_booking_state(conv)
     original = conv.state.get("cross_sell_original_variant")
     if original and conv.variant_name != original:
-        conv.set_variant(original)
-        _clear_booking_state(conv)
+        _change_site(conv, original)
         conv.log.info("cross_sell_switched_back_to_original", variant=original)
+
+
+def _change_site(conv: Conversation, variant_name: str):
+    """Move the call to another site. Nothing held, quoted or looked up at the site being left
+    carries over: its reservations and tokens are only valid with its own restaurant ID."""
+    conv.set_variant(variant_name)
+    _clear_booking_state(conv)
+    for key in (
+        "held_slot",
+        "restaurant_selected_availability",
+        "restaurant_write_proposal",
+        "restaurant_modify_availability",
+        "restaurant_modify_write_authorization",
+        "restaurant_phone_proposal",
+        "restaurant_phone_authorization",
+        "restaurant_collected_contact",
+        "restaurant_lookup_contact",
+        "bookings",
+        "booking",
+    ):
+        conv.state.pop(key, None)
+    # The booking steps start again when the call isn't at the site on record, which would drop
+    # the times just offered; the booking in progress moves with the call.
+    if conv.state.get("restaurant_booking_phase_scope") is None:
+        return
+    try:
+        conv.state.restaurant_booking_phase_scope = booking_phase_scope(conv)
+    except ProviderConfigurationError:
+        # The next booking step says the booking system is unavailable.
+        return
 
 
 def _clear_booking_state(conv: Conversation):

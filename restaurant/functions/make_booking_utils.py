@@ -148,7 +148,7 @@ def _area_times(
     exclude: str,
     requested_datetime_str,
 ) -> list:
-    """HH:MM times (in order) with a table in the area, other than `exclude`."""
+    """The times (in order) with a table in the area, other than the chosen slot `exclude`."""
     if not availability_data:
         return []
     slots = [(requested_datetime_str, [availability_data.exact_availability])]
@@ -169,8 +169,11 @@ def _area_times(
                 if _canonical_area_name(label) == area_key and (
                     types if not table_type else table_type in types
                 ):
-                    times.add(time_str.split("T")[-1])
-    return sorted(times)
+                    times.add(time_str)
+    chosen = dt.datetime.fromisoformat(exclude)
+    return [
+        _alternative_time(dt.datetime.fromisoformat(t), chosen) for t in sorted(times)
+    ]
 
 
 def _allowed_table_types(conv: Conversation) -> set[str]:
@@ -595,13 +598,18 @@ def handle_restaurant_closed(conv: Conversation, date_str: str, time_str: str):
         llm_friendly_format=True,
     )
 
-    # Closed all day. A day with no hours listed (None) is unknown, not closed: availability
-    # decides, as the hours answer says the hours aren't listed.
-    closed_all_day = opening_hours == "Closed"
-    if not closed_all_day and not booking_service.is_restaurant_closed(
-        restaurant_id, requested_datetime
-    ):
+    # A day with no hours listed (None) is unknown, not closed: availability decides, as the
+    # hours answer says the hours aren't listed.
+    if not booking_service.is_restaurant_closed(restaurant_id, requested_datetime):
         return None
+
+    # Closed for the day itself; the night before can still run into its early hours.
+    closed_all_day = opening_hours == "Closed"
+    next_day = requested_datetime + dt.timedelta(days=1)
+    if not closed_all_day and booking_service.open_from_night_before(
+        restaurant_id, next_day
+    ):
+        return f"The requested time is outside operating hours. The restaurant is open {opening_hours} that day, and {time_str} that night is on {next_day.strftime('%Y-%m-%d')}. If that's the night the caller means, check availability for that date instead. Otherwise tell the caller the hours and ask what time within them suits. Don't call any time free until you've checked it."
 
     booking_type = "AMEND" if conv.state.get("cca_intent") == "modify" else "CREATE"
     conv.write_metric(f"{booking_type}_BOOKING_RESTAURANT_CLOSED", write_once=True)
@@ -707,14 +715,13 @@ def availability_data_for_slot(
     # Imported here: check_availability imports this module (circular import).
     from functions.check_availability import _check_availability
 
-    site = conv.variant_name
     # Cleared first, so results without this slot are never read back after such a check.
     conv.state.pop("availability_data", None)
     result = _check_availability(
         conv, date, time, party_size, table_type, experience_ids, keep_site=True
     )
-    if conv.variant_name != site:
-        # A full day here moved the call to a sister site, which the caller hears about first.
+    if conv.state.get("cross_sell_offered_site"):
+        # Nothing here, so the times saved are a sister site's: the caller hears about it first.
         return None, result
     return conv.state.get("availability_data"), result
 
@@ -774,6 +781,14 @@ def get_cancellation_policy_from_availability(
 def _format_table_types_for_display(table_types: set) -> str:
     """Format table types as a caller hears them ("default" is "standard", "highTop" "high-top")."""
     return ", ".join(spoken_table_type(t) for t in sorted(table_types))
+
+
+def _alternative_time(slot: dt.datetime, requested: dt.datetime) -> str:
+    """A free time, with its date when that isn't the date asked for: a search around midnight
+    also finds times on the date before or after."""
+    return slot.strftime(
+        "%H:%M" if slot.date() == requested.date() else "%H:%M on %A %d %B"
+    )
 
 
 def format_availability_for_llm(
@@ -1085,7 +1100,8 @@ def format_availability_for_llm(
                 # experiences even when they are not at the requested time, the agent
                 # offered an experience as if it were bookable at the time asked for.
                 nearby = [
-                    f"{', '.join(get_exp_names_at_time(time_key))} at {time_key[11:16]}"
+                    f"{', '.join(get_exp_names_at_time(time_key))} at "
+                    f"{_alternative_time(dt.datetime.fromisoformat(time_key), requested_datetime)}"
                     for time_key in sorted(experiences_at_alts)
                     if get_exp_names_at_time(time_key)
                 ]
@@ -1131,7 +1147,7 @@ def format_availability_for_llm(
             availability_data.closest_availabilities.items(),
             key=_proximity_to_requested,
         ):
-            time_str = time_dt.strftime("%H:%M")
+            time_str = _alternative_time(time_dt, requested_datetime)
             # Collect table types and dining areas for this time slot
             slot_table_types = set()
             slot_dining_areas = set()
@@ -1180,7 +1196,7 @@ def format_availability_for_llm(
             lines.append("")
             lines.append(f"Other available times on {requested_date_str}:")
             for time_dt in other_times[:5]:  # Limit to first 5
-                time_str = time_dt.strftime("%H:%M")
+                time_str = _alternative_time(time_dt, requested_datetime)
                 # Collect table types and dining areas for this time slot
                 slot_table_types = set()
                 slot_dining_areas = set()
@@ -1574,7 +1590,8 @@ def check_table_type_availability(
                         requested_datetime_str,
                     )
                     if alt_avail:
-                        alt_times.append(time_dt.strftime("%H:%M"))
+                        chosen = dt.datetime.fromisoformat(datetime_str)
+                        alt_times.append(_alternative_time(time_dt, chosen))
 
             # Format table type name for user-facing message
             table_type_display = spoken_table_type(selected_table_type)
@@ -2111,7 +2128,12 @@ def _payment_requirement_accepted(
         # Fetch availability data if not provided
         from functions.check_availability import _check_availability
 
-        _check_availability(conv, date, time, party_size, "-", "[]", keep_site=True)
+        result = _check_availability(
+            conv, date, time, party_size, "-", "[]", keep_site=True
+        )
+        if conv.state.get("cross_sell_offered_site"):
+            # Nothing here, so the times saved are a sister site's: the caller hears about it first.
+            return result
         availability_data = conv.state.get("availability_data")
         if not availability_data:
             return create_error_result(
@@ -2329,11 +2351,15 @@ def _slot_policy_amount(
     return ""
 
 
+# A change's own term for a time on the card hold the booking already has; not a provider's.
+BOOKING_HOLD = "BookingHold"
+
 POLICY_DISPLAY_LABELS = {
     "Deposit": "requires a deposit",
     "Prepayment": "requires payment upfront",
     "Hold": "requires card details to hold the table",
     "NoShowFee": "has a no-show fee",
+    BOOKING_HOLD: "same card hold as the booking has now",
 }
 
 NO_POLICY_LABEL = "requires no deposit or card details"

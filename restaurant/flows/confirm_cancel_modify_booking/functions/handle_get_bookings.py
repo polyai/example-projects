@@ -13,6 +13,8 @@ from functions.result_helpers import unwrap_tool_result
     delay_responses=[
         ("$delay_control_cca_okay", 1),
         ("$delay_control_cca_lookup_1", 3),
+        ("$delay_control_availability_2", 3),
+        ("$delay_control_availability_3", 3),
     ],
 )
 def handle_get_bookings(conv: Conversation, flow: Flow, intent: str):

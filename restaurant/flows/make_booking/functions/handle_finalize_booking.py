@@ -2,7 +2,7 @@ from _gen import *  # <AUTO GENERATED>
 from functions.finalize_booking import _finalize_booking
 from functions.make_booking_utils import apply_late_dining_area
 from functions.result_helpers import unwrap_tool_result
-from functions.write_confirmation_utils import confirmation_gate
+from functions.write_confirmation_utils import confirmation_gate, confirmed
 
 
 # The fillers are also the deadline: 18s covers the booking request's timeout plus the LLM
@@ -48,6 +48,8 @@ def handle_finalize_booking(
     # A dining area asked for after the slot was held: hold it there before the readback, so
     # the caller confirms the new hold. A new token needs a new readback.
     if late_area := apply_late_dining_area(conv, selected_dining_area):
+        # The table picked first is still held, and the caller is still choosing.
+        conv.state.held_slot_dropped = False
         area_message, back_to_availability = late_area
         if back_to_availability:
             # The caller picks again, and handle_select_booking_slot is a Choose Booking Slot tool.
@@ -76,6 +78,10 @@ def handle_finalize_booking(
     )
     gate = confirmation_gate(conv, "create", details, caller_confirmed, caller_declined)
     if gate:
+        # Only a no to this readback drops the table: a missing detail still has to be given.
+        conv.state.held_slot_dropped = confirmed(
+            caller_declined
+        ) and not conv.state.get("restaurant_write_proposal")
         return gate
     result = _finalize_booking(conv, booking_notes, dietary_requirements)
     if isinstance(result, dict):
@@ -83,4 +89,8 @@ def handle_finalize_booking(
         # succeeded — every other outcome is "error" or "transfer".
         if result.get("type") in {"normal", "transfer"}:
             conv.exit_flow()
+        # An error with no reason asks for a detail again, and the table is still theirs.
+        conv.state.held_slot_dropped = result.get("type") != "error" or bool(
+            result.get("reason")
+        )
     return unwrap_tool_result(result)

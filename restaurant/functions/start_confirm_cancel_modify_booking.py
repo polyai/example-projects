@@ -1,5 +1,6 @@
 from _gen import *  # <AUTO GENERATED>
 from functions import connector_flows
+from functions.cross_sell_utils import leave_booking
 from functions.util_functions import usable_caller_id
 from functions.write_confirmation_utils import withdraw_pending
 
@@ -8,6 +9,9 @@ from functions.write_confirmation_utils import withdraw_pending
     "Enter existing-booking lookup before confirming, cancelling or modifying."
 )
 def start_confirm_cancel_modify_booking(conv: Conversation):
+    # A booking made or found at a sister keeps the call there; a table only being chosen doesn't.
+    if not (conv.state.get("booking") or conv.state.get("bookings")):
+        leave_booking(conv)
     off = connector_flows.switched_off(conv, "confirm_cancel_modify_booking")
     if off:
         return off

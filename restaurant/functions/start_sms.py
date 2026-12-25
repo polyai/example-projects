@@ -8,7 +8,10 @@ from functions.sms_capability import TASK_ONLY, decline
 @func_description(
     "After texting consent, send the offered sms_id only. Its result may ask the caller a send question."
 )
-@func_parameter("phone_number", 'Mobile digits; "-" uses caller number.')
+@func_parameter(
+    "phone_number",
+    'Mobile digits; "-" uses caller number; N/A uses the number confirmed for the booking.',
+)
 @func_parameter("sms_id", "Which text you offered, e.g. email/address/menu.")
 @func_parameter(
     "number_confirmed",

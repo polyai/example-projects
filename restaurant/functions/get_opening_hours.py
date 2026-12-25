@@ -2,7 +2,12 @@ import datetime as dt
 
 from _gen import *  # <AUTO GENERATED>
 from functions.booking_service import BookingService, HoursType
-from functions.config_utils import get_current_time, parse_opening_hours
+from functions.config_utils import (
+    DAY_MINUTES,
+    _clock,
+    get_current_time,
+    parse_opening_hours,
+)
 
 DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 
@@ -27,39 +32,51 @@ def _say_intervals(intervals) -> str:
     if not intervals:
         return "closed"
     return " and ".join(
-        f"{_say_time(i['open'])} to {_say_time(i['close'])}" for i in intervals
+        "open all day"
+        if start == 0 and end >= DAY_MINUTES
+        else f"{_say_time(i['open'])} to {_say_time(i['close'])}"
+        for i, (start, end) in zip(
+            intervals, BookingService._minute_ranges(intervals), strict=True
+        )
     )
 
 
 def _intervals_on(hours: dict, day: dt.date):
-    for key in (day.isoformat(), day.strftime("%m-%d"), DAYS[day.weekday()]):
-        if key in hours:
-            return hours[key]
-    return None
+    return BookingService._lookup_special_or_regular_intervals(hours, day)
 
 
-def _day_spans(hours: dict, day: dt.date):
-    """The day's own intervals as said aloud: one that runs on past midnight (closing at 23:59,
-    carried on by the next day's from_previous_day interval) is one span, e.g. 11:30am to 2am.
-    None when the day isn't listed."""
-    intervals = _intervals_on(hours, day)
+def _last_night_closes(hours: dict, at: dt.datetime) -> list[dt.time]:
+    """The closing times of the night before's hours when they are still running, else []."""
+    last_night = _intervals_on(hours, at.date() - dt.timedelta(days=1))
+    return [
+        _clock(end)
+        for _, end in BookingService._minute_ranges(last_night)
+        if at.hour * 60 + at.minute < end - DAY_MINUTES
+    ]
+
+
+def _started_today(intervals, at: dt.datetime) -> bool:
+    """Whether one of the day's own openings is running."""
+    minute = at.hour * 60 + at.minute
+    return any(
+        start <= minute < end for start, end in BookingService._minute_ranges(intervals)
+    )
+
+
+def _say_day(hours: dict, at: dt.datetime, is_today: bool) -> str | None:
+    """The hours on at's date as said aloud; None when that day isn't listed.
+
+    The night before's come first while they're the ones running, so the model doesn't give
+    today's closing time for them. Another day says them only when it has no hours of its own.
+    """
+    intervals = _intervals_on(hours, at.date())
     if intervals is None:
         return None
-    following = _intervals_on(hours, day + dt.timedelta(days=1))
-    return BookingService._resolve_display_intervals(intervals, following)
-
-
-def _say_day(hours: dict, day: dt.date):
-    """The day's hours as said aloud, or None when the day isn't listed. Hours carried on from
-    the night before belong to that night's span; a day with nothing else is still open until
-    they end."""
-    spans = _day_spans(hours, day)
-    if spans is None:
-        return None
-    carried = [i for i in _intervals_on(hours, day) if i.get("from_previous_day")]
-    if carried and not spans:
-        return f"open until {_say_time(carried[0]['close'])} from the night before, then closed"
-    return _say_intervals(spans)
+    said = _say_intervals(intervals)
+    last_night = _last_night_closes(hours, at)
+    if last_night and not (_started_today(intervals, at) if is_today else intervals):
+        return f"open until {_say_time(max(last_night))} from the night before, then {said}"
+    return said
 
 
 BAD_DATE = (
@@ -80,7 +97,7 @@ def _requested_day(today: dt.date, date: str):
 
 
 def _week(hours: dict) -> str:
-    """Each listed weekday's own hours as said aloud, read like _day_spans: a span running on
+    """Each listed weekday's own hours as said aloud, read like _intervals_on: a span running on
     past midnight is one span on the day it starts (Saturday 6pm to 2am), not repeated as the
     next day's hours."""
     return "; ".join(
@@ -119,51 +136,20 @@ def get_opening_hours(conv: Conversation, date: str):
     intervals = _intervals_on(hours, day)
     if intervals is None:
         return NOT_CONFIGURED
-    said = _say_day(hours, day)
-    # A closed restaurant has no kitchen or bar hours to give, even while last night's
-    # hours are still running.
-    closed = said == "closed"
-    open_now = None
-    if day == today:
-        t = now.time().replace(tzinfo=None)
-        # Last night's hours can still be running: yesterday's interval written past midnight
-        # (18:00-02:00), or today's from_previous_day interval in the JSON format.
-        last_night = [
-            i["close"]
-            for i in _intervals_on(hours, today - dt.timedelta(days=1)) or []
-            if t < i["close"] <= i["open"]
-        ] + [
-            i["close"]
-            for i in intervals
-            if i.get("from_previous_day") and i["open"] <= t < i["close"]
-        ]
-        own_open = any(
-            # A close of 23:59 is the JSON format's "to midnight".
-            i["open"] <= t
-            and (
-                t < i["close"]
-                or i["close"] <= i["open"]
-                or i["close"] == dt.time(23, 59)
-            )
-            for i in intervals
-            if not i.get("from_previous_day")
-        )
-        open_now = own_open or bool(last_night)
-        # Said with today's hours, so the model doesn't give today's closing time for them;
-        # once today's own hours have started, those are the ones that count.
-        if last_night and not own_open and "night before" not in said:
-            said = f"open until {_say_time(max(last_night))} from the night before, then {said}"
+    is_today = day == today
+    at = now.replace(tzinfo=None) if is_today else dt.datetime.combine(day, dt.time(0))
     # The weekday goes with the date so the model can check it is the day the caller meant.
-    label = "today" if day == today else day.strftime("%A %B %-d")
-    lines = [f"Opening hours {label}: {said}."]
-    if day == today:
+    label = "today" if is_today else day.strftime("%A %B %-d")
+    lines = [f"Opening hours {label}: {_say_day(hours, at, is_today)}."]
+    if is_today:
+        open_now = _started_today(intervals, at) or _last_night_closes(hours, at)
         lines.append(f"Open right now: {'yes' if open_now else 'no'}.")
-    for kind in () if closed else (HoursType.KITCHEN_HOURS, HoursType.BAR_HOURS):
-        other = parse_opening_hours(conv, kind)
-        other_day = _say_day(other, day) if other else None
-        if other_day is not None:
+    # A closed restaurant has no kitchen or bar hours to give, even while last night's hours
+    # are still running.
+    for kind in (HoursType.KITCHEN_HOURS, HoursType.BAR_HOURS) if intervals else ():
+        if said := _say_day(parse_opening_hours(conv, kind), at, is_today):
             name = kind.value.split("_")[0].capitalize()
-            lines.append(f"{name} hours {label}: {other_day}.")
+            lines.append(f"{name} hours {label}: {said}.")
     lines.append(f"Regular week: {_week(hours)}.")
     lines.append(
         "Give only what they asked about, in your own words. For kitchen, bar or holiday hours "

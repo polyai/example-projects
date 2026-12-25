@@ -1,5 +1,6 @@
 from _gen import *  # <AUTO GENERATED>
 from functions import connector_flows, orders
+from functions.cross_sell_utils import leave_booking
 
 
 @func_description(
@@ -7,6 +8,7 @@ from functions import connector_flows, orders
 )
 def start_order(conv: Conversation):
     conv.write_metric("PRIMARY_INTENT", "PLACE_ORDER", write_once=True)
+    leave_booking(conv)
     o = orders.order(conv)
     if conv.current_flow == "take_order" and not o["placed"]:
         return (

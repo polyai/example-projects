@@ -480,6 +480,10 @@ class Scenario(Enum):
     MODIFY_PAST_BOOKING = auto()
     MODIFY_SAME_DAY_BOOKING = auto()  # Modifying today's booking
     MODIFY_DEPOSIT_BOOKING = auto()  # Booking that required deposit
+    MODIFY_CARD_HOLD_SAME = auto()  # New time on the card hold the booking already has
+    MODIFY_CARD_HOLD_NEW = (
+        auto()
+    )  # Booked without a card; the new time takes a card hold
     MODIFY_PARTY_SIZE_DECREASE_FULLY_BOOKED = (
         auto()
     )  # Decrease party at same slot; restaurant fully booked (no API call)
@@ -1474,6 +1478,16 @@ SCENARIO_MENU = {
         Scenario.MODIFY_EXPERIENCE_MULTI_PRICE,
         "Modify multi-price exp → transfer",
         "Experience with a 2- and a 3-course price: the party's split isn't known, so the team changes it",
+    ),
+    507: (
+        Scenario.MODIFY_CARD_HOLD_SAME,
+        "Modify → same card hold",
+        "Booking on a card hold moves to a time on the same card hold, succeeds",
+    ),
+    508: (
+        Scenario.MODIFY_CARD_HOLD_NEW,
+        "Modify → new card hold",
+        "Booking made without a card: the new time takes a card hold, so the team changes it",
     ),
     # Config flag - amend disabled
     541: (
@@ -4541,6 +4555,82 @@ def _get_scenario_data(
                 }
             ],
             "availability": default_availability,
+        },
+        Scenario.MODIFY_CARD_HOLD_SAME: {
+            "bookings": [
+                {
+                    "reservation_id": "res-12394",
+                    "party_size": 2,
+                    "first_name": "Emma",
+                    "last_name": "Clarke",
+                    "days_ahead": 3,
+                    "hour": 19,
+                    "confirmation_number": 12394,
+                }
+            ],
+            "availability": {
+                "exact_availability": {
+                    "type": "Standard",
+                    "cancellation_policies": {
+                        "default": {"type": "Hold", "id": "hold-001"}
+                    },
+                    "dining_areas": {"main": {"default": {"default"}}},
+                },
+                "closest_availabilities": {
+                    -30: {
+                        "type": "Standard",
+                        "cancellation_policies": {
+                            "default": {"type": "Hold", "id": "hold-001"}
+                        },
+                        "dining_areas": {"main": {"default": {"default"}}},
+                    },
+                    30: {
+                        "type": "Standard",
+                        "cancellation_policies": {
+                            "default": {"type": "Hold", "id": "hold-001"}
+                        },
+                        "dining_areas": {"main": {"default": {"default"}}},
+                    },
+                },
+            },
+        },
+        Scenario.MODIFY_CARD_HOLD_NEW: {
+            "bookings": [
+                {
+                    "reservation_id": "res-12395",
+                    "party_size": 2,
+                    "first_name": "Oliver",
+                    "last_name": "Hughes",
+                    "days_ahead": 3,
+                    "hour": 19,
+                    "confirmation_number": 12395,
+                }
+            ],
+            "availability": {
+                "exact_availability": {
+                    "type": "Standard",
+                    "cancellation_policies": {
+                        "default": {"type": "Hold", "id": "hold-001"}
+                    },
+                    "dining_areas": {"main": {"default": {"default"}}},
+                },
+                "closest_availabilities": {
+                    -30: {
+                        "type": "Standard",
+                        "cancellation_policies": {
+                            "default": {"type": "None", "id": "no-card"}
+                        },
+                        "dining_areas": {"main": {"default": {"default"}}},
+                    },
+                    30: {
+                        "type": "Standard",
+                        "cancellation_policies": {
+                            "default": {"type": "Hold", "id": "hold-001"}
+                        },
+                        "dining_areas": {"main": {"default": {"default"}}},
+                    },
+                },
+            },
         },
         Scenario.MODIFY_PARTY_SIZE_DECREASE_FULLY_BOOKED: {
             "bookings": [

@@ -187,7 +187,8 @@ def _finalize_booking(conv, booking_notes, dietary_requirements):
                 "Restaurant is not SCC enabled", error_code=response.error_code
             )
             return create_error_result(
-                "This restaurant cannot process payments or credit card holds. Inform the user that bookings are not possible at this time."
+                "This restaurant cannot process payments or credit card holds. Inform the user that bookings are not possible at this time.",
+                reason="not_scc_enabled",
             )
         elif response.error_code == ErrorCode.NO_AVAILABILITY:
             conv.log.error(
@@ -260,6 +261,7 @@ def _finalize_booking(conv, booking_notes, dietary_requirements):
     conv.state.had_successful_booking = True
     conv.state.pop("res_token", None)
     conv.state.pop("held_slot", None)
+    conv.state.pop("cross_sell_asked_site", None)
 
     # Build instructional message for LLM
     provider_status = str(booking.get("status") or "").lower().replace("_", " ")

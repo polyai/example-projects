@@ -5,6 +5,7 @@ from flows.make_booking.functions.route_booking_phase import (
 )
 from functions import connector_flows
 from functions.check_availability import _check_availability
+from functions.cross_sell_utils import ask_for_site
 from functions.result_helpers import unwrap_tool_result
 
 
@@ -25,6 +26,10 @@ from functions.result_helpers import unwrap_tool_result
     "selected_experience_ids",
     "Requested IDs as JSON list, e.g. [123]; N/A=standard table.",
 )
+@func_parameter(
+    "restaurant",
+    'The restaurant or location the caller asked for, in their words, even one you don\'t know; "-" if they named none.',
+)
 @func_latency_control(
     delay_before_responses_start=0,
     silence_after_each_response=7,
@@ -42,11 +47,14 @@ def handle_check_availability(
     party_size: int,
     selected_table_type: str,
     selected_experience_ids: str,
+    restaurant: str,
 ):
     _prepare_booking_context(conv)
     # A fresh lookup cannot reuse the prior hold or its write proposal.
     conv.state.res_token = None
     conv.state.restaurant_write_proposal = None
+    if not_checked := ask_for_site(conv, restaurant):
+        return not_checked
     result = _check_availability(
         conv, date, time, party_size, selected_table_type, selected_experience_ids
     )

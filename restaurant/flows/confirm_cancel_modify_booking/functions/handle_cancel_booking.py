@@ -5,6 +5,7 @@ from functions.confirm_cancel_modify_utils import (
     resolve_booking,
     transfer_if_booking_locked,
 )
+from functions.cross_sell_utils import leave_booking
 from functions.result_helpers import unwrap_tool_result
 from functions.write_confirmation_utils import confirmation_gate, declined_line
 
@@ -58,4 +59,7 @@ def handle_cancel_booking(
         # succeeded — every other outcome is "error" or "transfer".
         if result.get("type") in {"normal", "transfer"}:
             conv.exit_flow()
+        # Done with a booking found at a sister site: back to the restaurant the caller rang.
+        if result.get("type") == "normal":
+            leave_booking(conv)
     return unwrap_tool_result(result)

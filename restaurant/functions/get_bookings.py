@@ -15,6 +15,11 @@ from functions.confirm_cancel_modify_utils import (
     record_intent,
     transfer_if_booking_locked,
 )
+from functions.cross_sell_utils import (
+    find_bookings_at_other_sites,
+    leave_booking,
+    site_display_name,
+)
 from functions.phone_confirmation_utils import _number
 from functions.result_helpers import (
     create_error_result,
@@ -40,6 +45,9 @@ def _get_bookings(conv, intent):
             'intent must be "confirm", "cancel", or "modify". Ask the user what they want to do with their booking, then call handle_get_bookings again.'
         )
 
+    # Each lookup starts at the restaurant the caller rang, or the site just booked on this call.
+    if conv.state.get("bookings") or not conv.state.get("booking"):
+        leave_booking(conv)
     conv.state.cca_intent = intent
     # A fresh lookup cannot reuse a question asked before it.
     conv.state.restaurant_write_proposal = None
@@ -71,13 +79,41 @@ def _get_bookings(conv, intent):
         )
     used_caller_number = conv.state.get("used_caller_number_for_lookup", False)
 
-    bookings = _lookup_bookings(
-        conv,
-        phone_number=str(conv.state.phone_number),
-        country_code=str(conv.state.country_code),
-    )
+    def look_up():
+        return _lookup_bookings(
+            conv,
+            phone_number=str(conv.state.phone_number),
+            country_code=str(conv.state.country_code),
+        )
+
+    def look_up_upcoming():
+        found = look_up()
+        return found and {
+            k: v for k, v in found.items() if not is_booking_in_past(conv, v)
+        }
+
+    bookings = look_up()
     if bookings is None:
         return create_transfer_result(transfer_call(conv, "lookup_booking_api_fail"))
+
+    where = ""
+    if all(is_booking_in_past(conv, booking) for booking in bookings.values()):
+        here = conv.variant_name
+        elsewhere = find_bookings_at_other_sites(conv, look_up_upcoming)
+        if elsewhere is None:
+            return create_transfer_result(
+                transfer_call(conv, "lookup_booking_api_fail")
+            )
+        if elsewhere:
+            conv.state.bookings = bookings = elsewhere
+            switched_off = record_intent(conv, intent)
+            if switched_off:
+                return switched_off
+            there = site_display_name(conv, conv.variant_name)
+            where = (
+                f"Found at {there}, not at {site_display_name(conv, here)}: name {there} when "
+                "you mention it.\n"
+            )
 
     if intent in {"modify", "cancel"}:
         filtered = {
@@ -171,11 +207,11 @@ def _get_bookings(conv, intent):
                 "If they only wanted to check it, confirm the details, then ask whether they'd like to change anything about it."
             )
         return create_normal_result(
-            f"You found the user's booking:\n{formatted_bookings}\n\n{next_step}"
+            f"{where}You found the user's booking:\n{formatted_bookings}\n\n{next_step}"
         )
 
     return create_normal_result(
-        f"You found {num_bookings} bookings:\n{formatted_bookings}\n\n"
+        f"{where}You found {num_bookings} bookings:\n{formatted_bookings}\n\n"
         "Read them back briefly and ask which one they mean. Once they pick, use that booking ID "
         "with handle_check_availability, handle_cancel_booking or handle_modify_booking. "
         "Do not guess."

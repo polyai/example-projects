@@ -2,6 +2,7 @@ from datetime import date, datetime, time
 
 from _gen import *  # <AUTO GENERATED>
 from functions.confirm_cancel_modify_utils import format_bookings
+from functions.cross_sell_utils import leave_booking
 from functions.result_helpers import (
     create_error_result,
     create_normal_result,
@@ -50,6 +51,8 @@ def _booking_not_found(conv, booking_date, booking_time):
         return create_normal_result(
             f"This information seems to match these bookings:\n {formatted_bookings}."
         )
+    # What was found at a sister site isn't the caller's: the restaurant they rang takes the call.
+    leave_booking(conv)
     return create_transfer_result(
         transfer_call(
             conv,

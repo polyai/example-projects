@@ -4,13 +4,18 @@ from functions.phone_confirmation_utils import prepare_contact
 from functions.sms_capability import decline, ready, send
 from functions.validate_and_save_phone_number import validate_and_save_phone_number
 
+CARRY_ON = (
+    "carry on where you left off: finish any booking or other task they've started before asking "
+    "if there's anything else."
+)
+
 
 def sms_not_sent(conv: Conversation, why: str):
     """The text can't go out. Say so and carry on: a transfer here would drop a booking in progress."""
     conv.write_metric("SMS_FAILED")
     return (
         f"{why} Tell the user you can't text it, give them the information out loud if you "
-        "have it, then carry on where you left off."
+        f"have it, then {CARRY_ON}"
     )
 
 
@@ -78,7 +83,7 @@ def _send_sms(
     if not is_write_enabled(conv):
         return (
             "This environment cannot send texts. No text was sent; continue helping over the "
-            "phone, then carry on where you left off."
+            f"phone, then {CARRY_ON}"
         )
     if not send(conv, e164_phone_number, sms_id):
         return sms_not_sent(conv, "The text message couldn't be sent.")
@@ -90,8 +95,8 @@ def _send_sms(
     conv.write_metric("SMS_SENT")
 
     if is_repeat_sms:
-        return "Let the user know that another text message has been sent. Then carry on where you left off."
-    return "Let the user know you've just sent the text message, and that it might take a minute to arrive. Then carry on where you left off."
+        return f"Let the user know that another text message has been sent. Then {CARRY_ON}"
+    return f"Let the user know you've just sent the text message, and that it might take a minute to arrive. Then {CARRY_ON}"
 
 
 def number_cant_be_texted(conv: Conversation, sms_id: str, why: str):

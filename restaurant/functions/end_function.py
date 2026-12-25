@@ -33,6 +33,6 @@ def end_function(conv: Conversation):
             break
 
     # Cross-sell summary metrics
-    if conv.state.get("cross_sell_original_variant"):
-        checked = conv.state.get("cross_sell_checked_sites") or []
+    checked = conv.state.get("cross_sell_checked_sites") or []
+    if conv.state.get("cross_sell_original_variant") and checked:
         conv.write_metric("CROSS_SELL_SITES_CHECKED", len(checked))

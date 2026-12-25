@@ -1,4 +1,5 @@
 from _gen import *  # <AUTO GENERATED>
+from functions.cross_sell_utils import set_other_sites_line
 from functions.handoff_utterances import get_handoff_prompt
 from functions.mock_api_service import (
     SCENARIO_MENU,
@@ -62,6 +63,7 @@ def set_test_scenario(conv: Conversation, flow: Flow, scenario_number: int):
 
     _, scenario_data = apply_test_scenario(conv, scenario_number)
     set_max_bookable_party_size(conv)
+    set_other_sites_line(conv)
 
     # Exit the test_mode flow and let user proceed with their request
     conv.exit_flow()

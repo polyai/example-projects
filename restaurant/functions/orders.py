@@ -27,7 +27,7 @@ import re
 import functions.task_confirmation as confirm
 from _gen import *  # <AUTO GENERATED>
 from functions import menu, sms_capability, takeout_client
-from functions.booking_service import HoursType
+from functions.booking_service import BookingService, HoursType
 from functions.config_utils import (
     get_catering_items,
     get_current_time,
@@ -36,7 +36,7 @@ from functions.config_utils import (
     get_order_lead_minutes,
     parse_opening_hours,
 )
-from functions.get_opening_hours import _intervals_on, _say_time
+from functions.get_opening_hours import _intervals_on, _last_night_closes, _say_time
 from functions.phone_confirmation_utils import _number, _spoken
 from functions.util_functions import site_country, validate_phone_number
 
@@ -181,14 +181,10 @@ def shifts_on(conv, day: dt.date) -> list[tuple[int, int]] | None:
     intervals = _intervals_on(_hours(conv), day)
     if intervals is None:
         return None
-    shifts = []
-    for i in intervals:
-        if i.get("from_previous_day"):
-            continue
-        start = i["open"].hour * 60 + i["open"].minute
-        end = i["close"].hour * 60 + i["close"].minute
-        shifts.append((start, end if end > start else DAY_MINUTES))
-    return shifts
+    return [
+        (start, min(end, DAY_MINUTES))
+        for start, end in BookingService._minute_ranges(intervals)
+    ]
 
 
 def order_shifts(conv, day: dt.date) -> list[tuple[int, int]]:
@@ -207,6 +203,9 @@ def say_open_now(conv) -> str:
     closes = [c for o, c in shifts if o <= minute < c]
     if closes:
         return f"We're open now until {say_minutes(max(closes))}."
+    last_night = _last_night_closes(_hours(conv), moment)
+    if last_night:
+        return f"We're open now until {_say_time(max(last_night))}."
     for offset in range(8):
         day = moment.date() + dt.timedelta(days=offset)
         starts = [o for o, _c in shifts_on(conv, day) or [] if offset or o > minute]

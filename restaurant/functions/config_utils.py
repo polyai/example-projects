@@ -331,6 +331,12 @@ def parse_opening_hours(conv: Conversation, hours_type: "HoursType"):
                 return opening_hours
             opening_hours_raw = parsed
         else:
+            # Read as open all day, but some sites write it to mean closed.
+            if any(not any(map(int, times)) for times in _TIME_RANGE.findall(stripped)):
+                conv.log.warning(
+                    "Hours of 00:00-00:00: write 00:00-24:00 for open all day, or closed",
+                    hours_type=hours_type.value,
+                )
             try:
                 return _parse_enterprise_hours(stripped, hours_type.value)
             except (ValueError, IndexError) as exc:
@@ -768,18 +774,6 @@ def get_sister_sites(conv: Conversation) -> list:
         return _sister_site_entries(stripped.splitlines())
 
     return []
-
-
-def get_available_sister_sites(conv: Conversation) -> list:
-    """Get sister sites not yet checked in this conversation."""
-    all_sites = get_sister_sites(conv)
-    checked = conv.state.get("cross_sell_checked_sites") or []
-    current = conv.variant_name
-    return [
-        s
-        for s in all_sites
-        if s.get("variant_name") not in checked and s.get("variant_name") != current
-    ]
 
 
 _LANGUAGE_CODE = re.compile(r"[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,8})*")

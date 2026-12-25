@@ -455,6 +455,8 @@ class BookingService(ABC):
         2. If an interval closes at 23:59 and the next day has a from_previous_day
            interval starting at 00:00, extends the close time to show the full span
            (e.g. Saturday 10:00-23:59 becomes 10:00-02:00 using Sunday's continuation).
+           ends_next_day tells an opening of over a day (00:00 to 2am the next day) from
+           one that ends at 2am the same day.
         """
         if not intervals:
             return intervals
@@ -474,7 +476,7 @@ class BookingService(ABC):
             )
             if continuation:
                 current_day = [
-                    {**i, "close": continuation["close"]}
+                    {**i, "close": continuation["close"], "ends_next_day": True}
                     if i["close"] == dt.time(23, 59)
                     else i
                     for i in current_day
@@ -543,16 +545,32 @@ class BookingService(ABC):
         return "; ".join(opening_hours_llm_format)
 
     @staticmethod
-    def _lookup_special_or_regular_intervals(
-        opening_hours: dict, date_full: str, date_no_year: str, day_of_week: str
-    ):
-        """Resolve intervals by precedence, honoring an explicit `[]` (closed) override."""
+    def _lookup_special_or_regular_intervals(opening_hours: dict, day: dt.date):
+        """The openings that start on this date: its dated entry (YYYY-MM-DD), else its recurrent
+        one (MM-DD), else its weekday. An explicit `[]` (closed) is an override too; None when
+        the day isn't listed.
+
+        One that runs past midnight closes before it opens (18:00-02:00), also in the JSON
+        format, which writes 18:00-23:59 and the rest as the next day's from_previous_day
+        interval. A special date without that interval keeps the weekly one, unless the night
+        before is special too.
+        """
         if not isinstance(opening_hours, dict):
             return None
-        for key in (date_full, date_no_year, day_of_week):
-            if key in opening_hours:
-                return opening_hours[key]
-        return None
+
+        def entry(date):
+            for key in (date.strftime("%Y-%m-%d"), date.strftime("%m-%d")):
+                if key in opening_hours:
+                    return opening_hours[key], True
+            return opening_hours.get(date.strftime("%A").lower()), False
+
+        intervals, is_special = entry(day)
+        next_day = day + dt.timedelta(days=1)
+        following, next_is_special = entry(next_day)
+        if next_is_special and not is_special:
+            weekly = opening_hours.get(next_day.strftime("%A").lower()) or []
+            following = [*following, *weekly]
+        return BookingService._resolve_display_intervals(intervals, following)
 
     def get_opening_intervals(
         self,
@@ -567,27 +585,11 @@ class BookingService(ABC):
 
         opening_hours = getattr(cfg, hours_type.value)
 
-        day_of_week = requested_datetime.strftime("%A").lower()
-        date_full = requested_datetime.strftime("%Y-%m-%d")
-        date_no_year = requested_datetime.strftime("%m-%d")
-
-        # if there is a key with MM-DD, that means it is recurrent, otherwise it is not (if given in format YYYY-MM-DD)
-
-        # An empty list is a valid override meaning "closed all day", so this
-        # must not use `or` chaining - that treats [] as falsy and falls through.
         intervals = self._lookup_special_or_regular_intervals(
-            opening_hours, date_full, date_no_year, day_of_week
+            opening_hours, requested_datetime
         )
 
         if llm_friendly_format:
-            next_day = requested_datetime + dt.timedelta(days=1)
-            next_dow = next_day.strftime("%A").lower()
-            next_full = next_day.strftime("%Y-%m-%d")
-            next_no_year = next_day.strftime("%m-%d")
-            next_intervals = self._lookup_special_or_regular_intervals(
-                opening_hours, next_full, next_no_year, next_dow
-            )
-            intervals = self._resolve_display_intervals(intervals, next_intervals)
             return self.format_opening_intervals_for_llm(intervals)
         return intervals
 
@@ -644,37 +646,27 @@ class BookingService(ABC):
 
         return opening_intervals
 
-    @staticmethod
-    def _time_in_intervals(intervals: list[dict], requested_time: dt.time) -> bool:
-        """Whether the time falls inside any open/close interval, ends included."""
-        for interval in intervals:
-            open_time = interval["open"]
-            close_time = interval["close"]
-
-            if open_time <= close_time:
-                if open_time <= requested_time <= close_time:
-                    return True
-            # An interval that spans midnight (e.g. 22:00-02:00) covers from open_time up
-            # to midnight and from midnight up to close_time.
-            elif requested_time >= open_time or requested_time <= close_time:
-                return True
-        return False
+    def open_from_night_before(
+        self, restaurant_id: str, requested_datetime: dt.datetime
+    ) -> bool:
+        """Whether the opening that started the day before is still running at the requested
+        time, its close included."""
+        night_before = self.get_opening_intervals(
+            restaurant_id,
+            requested_datetime - dt.timedelta(days=1),
+            HoursType.OPENING_HOURS,
+        )
+        minute = requested_datetime.hour * 60 + requested_datetime.minute
+        return any(
+            minute <= end - DAY_MINUTES for _, end in self._minute_ranges(night_before)
+        )
 
     def is_restaurant_closed(
         self, restaurant_id: str, requested_datetime: dt.datetime
     ) -> bool:
-        opening_intervals = self.get_opening_intervals(
-            restaurant_id, requested_datetime, HoursType.OPENING_HOURS
+        return self.is_closed_for_window(
+            restaurant_id, requested_datetime, dt.timedelta(0)
         )
-
-        if opening_intervals is None:
-            # Missing operational hours are unknown, not a closure. The live
-            # availability operation remains authoritative for reservation slots.
-            return False
-        if not opening_intervals:
-            return True
-
-        return not self._time_in_intervals(opening_intervals, requested_datetime.time())
 
     def is_closed_for_window(
         self,
@@ -682,33 +674,27 @@ class BookingService(ABC):
         window_datetime: dt.datetime,
         window_span: dt.timedelta,
     ) -> bool:
-        """True when no opening interval touches window_datetime +/- window_span.
-
-        The window is kept when the day has no opening hours, or when that day or the day
-        before runs past midnight, so only a window wholly before or after hours is ruled out.
+        """True when no opening touches window_datetime +/- window_span on that day: neither
+        its own hours nor the end of the night before, their closes included. A day with no
+        hours listed is unknown, not closed: the live availability check decides.
         """
-        intervals = self.get_opening_intervals(
-            restaurant_id, window_datetime, HoursType.OPENING_HOURS
+        intervals, day_before = (
+            self.get_opening_intervals(restaurant_id, day, HoursType.OPENING_HOURS)
+            for day in (window_datetime, window_datetime - dt.timedelta(days=1))
         )
-        day_before = self.get_opening_intervals(
-            restaurant_id,
-            window_datetime - dt.timedelta(days=1),
-            HoursType.OPENING_HOURS,
-        )
-        if not intervals or any(
-            i["open"] > i["close"] for i in [*intervals, *(day_before or [])]
-        ):
+        if intervals is None:
             return False
-        day = window_datetime.date()
-        for interval in intervals:
-            opens = dt.datetime.combine(day, interval["open"])
-            closes = dt.datetime.combine(day, interval["close"])
-            if (
-                opens <= window_datetime + window_span
-                and closes >= window_datetime - window_span
-            ):
-                return False
-        return True
+        open_minutes = self._minute_ranges(intervals) + [
+            (0, end - DAY_MINUTES)
+            for _start, end in self._minute_ranges(day_before)
+            if end >= DAY_MINUTES
+        ]
+        minute = window_datetime.hour * 60 + window_datetime.minute
+        span = window_span // dt.timedelta(minutes=1)
+        return not any(
+            start <= minute + span and end >= minute - span
+            for start, end in open_minutes
+        )
 
     def is_staff_unavailable(
         self, restaurant_id: str, requested_datetime: dt.datetime
@@ -755,10 +741,10 @@ class BookingService(ABC):
         for interval in intervals or []:
             start = interval["open"].hour * 60 + interval["open"].minute
             end = interval["close"].hour * 60 + interval["close"].minute
-            if interval["close"] == dt.time(23, 59):
-                end = DAY_MINUTES
-            elif end <= start:
+            if interval.get("ends_next_day") or end <= start:
                 end += DAY_MINUTES
+            elif interval["close"] == dt.time(23, 59):
+                end = DAY_MINUTES
             ranges.append((start, end))
         return ranges
 
@@ -791,7 +777,13 @@ class BookingService(ABC):
             return f"{hour_12}{period}"
 
         parts = []
-        for interval in self._merge_midnight_spanning_intervals(staff_intervals):
+        intervals = self._merge_midnight_spanning_intervals(staff_intervals)
+        for interval, (start, end) in zip(
+            intervals, self._minute_ranges(intervals), strict=True
+        ):
+            if start == 0 and end >= DAY_MINUTES:
+                parts.append("all day")
+                continue
             open_str = _format_time(interval["open"])
             close_str = _format_time(interval["close"])
             parts.append(f"{open_str} to {close_str}")
@@ -1318,11 +1310,10 @@ class OpenTableBookingService(BookingService):
         around that time and through the rest of its day. Shut all day, it stays closed,
         and so does a day whose only hours are the night before running past midnight.
         """
-        intervals = self.get_opening_intervals(
-            request.restaurant_id, request.start_datetime, HoursType.OPENING_HOURS
-        )
-        return any(
-            not interval.get("from_previous_day") for interval in intervals or []
+        return bool(
+            self.get_opening_intervals(
+                request.restaurant_id, request.start_datetime, HoursType.OPENING_HOURS
+            )
         )
 
     def _check_availability_within_window(

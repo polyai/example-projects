@@ -3,7 +3,7 @@ from functions.guest_search import clear_guest_identity
 from functions.phone_confirmation_utils import trusted_contact
 from functions.provider_utils import (
     ProviderConfigurationError,
-    resolve_conversation_provider,
+    booking_phase_scope,
     set_formatted_experiences,
 )
 
@@ -55,21 +55,11 @@ def _prepare_booking_context(conv):
     reset = False
     previous = conv.state.get("restaurant_booking_phase_scope")
     try:
-        decision = resolve_conversation_provider(conv)
+        scope = booking_phase_scope(conv)
     except ProviderConfigurationError:
         _clear_booking_context(conv)
         conv.state.restaurant_booking_phase_scope = None
         return "invalid"
-    # This is an equality witness for navigation, never permission to read or write.
-    # Include environment and selected name even for blank-RID demonstration mode.
-    scope = {
-        "account": conv.account_id,
-        "project": conv.project_id,
-        "call": conv.id,
-        "variant": conv.variant_name,
-        "environment": conv.env,
-        "provider": repr(decision),
-    }
     carried = any(
         conv.state.get(key)
         for key in (
@@ -115,6 +105,7 @@ def _advance_booking_phase(conv, flow):
     else:
         step = "Review Booking"
         flow.goto_step("Review Booking")
+    conv.state.held_slot_dropped = None
     if step == "Choose Booking Slot":
         return (
             "Continue in Choose Booking Slot: no slot is held yet. Call handle_select_booking_slot "

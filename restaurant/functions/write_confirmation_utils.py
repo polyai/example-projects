@@ -320,7 +320,10 @@ def _proposal_line(conv, action, details, state):
                 seating = _spoken_seating(selection.get("table_type"))
                 if seating:
                     what += f", keeping the {seating} table"
-            if selection and selection.get("policy") is not None:
+            policy = selection.get("policy") if selection else None
+            if policy is not None and policy.get("type") == "Hold":
+                notice = "That time has the same card hold as your reservation. "
+            elif policy is not None:
                 notice = "No payment is needed for that time. "
             if notes and notes != "KEEP":
                 what += f", with the special request: {notes}"

@@ -13,15 +13,25 @@ from functions.make_booking_utils import format_availability_for_llm
 @func_description(
     "Record refusal of disclosed payment; retain for alternatives. Never authorizes booking or transfer."
 )
+@func_latency_control(
+    delay_before_responses_start=1,
+    silence_after_each_response=5,
+    delay_responses=[
+        ("$delay_control_availability_1", 4),
+        ("$delay_control_availability_2", 3),
+        ("$delay_control_availability_3", 3),
+    ],
+)
 def payment_requirement_refused(conv: Conversation, flow: Flow):
     conv.state.caller_refused_payment = True
-    conv.state.payment_refusal_source = {"location": conv.variant_name}
+    site = conv.state.get("cross_sell_offered_site") or conv.variant_name
+    conv.state.payment_refusal_source = {"location": site}
     conv.state.res_token = None
     conv.state.restaurant_write_proposal = None
     free_options = _free_standard_options(conv)
     if free_options:
         return free_options
-    result = alternative_rejected(conv, flow, f"payment at {conv.variant_name}")
+    result = alternative_rejected(conv, flow, f"payment at {site}")
     payment_note = "The selected option requires a payment or card condition the caller declined. No booking has been made; do not imply that a payment-required option is free. "
     if conv.state.get("alternatives_declined_utterance"):
         # Nothing else on this date: the other-day question names the payment instead.
