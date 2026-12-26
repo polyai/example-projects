@@ -111,6 +111,11 @@ def _advance_booking_phase(conv, flow):
             "Continue in Choose Booking Slot: no slot is held yet. Call handle_select_booking_slot "
             "for the caller's chosen slot before asking for a name or number. No booking made."
         )
+    if step == "Make Booking":
+        return (
+            "Continue in Make Booking: no table is checked yet. Call handle_check_availability now "
+            "with the details you have; don't call route_booking_phase again first. No booking made."
+        )
     return f"Continue in {step}; use known details. No booking made."
 
 

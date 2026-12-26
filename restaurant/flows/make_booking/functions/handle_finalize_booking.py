@@ -1,6 +1,8 @@
 from _gen import *  # <AUTO GENERATED>
+from flows.make_booking.functions.collect_phone_number import collect_phone_number
 from functions.finalize_booking import _finalize_booking
 from functions.make_booking_utils import apply_late_dining_area
+from functions.phone_confirmation_utils import differs_from_saved_contact
 from functions.result_helpers import unwrap_tool_result
 from functions.write_confirmation_utils import confirmation_gate, confirmed
 
@@ -26,6 +28,10 @@ from functions.write_confirmation_utils import confirmation_gate, confirmed
     "selected_dining_area",
     'The part of the restaurant the caller asked to sit in at any point in the conversation, in their words (e.g. "dining room", "lounge", "patio"), or "-" if they did not ask for one. Only an area the caller named, or agreed to when you offered it: a quality like "quiet", "by the window" or "a booth" is a booking note, not an area. Never swap in a different area they have not agreed to: if theirs has no table, this tool says so.',
 )
+@func_parameter(
+    "phone_number",
+    'The contact number for this booking as the caller last gave or corrected it, as digits; "-" if they gave none.',
+)
 @func_latency_control(
     delay_before_responses_start=0,
     silence_after_each_response=2,
@@ -44,7 +50,14 @@ def handle_finalize_booking(
     caller_confirmed: bool,
     caller_declined: bool,
     selected_dining_area: str,
+    phone_number: str,
 ):
+    if differs_from_saved_contact(conv, phone_number):
+        # A number corrected after it was saved is read back and saved before anything is booked,
+        # and the booking question is asked again.
+        conv.state.restaurant_write_proposal = None
+        flow.goto_step("Collect Booking Contact")
+        return collect_phone_number(conv, flow, phone_number, False, False)
     # A dining area asked for after the slot was held: hold it there before the readback, so
     # the caller confirms the new hold. A new token needs a new readback.
     if late_area := apply_late_dining_area(conv, selected_dining_area):

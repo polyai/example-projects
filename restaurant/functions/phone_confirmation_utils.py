@@ -76,6 +76,19 @@ def _selected(conv):
     return _number(conv, f"+{country}{national}") if country and national else None
 
 
+def differs_from_saved_contact(conv, phone_number):
+    """Whether the caller's latest number is not the one saved. Without digits, or with nothing
+    saved yet, there is nothing to compare."""
+    digits = re.sub(r"\D", "", str(phone_number)).lstrip("0")
+    saved = _selected(conv)
+    if not digits or not saved:
+        return False
+    if _phone_digits(str(phone_number)).startswith("+"):
+        return _number(conv, str(phone_number)) != saved
+    # A national number has no country code to compare.
+    return not saved.endswith(digits)
+
+
 PHONE_RETRY_LIMIT = 3
 
 
