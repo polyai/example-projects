@@ -1,4 +1,5 @@
 from _gen import *  # <AUTO GENERATED>
+from functions.confirm_conversation_language import LANGUAGE_METRIC_LABELS
 from functions.guest_search import get_recognised_guest_greeting
 from functions.language_utils import language_entry, set_language_rules
 from functions.start_function import IVR_LANGUAGE_NAMES
@@ -13,7 +14,13 @@ def exit_first_turn_flow(conv: Conversation, flow: Flow):
         IVR_LANGUAGE_NAMES, default_lang, "IVR language name"
     )
     conv.set_language(default_lang)
-    conv.write_metric("CHOSEN_LANGUAGE", value=default_lang, write_once=True)
+    conv.write_metric(
+        "CHOSEN_LANGUAGE",
+        value=language_entry(
+            LANGUAGE_METRIC_LABELS, default_lang, "language metric label"
+        ),
+        write_once=True,
+    )
 
     set_language_rules(conv)
     sync_delay_control_vars(conv)

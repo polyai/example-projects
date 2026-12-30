@@ -779,11 +779,15 @@ def get_sister_sites(conv: Conversation) -> list:
 _LANGUAGE_CODE = re.compile(r"[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,8})*")
 
 
+class SiteLanguagesError(ValueError):
+    """The site's supported_languages attribute isn't a list of language codes."""
+
+
 def get_supported_languages(conv: Conversation) -> list:
     """Get supported_languages list from the variant attribute: a JSON array
     ('["en-GB", "da-DK"]'), comma-separated or one code per line.
-    Returns [conv.language] if empty or missing; raises ValueError for any other
-    value that isn't a list of language codes."""
+    Returns [conv.language] if empty or missing; raises SiteLanguagesError for any
+    other value that isn't a list of language codes."""
     raw = conv.variant.supported_languages
     if raw is None or (isinstance(raw, str) and not raw.strip()):
         default_lang = conv.language
@@ -803,7 +807,7 @@ def get_supported_languages(conv: Conversation) -> list:
             items = None
     langs = [str(item).strip() for item in items or [] if str(item).strip()]
     if not langs or not all(_LANGUAGE_CODE.fullmatch(lang) for lang in langs):
-        raise ValueError(
+        raise SiteLanguagesError(
             f"supported_languages of variant {conv.variant_name!r} is not a list of language "
             f"codes: {raw!r}"
         )

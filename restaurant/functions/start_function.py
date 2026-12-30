@@ -5,6 +5,7 @@ from _gen import *  # <AUTO GENERATED>
 from functions.booking_service import GetActiveExperiencesRequest, get_booking_service
 from functions.config_utils import (
     DEFAULT_MAX_PARTY_SIZE,
+    SiteLanguagesError,
     SiteTimezoneError,
     _string_to_bool,
     get_address_line,
@@ -367,7 +368,7 @@ SITE_CONFIG_NO_TRANSFER_LINE = (
 def start_function(conv: Conversation):
     try:
         return _start_call(conv)
-    except (SiteTimezoneError, MissingLanguageEntry) as e:
+    except (SiteTimezoneError, SiteLanguagesError, MissingLanguageEntry) as e:
         return _site_config_failure(conv, e)
 
 

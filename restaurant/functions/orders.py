@@ -38,7 +38,7 @@ from functions.config_utils import (
 )
 from functions.get_opening_hours import _intervals_on, _last_night_closes, _say_time
 from functions.phone_confirmation_utils import _number, _spoken
-from functions.util_functions import site_country, validate_phone_number
+from functions.util_functions import read_phone_number
 
 FIRST_PICKUP_AFTER_OPEN = 15  # the oven needs a quarter of an hour after opening
 STEP_MINUTES = 5
@@ -55,7 +55,6 @@ PAYMENT_LINK_TEMPLATE = "payment_link"
 DEFAULT_ORDER_SHIFTS = [(11 * 60, 23 * 60)]
 DAY_MINUTES = 24 * 60
 _BLANKS = ("", "na", "n/a", "none", "-", "null", "unknown")
-_HOME_CODES = {"US": "1", "CA": "1", "GB": "44", "IE": "353", "AU": "61"}
 NOT_A_DATE = (
     "The date must be YYYY-MM-DD. Work it out from the upcoming dates you were given; if what "
     "the caller said could be more than one day, ask them which, then call again."
@@ -121,20 +120,12 @@ def save(conv, o: dict) -> None:
 # --- Phone numbers ---------------------------------------------------------------
 
 
-def say_phone(conv, e164: str) -> str:
-    """A number digit by digit, without the country code when it's the business's own."""
-    spoken = _spoken(e164)
-    home = _HOME_CODES.get(site_country(conv), "")
-    if home and e164.startswith("+" + home) and spoken.startswith("country code"):
-        spoken = spoken.split(", ", 1)[1]
-    return spoken
-
-
 def read_phone(conv, value) -> str:
     """A number the caller gave, as E.164, once the platform's phone validator accepts it;
-    '' if it isn't a full number or the validator can't be reached."""
+    '' if it isn't a full number or the validator can't be reached. The order and message tools
+    read every number back (_spoken), so one read_phone_number says to read back is kept."""
     try:
-        response = validate_phone_number(conv, re.sub(r"[,.]", "", str(value or "")))
+        response, _ = read_phone_number(conv, re.sub(r"[,.]", "", str(value or "")))
     except Exception as error:
         conv.log.warning("Phone validator unavailable", error_type=type(error).__name__)
         return ""
@@ -153,7 +144,7 @@ def caller_id(conv) -> str:
 
 def set_phone(conv, o: dict, e164: str, from_caller_id: bool) -> None:
     o["phone"], o["phone_from_caller_id"] = e164, from_caller_id
-    o["phone_said"] = "" if from_caller_id else say_phone(conv, e164)
+    o["phone_said"] = "" if from_caller_id else _spoken(conv, e164)
 
 
 # --- Hours and the clock -------------------------------------------------------------

@@ -795,6 +795,7 @@ def format_availability_for_llm(
     availability_data,
     requested_datetime: dt.datetime,
     conv: Conversation | None = None,
+    standard_only: bool = False,
 ) -> str:
     """Format structured availability data into a natural, LLM-readable format.
 
@@ -804,6 +805,8 @@ def format_availability_for_llm(
     3. Only experiences at exact time, standard at alternatives
     4. Only standard available, no experiences
     5. Only experiences available, no standard
+
+    standard_only leaves out the experiences the last check found.
     """
     if not availability_data:
         return "No availability found for the requested date."
@@ -871,7 +874,11 @@ def format_availability_for_llm(
         )
 
     # Get experience availability data if present
-    exp_data = conv.state.get("experience_availability") if conv else None
+    exp_data = (
+        conv.state.get("experience_availability")
+        if conv and not standard_only
+        else None
+    )
     experiences_enabled = exp_data is not None
 
     if exp_data:

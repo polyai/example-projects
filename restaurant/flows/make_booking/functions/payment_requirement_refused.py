@@ -7,7 +7,12 @@ from flows.make_booking.functions.alternative_rejected import (
     declined_line,
 )
 from functions.booking_service import CheckAvailabilityPayload
-from functions.make_booking_utils import format_availability_for_llm
+from functions.cross_sell_utils import site_display_name
+from functions.make_booking_utils import (
+    _matches_slot_key,
+    format_availability_for_llm,
+    get_cancellation_policy_from_availability,
+)
 
 
 @func_description(
@@ -28,9 +33,9 @@ def payment_requirement_refused(conv: Conversation, flow: Flow):
     conv.state.payment_refusal_source = {"location": site}
     conv.state.res_token = None
     conv.state.restaurant_write_proposal = None
-    free_options = _free_standard_options(conv)
-    if free_options:
-        return free_options
+    options = _options_without_payment(conv)
+    if options:
+        return options
     result = alternative_rejected(conv, flow, f"payment at {site}")
     payment_note = "The selected option requires a payment or card condition the caller declined. No booking has been made; do not imply that a payment-required option is free. "
     if conv.state.get("alternatives_declined_utterance"):
@@ -43,20 +48,31 @@ def payment_requirement_refused(conv: Conversation, flow: Flow):
     return payment_note + result
 
 
-def _free_standard_options(conv):
+def _options_without_payment(conv):
+    """The ordinary tables already found here that list no payment terms, or None.
+
+    OpenTable sends no terms at all for most tables that need no payment, so those times are
+    offered, but never described as free.
+    """
     data = conv.state.get("availability_data")
     if not isinstance(data, CheckAvailabilityPayload):
         return None
 
-    def free(availability):
+    def without_payment(availability):
         policy = availability.cancellation_policies.get("default")
-        if not policy or policy.type != "None":
+        if get_cancellation_policy_from_availability(availability):
             return None
-        areas = {
-            name: {"default": choices["default"]}
-            for name, choices in availability.dining_area_to_table_types.items()
-            if choices.get("default")
-        }
+        if policy is None and availability.type != "Standard":
+            return None
+        areas = {}
+        for area_id, choices in availability.dining_area_to_table_types.items():
+            standard = {
+                key: tables
+                for key, tables in choices.items()
+                if _matches_slot_key(key, None)
+            }
+            if any(standard.values()):
+                areas[area_id] = standard
         if not areas:
             return None
         return availability.model_copy(
@@ -64,19 +80,25 @@ def _free_standard_options(conv):
             update={
                 "type": "Standard",
                 "experience_ids": set(),
-                "cancellation_policies": {"default": policy},
+                "cancellation_policies": {"default": policy} if policy else {},
                 "dining_area_to_table_types": areas,
             },
         )
 
-    exact = free(data.exact_availability) if data.exact_availability else None
+    exact = (
+        without_payment(data.exact_availability) if data.exact_availability else None
+    )
 
     def options(values):
         return {
             when: clean
             for when, values in values.items()
             if (
-                clean := [item for value in values if (item := free(value)) is not None]
+                clean := [
+                    item
+                    for value in values
+                    if (item := without_payment(value)) is not None
+                ]
             )
         }
 
@@ -85,21 +107,38 @@ def _free_standard_options(conv):
     if not exact and not closest and not other:
         return None
     try:
-        requested = dt.datetime.fromisoformat(
-            conv.state.get("datetime_str") or conv.state.get("requested_datetime")
-        )
+        # The time these results were checked for: datetime_str is the slot just refused.
+        requested = dt.datetime.fromisoformat(conv.state.get("requested_datetime"))
     except (TypeError, ValueError):
         return None
+    if not exact:
+        # After a check for an experience, a table at that time is filed with the other times.
+        exact = next(iter(closest.get(requested, []) + other.get(requested, [])), None)
     filtered = CheckAvailabilityPayload(
         exact_availability=exact,
         closest_availabilities=closest,
         other_availabilities=other,
         closest_available_times=sorted(set(closest) | set(other)),
     )
-    summary = format_availability_for_llm(filtered, requested, conv)
+    summary = format_availability_for_llm(filtered, requested, conv, standard_only=True)
+    found = [exact] if exact else []
+    found += [item for items in (*closest.values(), *other.values()) for item in items]
+    if all(item.cancellation_policies for item in found):
+        terms = "their returned policies require no deposit or card details. "
+    else:
+        terms = (
+            "none of them lists a deposit or card requirement. Say so only if the caller asks, "
+            "without promising there's nothing to pay. "
+        )
+    offered_site = conv.state.get("cross_sell_offered_site")
+    place = (
+        site_display_name(conv, offered_site)
+        if offered_site
+        else "the current restaurant"
+    )
     return (
         "The caller declined the payment requirement. Before checking another restaurant, offer only these "
-        "standard-table options at the current restaurant: their returned policies require no deposit or card details. "
+        f"standard-table options at {place}: {terms}"
         "The caller must choose an option before the usual fresh slot check and exact booking proposal; no booking is made.\n"
         + summary
     )

@@ -129,12 +129,11 @@ def _check_availability(
         return over_max_party_result(conv, party_size_int, max_party)
 
     is_amend = conv.state.get("cca_intent") == "modify"
-    if not is_amend and not conv.state.get("booking_initiated_written"):
+    if not is_amend:
         if conv.state.get("had_successful_booking"):
             write_booking_metric(conv, "BOOKING_INITIATED_MULTIPLE", None, True)
         else:
             write_booking_metric(conv, "BOOKING_INITIATED", None, True)
-        conv.state.booking_initiated_written = True
 
     datetime_obj, error = parse_date_time(date, time)
     if error:
@@ -509,7 +508,7 @@ def over_max_party_handoff(conv):
 def large_party_inquiry_result(conv, party_size_int, max_party):
     """A new table over the site's limit, at a site that takes event inquiries."""
     conv.write_metric("LARGE_PARTY_COVERS", party_size_int)
-    conv.write_metric("LARGE_PARTY_INQUIRY_INITIATED")
+    conv.write_metric("LARGE_PARTY_INQUIRY_INITIATED", write_once=True)
     return create_normal_result(
         f"Party size {party_size_int} is more than you can book directly. Tell the caller "
         f"the largest party you can book is {max_party}. This is an event INQUIRY, not a booking. "
@@ -801,7 +800,7 @@ def _experience_policy(policies, experience_id):
     return policies.get(str(experience_id)) or policies.get("default")
 
 
-def _experience_selection(entries, experience_id, refuse_payment):
+def _experience_selection(entries, experience_id):
     """Select the booking's own experience at a time, whatever its seating.
 
     The PUT names the experience and no table type, so the booking keeps its experience and
@@ -822,8 +821,6 @@ def _experience_selection(entries, experience_id, refuse_payment):
         policy = _experience_policy(
             slot.get("cancellation_policies") or {}, experience_id
         )
-        if refuse_payment is True and policy is None:
-            continue
         selection = {
             "table_type": None,
             "experience_id": experience_id,
@@ -908,7 +905,7 @@ def _booking_card_hold(conv, booking_service, request, payload, booking):
     return around[0]
 
 
-def _modify_selection(entries, booking, refuse_payment):
+def _modify_selection(entries, booking):
     """Select an ordinary slot matching retained seating, without inventing terms.
 
     A time with payment terms is selected too, so the change is made or refused on them
@@ -920,7 +917,7 @@ def _modify_selection(entries, booking, refuse_payment):
             experience_id = int(_whole(booking["experience_id"]))
         except (TypeError, ValueError):
             return None
-        return _experience_selection(entries, experience_id, refuse_payment)
+        return _experience_selection(entries, experience_id)
     table = _modify_seating(booking)
     if table not in valid_table_types:
         return None
@@ -937,8 +934,6 @@ def _modify_selection(entries, booking, refuse_payment):
         policy = policies.get("default")
         if policy is None and any(_matches_slot_key(k, None) for k in policies):
             policy = next(v for k, v in policies.items() if _matches_slot_key(k, None))
-        if refuse_payment is True and policy is None:
-            continue
         selection = {
             "table_type": table,
             "experience_id": None,
@@ -1013,11 +1008,7 @@ def modify_request_context(conv, booking, new_partysize, new_time, new_date, not
         return None, _modify_error(
             "The previous change lookup is stale or belongs to different details. Check the exact change again."
         )
-    selection = _modify_selection(
-        receipt.get("slots", {}).get(when, []),
-        booking,
-        scope["constraints"]["caller_refused_payment"],
-    )
+    selection = _modify_selection(receipt.get("slots", {}).get(when, []), booking)
     if selection is None:
         return None, _modify_error(
             "The latest check didn't offer that exact time with the same seating. Check another time, or use the restaurant team for payment or experience changes."
@@ -1091,9 +1082,7 @@ def consume_and_revalidate_modify(
                 response.data, target["datetime"], target["datetime"]
             )
         ]
-        selected = _modify_selection(
-            entries, booking, before["constraints"]["caller_refused_payment"]
-        )
+        selected = _modify_selection(entries, booking)
         if selected != context["selection"] or _modify_scope(conv, booking) != before:
             raise ValueError("Availability or constraints changed")
     except Exception as e:

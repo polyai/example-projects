@@ -1266,27 +1266,26 @@ class OpenTableBookingService(BookingService):
             return CheckAvailabilityResponse(
                 success=False, error_code=ErrorCode.API_EXCEPTION
             )
-        availabilities_raw = {}
-
-        for available_time in available_times:
-            available_types = set(available_time.get("availabilityType", []))
-
-            experience_ids = set()
-
-            for experience in available_time.get("experiences", {}):
-                experience_ids.add(experience.get("id"))
-
-            availability = Availability(
-                available_types=available_types,
-                experience_ids=experience_ids,
+        try:
+            availabilities_raw = {
+                available_time.get("time"): Availability(
+                    available_types=set(available_time.get("availabilityType", [])),
+                    experience_ids={
+                        experience.get("id")
+                        for experience in available_time.get("experiences", [])
+                    },
+                )
+                for available_time in available_times
+            }
+            # Rejects a slot with no time, too.
+            data = CheckAvailabilityPayload(availabilities_raw=availabilities_raw)
+        except (AttributeError, TypeError, ValueError):
+            self._report_api_error("UpstreamSchemaError")
+            return CheckAvailabilityResponse(
+                success=False, error_code=ErrorCode.API_EXCEPTION
             )
 
-            availabilities_raw[available_time.get("time")] = availability
-
-        result = CheckAvailabilityResponse(
-            success=True,
-            data=CheckAvailabilityPayload(availabilities_raw=availabilities_raw),
-        )
+        result = CheckAvailabilityResponse(success=True, data=data)
 
         self.conv.log.info("Online availability check completed")
 
@@ -1401,6 +1400,7 @@ class OpenTableBookingService(BookingService):
                 success=False, error_code=ErrorCode.API_EXCEPTION
             )
 
+        filtered_times: dict[str, Availability] = {}
         if online_future:
             # Only now: when both calls fail, the in-house failure is the answer
             online_availabilities_response = self._read(online_future)
@@ -1423,6 +1423,35 @@ class OpenTableBookingService(BookingService):
 
         closest_available_times.sort(key=lambda dt: abs(dt - requested_datetime))
 
+        try:
+            return self._sort_slots(
+                request,
+                requested_datetime,
+                slots,
+                filtered_times,
+                dining_area_names_by_id,
+                closest_available_times,
+            )
+        except (AttributeError, KeyError, TypeError, ValueError):
+            self._report_api_error("UpstreamSchemaError")
+            return CheckAvailabilityResponse(
+                success=False, error_code=ErrorCode.API_EXCEPTION
+            )
+
+    def _sort_slots(
+        self,
+        request: CheckAvailabilityRequest,
+        requested_datetime: dt.datetime,
+        slots: list[dict],
+        filtered_times: dict[str, Availability],
+        dining_area_names_by_id: dict[str, str],
+        closest_available_times: list[dt.datetime],
+    ) -> CheckAvailabilityResponse:
+        """OpenTable's slots as the exact, closest and other availabilities.
+
+        filtered_times is the online availability by time, read only when the request asks for
+        the online check. A slot that can't be read raises.
+        """
         self.conv.log.info("Processing availability data")
 
         closest_availabilities = defaultdict(list)
@@ -1439,12 +1468,11 @@ class OpenTableBookingService(BookingService):
         # if a field isn't specified, then it should be default
         for availability in slots:
             time_str = availability.get("time")
+            time = dt.datetime.strptime(time_str, "%Y-%m-%dT%H:%M")
 
             # time not shown in online availabilities
             if request.online_availabilities_enabled and time_str not in filtered_times:
                 continue
-
-            time = dt.datetime.strptime(time_str, "%Y-%m-%dT%H:%M")
 
             for availability_type in availability.get("availability_types", []):
                 if request.online_availabilities_enabled:

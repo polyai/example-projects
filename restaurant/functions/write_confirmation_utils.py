@@ -329,39 +329,6 @@ def _proposal_line(conv, action, details, state):
                 what += f", with the special request: {notes}"
         else:
             return None
-    payment = []
-    for key, label in [
-        ("deposit_amount", "deposit"),
-        ("no_show_fee_amount", "no-show charge"),
-        ("prepayment_amount", "prepayment"),
-        ("total_price", "total price"),
-    ]:
-        amount = state.get(key)
-        if isinstance(amount, (int, float)) and amount > 0:
-            price_info = (state.get("selected_experience") or {}).get(
-                "price_info"
-            ) or {}
-            denomination = (
-                state.get("deposit_denominator")
-                if key == "deposit_amount"
-                else state.get("no_show_fee_denominator")
-                if key == "no_show_fee_amount"
-                else price_info.get("multiplier")
-            )
-            currency = (
-                state.get("deposit_currency")
-                if key == "deposit_amount"
-                else state.get("no_show_fee_currency")
-                if key == "no_show_fee_amount"
-                else price_info.get("currency_code")
-            )
-            if not denomination or not currency:
-                return None
-            payment.append(
-                f"{label} of {amount / denomination:g} {_safe_text(currency)}"
-            )
-    if payment:
-        what += ", including the " + " and ".join(payment)
     if (
         action in {"cancel", "modify"}
         and details["booking"].get("cancellation_type") in PAYMENT_POLICIES

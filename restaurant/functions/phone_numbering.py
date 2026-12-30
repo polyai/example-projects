@@ -350,6 +350,32 @@ def _calling_code(digits: str) -> str | None:
     return next((digits[:n] for n in (1, 2, 3) if digits[:n] in _REGIONS_BY_CODE), None)
 
 
+# Countries where people say the 0 in front of a national number.
+_ZERO_SAID = frozenset(["GB", "GG", "JE", "IM", "IE", "FR", "DE", "AT", "CH", "BE", "NL", "SE", "FI", "AU", "NZ", "ZA", "AE"])
+# Their numbers with no 0 in front: 1800, 1300, 800 and the like.
+_NO_ZERO = {"AU": r"1", "IE": r"1\d{9}$", "AE": r"[6-9]00"}
+
+
+def as_dialled(number: str, country: str | None) -> tuple[str | None, str]:
+    """(calling code, number) of a "+" number as someone in the country says it.
+
+    The calling code is None for one of the country's own numbers, said as people say it there.
+    Where that isn't known (a country with a trunk prefix that isn't in _ZERO_SAID), and for a
+    number from abroad, it is the number's, "" when it has none known.
+    """
+    digits = number.removeprefix("+")
+    code = _calling_code(digits) or ""
+    national = digits[len(code) :]
+    plan = _PLANS.get(country) if country else None
+    if plan and plan.calling_code == code:
+        no_zero = country in _NO_ZERO and re.match(_NO_ZERO[country], national)
+        if code == "1" or not plan.trunk or no_zero:
+            return None, national
+        if country in _ZERO_SAID:
+            return None, "0" + national
+    return code, national
+
+
 def _international(digits: str) -> tuple[str, str] | None:
     """(region, national number) of the digits after a "+", or None."""
     code = _calling_code(digits)

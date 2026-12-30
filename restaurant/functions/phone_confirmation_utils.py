@@ -14,6 +14,7 @@ from functions.util_functions import (
     caller_number_is_usable_for_booking,
     is_na,
     read_phone_number,
+    site_country,
 )
 from functions.write_confirmation_utils import _conversation_scope, confirmed
 
@@ -154,17 +155,12 @@ def trusted_contact(conv):
     return None
 
 
-def _spoken(number):
-    digits = number.lstrip("+")
-    country = next(
-        (code for code in ("353", "44", "61", "1") if digits.startswith(code)), ""
-    )
-    national = digits[len(country) :] if country else digits
-    groups = (
-        [national[:3], national[3:6], national[6:]]
-        if len(national) == 10
-        else [national]
-    )
+def _spoken(conv, number):
+    """A "+" number digit by digit, with its country code only when it's from another country."""
+    code, national = phone_numbering.as_dialled(number, site_country(conv))
+    groups = [national]
+    if len(national) == 10 or (len(national) == 11 and code is None):
+        groups = [national[:-7], national[-7:-4], national[-4:]]
     names = [
         "zero",
         "one",
@@ -177,12 +173,12 @@ def _spoken(number):
         "eight",
         "nine",
     ]
-    spoken = ", ".join(" ".join(names[int(d)] for d in group) for group in groups)
-    if country:
-        return (
-            "country code " + " ".join(names[int(d)] for d in country) + ", " + spoken
-        )
-    return "plus " + spoken
+    spoken = [
+        " ".join(names[int(digit)] for digit in group)
+        for group in (code, *groups)
+        if group
+    ]
+    return ("" if code is None else "plus ") + ", ".join(spoken)
 
 
 def _ask(conv, frame, line, given=None):
@@ -386,12 +382,12 @@ def prepare_contact(
         text_to = (
             f"the number you gave for the {known['noun']}"
             if collected
-            else _spoken(proposed)
+            else _spoken(conv, proposed)
         )
         line = (
             f"Shall I send this text to {text_to} now?"
             if noun == "text" and source == "provided"
-            else f"Is the number for this {noun} {_spoken(proposed)}?"
+            else f"Is the number for this {noun} {_spoken(conv, proposed)}?"
             if source == "provided"
             else f"Shall I send this text to the {'number you are calling from' if source == 'caller_id' else 'contact number on the selected reservation'} now?"
         )

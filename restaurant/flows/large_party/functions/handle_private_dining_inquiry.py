@@ -32,7 +32,7 @@ def handle_private_dining_inquiry(conv: Conversation, flow: Flow):
         return service.do_handoff("private_dining")
 
     if service_type in ("tripleseat", "private_dining", "email"):
-        conv.write_metric("LARGE_PARTY_INQUIRY_INITIATED")
+        conv.write_metric("LARGE_PARTY_INQUIRY_INITIATED", write_once=True)
         return (
             "The customer is asking about private dining or hosting a private event. "
             "This is an inquiry, not a booking. Collect their name, phone number, event date, "

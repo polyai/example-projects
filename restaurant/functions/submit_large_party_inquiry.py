@@ -116,7 +116,7 @@ def _submit_large_party_inquiry(
     conv.write_metric("LARGE_PARTY_TIME_COLLECTED")
     conv.write_metric("LARGE_PARTY_SIZE_COLLECTED", guest_count)
     conv.write_metric("LARGE_PARTY_EVENT_DESCRIPTION_COLLECTED")
-    conv.write_metric("LARGE_PARTY_INQUIRY_INITIATED")
+    conv.write_metric("LARGE_PARTY_INQUIRY_INITIATED", write_once=True)
 
     email = None
     if not is_na(conv, email_address):
