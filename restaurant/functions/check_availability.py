@@ -37,7 +37,6 @@ from functions.make_booking_utils import (
     _availabilities_at_time,
     _matches_slot_key,
     format_availability_for_llm,
-    get_availability_at_time,
     get_nearest_possible_booking_time,
     handle_check_availability_error_from_service,
     handle_restaurant_closed,
@@ -365,31 +364,30 @@ def _check_availability(
             )
 
         # Helper to get experiences available at a specific time
-        def get_experiences_at_time(dt_str, req_dt_str=None):
-            exps = {}
-            if conv.state.active_experiences:
-                for _exp_id in conv.state.active_experiences:
-                    exp_avail = get_availability_at_time(
-                        response.data, dt_str, None, _exp_id, req_dt_str
-                    )
-                    if exp_avail:
-                        exps[_exp_id] = conv.state.active_experiences[_exp_id]
-            return exps
+        def get_experiences_at_time(entries):
+            return {
+                exp_id: experience
+                for exp_id, experience in conv.state.active_experiences.items()
+                if any(
+                    _matches_slot_key(slot_key, exp_id)
+                    for avail in entries
+                    for area_dict in avail.dining_area_to_table_types.values()
+                    for slot_key in area_dict
+                )
+            }
 
         # Check exact time
         experiences_at_exact_time = {}
         standard_at_exact_time = False
         if response.data.exact_availability:
-            experiences_at_exact_time = get_experiences_at_time(
-                adjusted_datetime_str, adjusted_datetime_str
+            exact_entries = _availabilities_at_time(
+                response.data, adjusted_datetime_str, adjusted_datetime_str
             )
+            experiences_at_exact_time = get_experiences_at_time(exact_entries)
             # A requested experience is the exact match; a standard table at the same
             # time is then filed with the other availability.
             standard_at_exact_time = any(
-                has_standard_in_availability(avail)
-                for avail in _availabilities_at_time(
-                    response.data, adjusted_datetime_str, adjusted_datetime_str
-                )
+                has_standard_in_availability(avail) for avail in exact_entries
             )
 
         # Check all alternative times for experiences
@@ -397,10 +395,16 @@ def _check_availability(
             *response.data.closest_availabilities.items(),
             *response.data.other_availabilities.items(),
         ]
+        # Turning a time into text is the slow part of this, so it isn't repeated for every
+        # experience. A time can be in both lists, each with an experience the other lacks.
+        entries_by_time = {}
+        for time_dt, availabilities in alternatives:
+            entries_by_time.setdefault(time_dt.strftime("%Y-%m-%dT%H:%M"), []).extend(
+                availabilities
+            )
         experiences_at_alternatives = {}  # Maps time string -> dict of experiences
-        for time_dt, _availabilities in alternatives:
-            alt_dt_str = time_dt.strftime("%Y-%m-%dT%H:%M")
-            exps = get_experiences_at_time(alt_dt_str, None)
+        for alt_dt_str, entries in entries_by_time.items():
+            exps = get_experiences_at_time(entries)
             if exps:
                 experiences_at_alternatives[alt_dt_str] = exps
 
